@@ -36,6 +36,9 @@ export const LoadAdjustCard: React.FC<LoadAdjustCardProps> = ({
   const { t } = useTranslation();
   const unit = useLiftingUnit();
   if (!adjustment) return null;
+  if (adjustment.action === 'end_lift') {
+    return <EndLiftCard adjustment={adjustment} exerciseName={exerciseName} onApply={onApply} onDismiss={onDismiss} />;
+  }
 
   const { observedRpe, targetRpe, remainingSets, capped } = adjustment;
   // Both are engine loads: shown on the step the athlete would load, in their unit.
@@ -96,6 +99,58 @@ export const LoadAdjustCard: React.FC<LoadAdjustCardProps> = ({
           })}
         >
           <Text style={styles.keepText}>{t('activeWorkout.adjustKeep', { defaultValue: 'Keep' })}</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+/**
+ * The set passed its RPE ceiling (high-frequency v2): the offer is to stop the lift, not
+ * to carry on lighter. In a week of many easy exposures, a grinding set means today's
+ * work on this lift is done — tomorrow trains it again.
+ */
+const EndLiftCard: React.FC<LoadAdjustCardProps & { adjustment: InSessionAdjustment }> = ({
+  adjustment,
+  exerciseName,
+  onApply,
+  onDismiss,
+}) => {
+  const { t } = useTranslation();
+  const { observedRpe, rpeCeiling, remainingSets } = adjustment;
+  return (
+    <View style={styles.card}>
+      <Text style={styles.label}>{t('activeWorkout.adjustLabel', { defaultValue: 'COACH' })}</Text>
+      <Text style={styles.headline}>
+        {t('activeWorkout.endLiftHeadline', {
+          rpe: observedRpe,
+          ceiling: rpeCeiling,
+          defaultValue: 'That set came back at RPE {{rpe}} — past today\'s ceiling of {{ceiling}}.',
+        })}
+      </Text>
+      <Text style={styles.detail}>
+        {t('activeWorkout.endLiftDetail', {
+          count: remainingSets,
+          exercise: exerciseName,
+          defaultValue: 'No grinding: {{exercise}} is done for today. Skip the remaining {{count}} sets — you train it again this week.',
+        })}
+      </Text>
+      <View style={styles.actions}>
+        <TouchableOpacity
+          style={styles.applyBtn}
+          onPress={onApply}
+          accessibilityRole="button"
+          accessibilityLabel={t('activeWorkout.endLiftApplyA11y', { exercise: exerciseName, defaultValue: 'End {{exercise}} for today' })}
+        >
+          <Text style={styles.applyText}>{t('activeWorkout.endLiftApply', { defaultValue: 'End lift here' })}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.keepBtn}
+          onPress={onDismiss}
+          accessibilityRole="button"
+          accessibilityLabel={t('activeWorkout.endLiftKeepA11y', { defaultValue: 'Keep going' })}
+        >
+          <Text style={styles.keepText}>{t('activeWorkout.endLiftKeep', { defaultValue: 'Keep going' })}</Text>
         </TouchableOpacity>
       </View>
     </View>

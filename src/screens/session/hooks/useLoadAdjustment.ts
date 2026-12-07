@@ -59,9 +59,15 @@ export function useLoadAdjustment(
     const { exIdx, data } = adjustment;
     setExercises((prev) => prev.map((ex, i) => i !== exIdx ? ex : {
       ...ex,
-      sets: ex.sets.map((s) => s.isCompleted
-        ? s
-        : { ...s, weight: String(prescribedInUnit(data.suggestedWeight, unit)), adjustedWeight: data.suggestedWeight }),
+      sets: data.action === 'end_lift'
+        // The lift is done for today: drop the sets not done. Only rows that never reached
+        // the server go — one that did (un-completed after saving) stays rather than being
+        // resurrected on resume. The plan still records what was prescribed; the debrief
+        // reads the gap.
+        ? ex.sets.filter((s) => s.isCompleted || s.id || s.isSaving).map((s, k) => ({ ...s, setNumber: k + 1 }))
+        : ex.sets.map((s) => s.isCompleted
+          ? s
+          : { ...s, weight: String(prescribedInUnit(data.suggestedWeight, unit)), adjustedWeight: data.suggestedWeight }),
     }));
     setAdjustment(null);
     haptics.lightTap();

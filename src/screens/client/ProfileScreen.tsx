@@ -24,6 +24,7 @@ import { useSettingsStore } from '../../stores/settings.store';
 import { useLogout } from '../../hooks/useAuth';
 import { theme, palette, alpha } from '../../theme';
 import { useQueryClient } from '@tanstack/react-query';
+import { StrengthBlockMenuItem } from '../ai-coach/strength-block/StrengthBlockMenuItem';
 import { aiCoachService } from '../../services/ai-coach.service';
 import { usersService } from '../../services/users.service';
 import { nutritionService } from '../../services/nutrition.service';
@@ -587,6 +588,10 @@ export const ProfileScreen: React.FC = () => {
 
         {/* Settings menu */}
         <View style={styles.menu}>
+          <StrengthBlockMenuItem
+            onPress={() => navigation.navigate('StrengthBlock')}
+            styles={{ menuItem: styles.menuItem, textWrap: styles.exportTextWrap, menuText: styles.menuText, sub: styles.exportSub }}
+          />
           <TouchableOpacity
             accessibilityRole="button"
             style={styles.menuItem}

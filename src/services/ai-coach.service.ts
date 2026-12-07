@@ -44,6 +44,13 @@ export interface SubstituteTarget {
 }
 
 export interface InSessionAdjustment {
+  /**
+   * cut_load: drop the remaining sets to suggestedWeight. end_lift: the set passed its RPE
+   * ceiling (high-frequency v2) — stop this lift for today. Absent on older servers = cut_load.
+   */
+  action?: 'cut_load' | 'end_lift';
+  /** The ceiling that was passed, on end_lift. */
+  rpeCeiling?: number;
   exercise: string;
   currentWeight: number;
   suggestedWeight: number;
@@ -287,6 +294,31 @@ export interface PathMilestone {
   current: number;
   target: number;
   unit: string;
+}
+
+/** GET /ai-coach/strength-v2/block — the whole strength-v2 block, every session computed ahead. */
+export type StrengthLift = 'squat' | 'bench' | 'deadlift';
+export interface StrengthBlockRow { sets: number; reps: number; weight: number; rpe: number; rpeCeiling: number; pct: number }
+export interface StrengthBlockSession {
+  date: string;
+  week: number;
+  label: string;
+  past: boolean;
+  lightWeek: boolean;
+  held: StrengthLift[];
+  lifts: { lift: StrengthLift; dayClass: 'L' | 'M' | 'H' | 'T'; benchmark: StrengthBlockRow | null; rows: StrengthBlockRow[] }[];
+  variation: { name: string; row: StrengthBlockRow } | null;
+  accessories: { name: string; sets: number; reps: number; rpe: number }[];
+}
+export interface StrengthBlock {
+  template: 'prep' | 'competition' | 'transition';
+  startDate: string;
+  weeks: number;
+  trainingMax: Partial<Record<StrengthLift, number>>;
+  rosterChosen: boolean;
+  today: string;
+  nextSessionDate: string;
+  sessions: StrengthBlockSession[];
 }
 
 export interface PathTree {
@@ -667,6 +699,12 @@ export const aiCoachService = {
 
   cancelRecoveryWeek: async (): Promise<void> => {
     await api.delete('/ai-coach/recovery-week');
+  },
+
+  /** null for anyone not on strength engine v2. */
+  getStrengthBlock: async (): Promise<StrengthBlock | null> => {
+    const { data } = await api.get<{ data: StrengthBlock | null }>('/ai-coach/strength-v2/block');
+    return data.data;
   },
 
   getPathTree: async (): Promise<PathTree> => {
