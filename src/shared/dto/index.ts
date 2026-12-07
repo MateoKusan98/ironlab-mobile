@@ -3,10 +3,12 @@ export { CreateFoodLogDto } from './nutrition.dto';
 export type {
   MacroTotals,
   MyMeal,
+  QuickLogMealInput,
   ParsedIngredient,
   ParseIngredientsResult,
   NutritionSummary,
   CalendarDay,
+  UpdateFoodLogInput,
   IngredientSearchResult,
   TdeeResult,
   ComputedTargets,

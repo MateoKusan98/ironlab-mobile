@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   Moon, Minus, ThumbsUp, Fire, Lightning, ForkKnife, CheckCircle,
 } from 'phosphor-react-native';
@@ -77,6 +78,7 @@ const DotScale: React.FC<{
 export const DailyCheckInScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigation = useNavigation();
+  const queryClient = useQueryClient();
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -137,6 +139,12 @@ export const DailyCheckInScreen: React.FC = () => {
     try {
       const updated = await aiCoachService.submitCheckIn(payload);
       setView(updated);
+      // A weigh-in can move the calorie target (server-side adaptation), and the
+      // nutrition tab stays mounted — without this it keeps showing the old target.
+      if (payload.bodyweight != null) {
+        queryClient.invalidateQueries({ queryKey: ['nutritionSummary'] });
+        queryClient.invalidateQueries({ queryKey: ['calorieAdaptation'] });
+      }
       navigation.goBack();
     } catch (err: unknown) {
       Alert.alert(t('common.error'), apiErrorMessage(err, t('checkIn.submitFailed')));

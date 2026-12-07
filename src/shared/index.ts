@@ -38,10 +38,12 @@ export type {
   UpdateUserDto,
   MacroTotals,
   MyMeal,
+  QuickLogMealInput,
   ParsedIngredient,
   ParseIngredientsResult,
   NutritionSummary,
   CalendarDay,
+  UpdateFoodLogInput,
   IngredientSearchResult,
   TdeeResult,
   ComputedTargets,
@@ -49,3 +51,5 @@ export type {
   CalorieAdaptation,
   CalorieAdjustment,
 } from './dto';
+export { resolveMealSelection, totalMacros, optionLabel, variantMealName, componentsFromIngredients, MAX_MEAL_COMPONENTS, MAX_OPTIONS_PER_COMPONENT } from './meal-variants';
+export type { MealOption, MealComponent, MealSelection, MealMacros, ResolvedMeal, MealIngredientInput } from './meal-variants';

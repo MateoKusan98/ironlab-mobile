@@ -5,7 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { useAuthStore } from '../stores/auth.store';
 import { registerPushToken } from '../services/pushNotification.service';
-import { BodyScanAnalysis, UserRole } from '@shared';
+import { BodyScanAnalysis, FoodLogResponse, UserRole } from '@shared';
 import { ImpersonationBanner } from '../components/ImpersonationBanner';
 import { AuthStack } from './AuthStack';
 import { SetupWizardScreen } from '../screens/setup/SetupWizardScreen';
@@ -15,12 +15,12 @@ import { theme } from '../theme';
 import { BodyScanScreen } from '../screens/nutrition/BodyScanScreen';
 import { ScanResultScreen } from '../screens/nutrition/ScanResultScreen';
 import { FoodScanOnboardingScreen } from '../screens/nutrition/FoodScanOnboardingScreen';
-import { FoodDetailsScreen } from '../screens/nutrition/FoodDetailsScreen';
 import { ManualFoodLogScreen } from '../screens/nutrition/ManualFoodLogScreen';
 import { MealScanScreen } from '../screens/nutrition/MealScanScreen';
 import { BarcodeScanScreen } from '../screens/nutrition/BarcodeScanScreen';
-import { MyMealsScreen } from '../screens/nutrition/MyMealsScreen';
-import { BrowseMealsScreen } from '../screens/nutrition/BrowseMealsScreen';
+import { MealLibraryScreen } from '../screens/nutrition/meal-library/MealLibraryScreen';
+import { MealLogScreen } from '../screens/nutrition/meal-library/MealLogScreen';
+import { EditFoodLogScreen } from '../screens/nutrition/EditFoodLogScreen';
 
 // AI Coach Screens
 import { AICoachWelcomeScreen } from '../screens/ai-coach/AICoachWelcomeScreen';
@@ -70,31 +70,6 @@ import { MessagesScreen } from '../screens/messaging/MessagesScreen';
 import { ConversationScreen } from '../screens/messaging/ConversationScreen';
 import type { LoadBasisView } from '../services/ai-coach.service';
 
-/** A meal/food handed to the details screen, either scanned or picked from search. */
-export type FoodDetailsParam = {
-  id?: string;
-  name?: string;
-  /** Meals coming from the log carry `mealName`; the details screen prefers it. */
-  mealName?: string | null;
-  notes?: string | null;
-  imageUrl?: string | null;
-  prepTime?: number | string | null;
-  rating?: number | null;
-  servings?: string | null;
-  benefits?: string[];
-  // Nullable to match FoodLogResponse, which is passed straight through from the
-  // meal list — the details screen already treats a missing macro as unknown.
-  calories?: number | null;
-  protein?: number | null;
-  carbs?: number | null;
-  fat?: number | null;
-  image?: string | null;
-  tags?: string[];
-  ingredients?: { name: string; amount?: string; calories?: number }[];
-  instructions?: string[];
-  fullInstructions?: { step: string; text: string }[];
-};
-
 export type RootStackParamList = {
   Auth: undefined;
   Badges: undefined;
@@ -106,15 +81,15 @@ export type RootStackParamList = {
   UserProfile: { userId: string; userName: string };
   Messages: undefined;
   Conversation: { conversationId: string; otherUserId: string; otherUserName: string };
-  BodyScan: { returnTo?: string };
+  BodyScan: undefined;
   ScanResult: { analysis: BodyScanAnalysis };
   FoodScanOnboarding: undefined;
-  FoodDetails: { food?: FoodDetailsParam };
   ManualFoodLog: { prefill?: { mealName?: string; calories?: number; protein?: number; carbs?: number; fat?: number; category?: string; imageUri?: string; ingredients?: { name: string; amount?: string; calories?: number; protein?: number; carbs?: number; fat?: number }[] } } | undefined;
   MealScan: undefined;
   BarcodeScanner: undefined;
   MyMeals: undefined;
-  BrowseMeals: undefined;
+  MealLog: { mealId: string };
+  EditFoodLog: { log: FoodLogResponse };
   ProgramCreatorStart: undefined;
   ProgramCreatorStructure: undefined;
   ProgramCreatorWeeks: undefined;
@@ -221,12 +196,12 @@ export const AppNavigator: React.FC = () => {
                         <Stack.Screen name="BodyScan" component={BodyScanScreen} />
                         <Stack.Screen name="ScanResult" component={ScanResultScreen} />
                         <Stack.Screen name="FoodScanOnboarding" component={FoodScanOnboardingScreen} />
-                        <Stack.Screen name="FoodDetails" component={FoodDetailsScreen} />
                         <Stack.Screen name="ManualFoodLog" component={ManualFoodLogScreen} />
                         <Stack.Screen name="MealScan" component={MealScanScreen} />
                         <Stack.Screen name="BarcodeScanner" component={BarcodeScanScreen} />
-                        <Stack.Screen name="MyMeals" component={MyMealsScreen} />
-                        <Stack.Screen name="BrowseMeals" component={BrowseMealsScreen} />
+                        <Stack.Screen name="MyMeals" component={MealLibraryScreen} />
+                        <Stack.Screen name="MealLog" component={MealLogScreen} />
+                        <Stack.Screen name="EditFoodLog" component={EditFoodLogScreen} />
                       </Stack.Group>
 
                       <Stack.Group screenOptions={{ presentation: 'fullScreenModal' }}>

@@ -13,7 +13,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { palette, alpha } from '../../theme';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { api } from '../../services/api';
@@ -24,7 +24,6 @@ const { width, height } = Dimensions.get('window');
 export const BodyScanScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const route = useRoute<RouteProp<RootStackParamList, 'BodyScan'>>();
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [cameraReady, setCameraReady] = useState(false);
@@ -53,7 +52,6 @@ export const BodyScanScreen: React.FC = () => {
   const analyzeImage = async (uri: string) => {
     try {
       setIsAnalyzing(true);
-      const returnTo = route.params?.returnTo;
 
       const formData = new FormData();
       appendFile(formData, 'image', {
@@ -62,17 +60,10 @@ export const BodyScanScreen: React.FC = () => {
         type: 'image/jpeg',
       });
 
-      if (returnTo === 'FoodDetails') {
-        const response = await api.post('/nutrition/analyze-food', formData, {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        });
-        navigation.replace('FoodDetails', { food: response.data });
-      } else {
-        const response = await api.post('/nutrition/analyze-body', formData, {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        });
-        navigation.replace('ScanResult', { analysis: response.data.data });
-      }
+      const response = await api.post('/nutrition/analyze-body', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      navigation.replace('ScanResult', { analysis: response.data.data });
     } catch (error) {
       console.error('Scan error:', error);
       Alert.alert(t('bodyScan.analysisFailed'), t('bodyScan.analysisFailedMsg'));

@@ -1,4 +1,5 @@
 import { MealType } from '../enums';
+import type { MealComponent, MealSelection } from '../meal-variants';
 
 export interface CreateFoodLogDto {
   mealType: MealType;
@@ -23,6 +24,15 @@ export interface MyMeal {
   carbs: number;
   fat: number;
   tags: string[];
+  /** Swappable parts; null when the meal was saved as totals only. */
+  components: MealComponent[] | null;
+}
+
+export interface QuickLogMealInput {
+  mealType: MealType;
+  date?: string;
+  /** componentId → optionId for a variant; omitted components log their default. */
+  selection?: MealSelection;
 }
 
 /** One ingredient parsed out of pasted free text by the LLM. */
@@ -59,10 +69,6 @@ export interface NutritionSummary {
   targets?: MacroTotals;
   /** Calories eaten minus target; positive is a surplus. */
   netBalance?: number;
-  /** 0–100 adherence score shown on the dashboard. */
-  score?: number;
-  /** One-line coaching note generated from the period's logs. */
-  insight?: string;
   /** Calories burned by cardio sessions logged today (backend sums them in). */
   cardioCaloriesBurned?: number;
   avgCalories?: number;
@@ -75,6 +81,16 @@ export interface NutritionSummary {
   macroSplit?: { protein: number; carbs: number; fat: number };
   mealTypeBreakdown?: Record<string, number>;
   streak?: number;
+}
+
+/** The fields of a logged meal the athlete can correct after the fact. */
+export interface UpdateFoodLogInput {
+  mealName?: string;
+  mealType?: MealType;
+  calories?: number;
+  protein?: number;
+  carbs?: number;
+  fat?: number;
 }
 
 /** One day in the logging calendar. */

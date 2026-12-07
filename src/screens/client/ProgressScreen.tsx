@@ -162,7 +162,7 @@ export const ProgressScreen: React.FC = () => {
             <TouchableOpacity
               accessibilityRole="button"
               style={styles.scanBtn}
-              onPress={() => navigation.navigate('BodyScan', {})}
+              onPress={() => navigation.navigate('BodyScan')}
             >
               <ScanSmiley size={18} weight="bold" color={palette.black} />
               <Text style={styles.scanBtnText}>{t('progress.scan')}</Text>
@@ -202,7 +202,7 @@ export const ProgressScreen: React.FC = () => {
             <Text style={styles.emptyEmoji}>📸</Text>
             <Text style={styles.emptyTitle}>{t('progress.noPhotos')}</Text>
             <Text style={styles.emptySub}>{t('progress.noPhotosSub')}</Text>
-            <TouchableOpacity accessibilityRole="button" style={styles.emptyBtn} onPress={() => navigation.navigate('BodyScan', {})}>
+            <TouchableOpacity accessibilityRole="button" style={styles.emptyBtn} onPress={() => navigation.navigate('BodyScan')}>
               <Text style={styles.emptyBtnText}>{t('progress.startFirstScan')}</Text>
             </TouchableOpacity>
           </View>

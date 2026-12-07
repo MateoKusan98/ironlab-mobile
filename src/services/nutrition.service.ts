@@ -3,9 +3,12 @@ import {
   ApiResponse,
   FoodLogResponse,
   MyMeal,
+  MealComponent,
+  QuickLogMealInput,
   ParseIngredientsResult,
   NutritionSummary,
   CalendarDay,
+  UpdateFoodLogInput,
   IngredientSearchResult,
   TdeeResult,
   ComputedTargets,
@@ -33,25 +36,6 @@ export const nutritionService = {
     return data.data;
   },
 
-  browseMeals: async (
-    tag?: string,
-    page: number = 1,
-    limit: number = 10,
-    search?: string,
-    minCalories?: number,
-    maxCalories?: number,
-  ): Promise<{ meals: FoodLogResponse[]; total: number }> => {
-    const params: Record<string, string | number | undefined> = { tag, page, limit, search };
-    if (minCalories !== undefined) params.minCalories = minCalories;
-    if (maxCalories !== undefined) params.maxCalories = maxCalories;
-    
-    const { data } = await api.get<ApiResponse<{ meals: FoodLogResponse[]; total: number }>>(
-      '/nutrition/meals/browse',
-      { params },
-    );
-    return data.data;
-  },
-
   getClientFoodLogs: async (clientId: string, date?: string): Promise<FoodLogResponse[]> => {
     const params = date ? { date } : {};
     const { data } = await api.get<ApiResponse<FoodLogResponse[]>>(
@@ -75,9 +59,18 @@ export const nutritionService = {
     return data.data;
   },
 
-  getCalendar: async (): Promise<CalendarDay[]> => {
-    const { data } = await api.get<ApiResponse<CalendarDay[]>>('/nutrition/calendar');
+  getCalendar: async (month: string): Promise<CalendarDay[]> => {
+    const { data } = await api.get<ApiResponse<CalendarDay[]>>('/nutrition/calendar', { params: { month } });
     return data.data;
+  },
+
+  updateFoodLog: async (id: string, changes: UpdateFoodLogInput): Promise<FoodLogResponse> => {
+    const { data } = await api.patch<ApiResponse<FoodLogResponse>>(`/nutrition/food-logs/${id}`, changes);
+    return data.data;
+  },
+
+  deleteFoodLog: async (id: string): Promise<void> => {
+    await api.delete(`/nutrition/food-logs/${id}`);
   },
 
   getMyMeals: async (): Promise<MyMeal[]> => {
@@ -85,8 +78,13 @@ export const nutritionService = {
     return data.data;
   },
 
-  quickLogMeal: async (mealId: string, mealType: string, date?: string): Promise<FoodLogResponse> => {
-    const { data } = await api.post<ApiResponse<FoodLogResponse>>(`/nutrition/my-meals/${mealId}/log`, { mealType, date });
+  quickLogMeal: async (mealId: string, input: QuickLogMealInput): Promise<FoodLogResponse> => {
+    const { data } = await api.post<ApiResponse<FoodLogResponse>>(`/nutrition/my-meals/${mealId}/log`, input);
+    return data.data;
+  },
+
+  saveMealComponents: async (mealId: string, components: MealComponent[]): Promise<MyMeal> => {
+    const { data } = await api.put<ApiResponse<MyMeal>>(`/nutrition/my-meals/${mealId}/components`, { components });
     return data.data;
   },
 

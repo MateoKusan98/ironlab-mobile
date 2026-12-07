@@ -115,7 +115,7 @@ export const MealScanScreen: React.FC = () => {
             <View style={[styles.corner, styles.bottomRight]} />
           </View>
           <Text style={styles.frameHint}>
-            {analyzing ? t('common.loading') : 'Center your meal in the frame'}
+            {analyzing ? t('common.loading') : t('manualFood.centerMeal')}
           </Text>
         </View>
 
@@ -137,7 +137,7 @@ export const MealScanScreen: React.FC = () => {
             )}
           </TouchableOpacity>
           <TouchableOpacity accessibilityRole="button" onPress={() => navigation.replace('ManualFoodLog', {})} style={styles.manualLink}>
-            <Text style={styles.manualLinkText}>{t('manualFood.logManually') ?? 'Log manually instead'}</Text>
+            <Text style={styles.manualLinkText}>{t('manualFood.logManually')}</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
