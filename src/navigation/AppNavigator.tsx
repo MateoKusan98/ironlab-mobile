@@ -34,6 +34,7 @@ import { AICoachChatScreen } from '../screens/ai-coach/AICoachChatScreen';
 import { AICoachPlanScreen } from '../screens/ai-coach/AICoachPlanScreen';
 import { DailyCheckInScreen } from '../screens/client/DailyCheckInScreen';
 import { PathTreeScreen } from '../screens/ai-coach/PathTreeScreen';
+import { StrengthBlockScreen } from '../screens/ai-coach/strength-block/StrengthBlockScreen';
 
 // Session Logger Screens
 import { StartSessionScreen } from '../screens/session/StartSessionScreen';
@@ -128,6 +129,7 @@ export type RootStackParamList = {
   AICoachPlan: undefined;
   DailyCheckIn: undefined;
   PathTree: undefined;
+  StrengthBlock: undefined;
   WorkoutHistory: undefined;
   Progress: undefined;
   Stats: undefined;
@@ -236,6 +238,7 @@ export const AppNavigator: React.FC = () => {
                         <Stack.Screen name="AICoachPlan" component={AICoachPlanScreen} />
                         <Stack.Screen name="DailyCheckIn" component={DailyCheckInScreen} />
                         <Stack.Screen name="PathTree" component={PathTreeScreen} />
+                        <Stack.Screen name="StrengthBlock" component={StrengthBlockScreen} />
                       </Stack.Group>
 
                       <Stack.Group screenOptions={{ presentation: 'fullScreenModal' }}>

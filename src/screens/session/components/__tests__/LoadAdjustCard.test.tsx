@@ -59,9 +59,18 @@ describe('LoadAdjustCard', () => {
     const onApply = jest.fn();
     const onDismiss = jest.fn();
     const r = await open(CUT, { onApply, onDismiss });
-    fireEvent.press(r.getByText('Drop to 150kg'));
+    await fireEvent.press(r.getByText('Drop to 150kg'));
     expect(onApply).toHaveBeenCalledTimes(1);
-    fireEvent.press(r.getByText('Keep'));
+    await fireEvent.press(r.getByText('Keep'));
     expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers to END the lift, not a lighter bar, when a high-frequency set passes its ceiling', async () => {
+    const onApply = jest.fn();
+    const r = await open({ ...CUT, action: 'end_lift', rpeCeiling: 7, observedRpe: 7.5, suggestedWeight: 162.5, cutKg: 0, cutPct: 0 }, { onApply });
+    expect(r.getByText(/past today's ceiling of 7/)).toBeTruthy();
+    expect(r.queryByText(/Drop to/)).toBeNull();
+    await fireEvent.press(r.getByText('End lift here'));
+    expect(onApply).toHaveBeenCalledTimes(1);
   });
 });
