@@ -55,7 +55,8 @@ function parsePlanExercises(plan: string): PlannedExercise[] {
     if (!srMatch) continue;
 
     const numWeightMatch = line.match(/@\s*([\d.]+)\s*kg/i);
-    const bwMatch = line.match(/@\s*(?:bodyweight|body\s*weight|bw)\b/i);
+    // "@ work up" = no load given, same as bodyweight; must match the server parser (plan-parsing NO_LOAD) or the exercise vanishes.
+    const bwMatch = line.match(/@\s*(?:bodyweight|body\s*weight|bw|work\s*up)\b/i);
     const weight = numWeightMatch ? parseFloat(numWeightMatch[1]) : bwMatch ? 0 : null;
     if (weight === null) continue;
 
