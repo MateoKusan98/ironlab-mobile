@@ -18,19 +18,17 @@ import { theme, palette } from '../../theme';
 import { messagingService, Message } from '../../services/messaging.service';
 import { useAuthStore } from '../../stores/auth.store';
 import { PaperPlaneTilt } from 'phosphor-react-native';
+import { formatClockTime } from '../../i18n/dateFormat';
+import { useDateLocale } from '../../i18n/useDateLocale';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Conversation'>;
   route: RouteProp<RootStackParamList, 'Conversation'>;
 };
 
-const formatTime = (dateStr: string) => {
-  const d = new Date(dateStr);
-  return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-};
-
 export const ConversationScreen: React.FC<Props> = ({ route }) => {
   const { t } = useTranslation();
+  const locale = useDateLocale();
   const { conversationId, otherUserName } = route.params;
   const { user } = useAuthStore();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -97,7 +95,7 @@ export const ConversationScreen: React.FC<Props> = ({ route }) => {
     return (
       <View>
         {showTime && (
-          <Text style={styles.timeLabel}>{formatTime(item.createdAt)}</Text>
+          <Text style={styles.timeLabel}>{formatClockTime(item.createdAt, locale)}</Text>
         )}
         <View style={[styles.bubbleWrap, isMe ? styles.bubbleWrapMe : styles.bubbleWrapOther]}>
           <View style={[styles.bubble, isMe ? styles.bubbleMe : styles.bubbleOther]}>

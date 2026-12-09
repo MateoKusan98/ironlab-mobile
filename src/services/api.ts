@@ -2,8 +2,8 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '../stores/auth.store';
 import { logService } from './log.service';
 import { addApiFailureBreadcrumb } from './sentry';
+import { API_URL } from './apiConfig';
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || `http://localhost:3020/api`;
 
 // The bare refresh call below has no client timeout, so if its network leg stalls
 // the whole request chain hangs with no error. This watchdog is the only signal we

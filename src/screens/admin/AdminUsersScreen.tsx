@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
-  Image,
   Alert,
   InteractionManager,
 } from 'react-native';
@@ -22,6 +21,9 @@ import { theme, palette } from '../../theme';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 
 import { Card } from '../../components/ui';
+import { UserAvatar } from '../../components/ui/UserAvatar';
+import { formatDate } from '../../i18n/dateFormat';
+import { useDateLocale } from '../../i18n/useDateLocale';
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 const ROLE_COLORS: Record<string, string> = {
@@ -40,26 +42,15 @@ const ROLE_LABELS: Record<string, string> = {
 
 const FITNESS_LEVELS = ['Beginner', 'Novice', 'Intermediate', 'Advanced', 'Elite'];
 
-function fmtDate(iso: string | null): string {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
 function fmtCost(usd: number): string {
   if (usd < 0.001) return `$${(usd * 1000).toFixed(3)}m`;
   return `$${usd.toFixed(4)}`;
 }
 
-function InitialsAvatar({ name, size = 40 }: { name: string; size?: number }) {
-  const initials = name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-  return (
-    <View style={[styles.initials, { width: size, height: size, borderRadius: size / 2 }]}>
-      <Text style={[styles.initialsText, { fontSize: size * 0.38 }]}>{initials}</Text>
-    </View>
-  );
-}
-
 export const AdminUsersScreen: React.FC = () => {
+  const locale = useDateLocale();
+  /** '—' for a user who never trained, rather than an empty cell. */
+  const dateOrDash = (iso: string | null) => (iso ? formatDate(iso, locale, 'dayMonthYear') : '—');
   const { t } = useTranslation();
   const navigation = useNavigation<Nav>();
   const { user: viewer, startImpersonation } = useAuthStore();
@@ -150,11 +141,9 @@ export const AdminUsersScreen: React.FC = () => {
     return (
       <Card radius={12} padding={14} background={palette.gray[900]} borderColor={palette.gray[800]} style={styles.cardSpacing}>
         <View style={styles.cardHeader}>
-          {item.avatar ? (
-            <Image source={{ uri: item.avatar }} style={styles.avatar} />
-          ) : (
-            <InitialsAvatar name={item.name} />
-          )}
+          <View style={styles.avatarGap}>
+            <UserAvatar user={item} size={40} />
+          </View>
           <View style={styles.cardIdentity}>
             <View style={styles.nameRow}>
               <Text style={styles.userName} numberOfLines={1}>{item.name}</Text>
@@ -167,9 +156,9 @@ export const AdminUsersScreen: React.FC = () => {
         </View>
 
         <View style={styles.statsRow}>
-          <Stat label="Joined" value={fmtDate(item.createdAt)} />
+          <Stat label="Joined" value={dateOrDash(item.createdAt)} />
           <Stat label="Sessions" value={String(item.totalSessions)} />
-          <Stat label="Last session" value={fmtDate(item.lastSessionAt)} />
+          <Stat label="Last session" value={dateOrDash(item.lastSessionAt)} />
           <Stat label="Fitness" value={item.fitnessLevel != null ? FITNESS_LEVELS[item.fitnessLevel] ?? '—' : '—'} />
         </View>
 
@@ -353,9 +342,7 @@ const styles = StyleSheet.create({
 
   cardSpacing: { marginBottom: 12 },
   cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  avatar: { width: 40, height: 40, borderRadius: 20, marginRight: 10 },
-  initials: { backgroundColor: palette.brand[700], marginRight: 10, alignItems: 'center', justifyContent: 'center' },
-  initialsText: { color: palette.white, fontWeight: '700' },
+  avatarGap: { marginRight: 10 },
   cardIdentity: { flex: 1 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 },
   userName: { fontSize: 15, fontWeight: '600', color: theme.colors.text, flexShrink: 1 },

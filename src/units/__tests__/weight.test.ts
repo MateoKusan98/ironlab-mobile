@@ -29,4 +29,8 @@ describe('bar weights in the athlete\'s unit', () => {
     expect(formatVolume(850, 'kg')).toBe('850 kg');
     expect(formatVolume(12450, 'lb')).toBe('27.4k lb');
   });
+
+  it('rounds volume DOWN past a tonne, so 12,490 kg never reads as 12.5 t', () => {
+    expect(formatVolume(12_490, 'kg')).toBe('12.4 t');
+  });
 });

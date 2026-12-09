@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   RefreshControl,
   ActivityIndicator,
-  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -17,34 +16,14 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { theme, palette } from '../../theme';
 import { messagingService, ConversationSummary } from '../../services/messaging.service';
 import { ChatCircleDots } from 'phosphor-react-native';
+import { UserAvatar } from '../../components/ui/UserAvatar';
+import { useRelativeTime } from '../../i18n/dateFormat';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
-const formatTime = (dateStr: string | null) => {
-  if (!dateStr) return '';
-  const diff = Date.now() - new Date(dateStr).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return 'now';
-  if (mins < 60) return `${mins}m`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h`;
-  return new Date(dateStr).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-};
-
-const AvatarThumb = ({ name, avatar, size = 48 }: { name: string; avatar: string | null; size?: number }) => {
-  const initials = name.split(' ').filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
-  if (avatar) {
-    return <Image source={{ uri: avatar }} style={{ width: size, height: size, borderRadius: size / 2 }} />;
-  }
-  return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: palette.brand[600], alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ color: palette.white, fontWeight: '700', fontSize: size * 0.36 }}>{initials}</Text>
-    </View>
-  );
-};
-
 export const MessagesScreen: React.FC = () => {
   const { t } = useTranslation();
+  const timeAgo = useRelativeTime();
   const navigation = useNavigation<Nav>();
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -104,7 +83,7 @@ export const MessagesScreen: React.FC = () => {
         renderItem={({ item }) => (
           <TouchableOpacity accessibilityRole="button" style={styles.row} onPress={() => openConversation(item)}>
             <View style={styles.avatarWrap}>
-              <AvatarThumb name={item.otherUser.name} avatar={item.otherUser.avatar} size={50} />
+              <UserAvatar user={item.otherUser} size={50} />
               {item.unreadCount > 0 && (
                 <View style={styles.unreadBadge}>
                   <Text style={styles.unreadText}>
@@ -118,7 +97,7 @@ export const MessagesScreen: React.FC = () => {
                 <Text style={[styles.userName, item.unreadCount > 0 && styles.userNameBold]}>
                   {item.otherUser.name}
                 </Text>
-                <Text style={styles.time}>{formatTime(item.lastMessageAt)}</Text>
+                <Text style={styles.time}>{timeAgo(item.lastMessageAt)}</Text>
               </View>
               <Text
                 style={[styles.preview, item.unreadCount > 0 && styles.previewBold]}

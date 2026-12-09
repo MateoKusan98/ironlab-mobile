@@ -1,5 +1,11 @@
 {
   "common": {
+    "relativeTime": {
+      "justNow": "now",
+      "minutes": "{{count}}m",
+      "hours": "{{count}}h",
+      "days": "{{count}}d"
+    },
     "save": "Save",
     "cancel": "Cancel",
     "back": "Back",

@@ -33,31 +33,9 @@ import {
 
 import { Card } from '../../components/ui';
 import { PostMetadata } from '@shared';
+import { UserAvatar } from '../../components/ui/UserAvatar';
+import { useRelativeTime } from '../../i18n/dateFormat';
 type Nav = NativeStackNavigationProp<RootStackParamList>;
-
-const formatRelativeTime = (dateStr: string) => {
-  const diff = Date.now() - new Date(dateStr).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return 'now';
-  if (mins < 60) return `${mins}m`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h`;
-  const days = Math.floor(hrs / 24);
-  if (days < 7) return `${days}d`;
-  return new Date(dateStr).toLocaleDateString();
-};
-
-const AvatarThumb = ({ name, avatar, size = 40 }: { name: string; avatar: string | null; size?: number }) => {
-  const initials = name.split(' ').filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
-  if (avatar) {
-    return <Image source={{ uri: avatar }} style={{ width: size, height: size, borderRadius: size / 2 }} />;
-  }
-  return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: palette.brand[600], alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ color: palette.white, fontWeight: '700', fontSize: size * 0.38 }}>{initials}</Text>
-    </View>
-  );
-};
 
 const PostTypeIcon = ({ type }: { type: FeedPost['type'] }) => {
   if (type === 'WORKOUT_SHARE') return <Barbell size={14} color={palette.brand[400]} weight="fill" />;
@@ -139,6 +117,7 @@ const PostCard = ({
   onUserPress: (userId: string, userName: string) => void;
 }) => {
   const { t } = useTranslation();
+  const timeAgo = useRelativeTime();
   const likeAnim = useRef(new Animated.Value(1)).current;
 
   const handleLike = () => {
@@ -165,7 +144,7 @@ const PostCard = ({
           accessibilityRole="button"
           accessibilityLabel={t('a11y.openProfile', { defaultValue: 'Open profile' }) + ': ' + post.user.name}
         >
-          <AvatarThumb name={post.user.name} avatar={post.user.avatar} size={38} />
+          <UserAvatar user={post.user} size={38} />
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.headerMeta}
@@ -177,7 +156,7 @@ const PostCard = ({
             <Text style={styles.userName}>{post.user.name}</Text>
             <PostTypeIcon type={post.type} />
           </View>
-          <Text style={styles.timeAgo}>{formatRelativeTime(post.createdAt)}</Text>
+          <Text style={styles.timeAgo}>{timeAgo(post.createdAt)}</Text>
         </TouchableOpacity>
         {post.userId === currentUserId && (
           <TouchableOpacity

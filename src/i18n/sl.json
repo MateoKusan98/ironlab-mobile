@@ -1,5 +1,11 @@
 {
   "common": {
+    "relativeTime": {
+      "justNow": "zdaj",
+      "minutes": "{{count}} min",
+      "hours": "{{count}} h",
+      "days": "{{count}} d"
+    },
     "save": "Shrani",
     "cancel": "Prekliči",
     "back": "Nazaj",

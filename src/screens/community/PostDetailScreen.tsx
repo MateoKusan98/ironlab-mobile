@@ -22,36 +22,17 @@ import { communityService, FeedPost, PostComment } from '../../services/communit
 import { useAuthStore } from '../../stores/auth.store';
 import { PostVideo } from '../../components/PostVideo';
 import { Heart, PaperPlaneTilt, DotsThree, Trophy, Barbell, MagnifyingGlass } from 'phosphor-react-native';
+import { UserAvatar } from '../../components/ui/UserAvatar';
+import { useRelativeTime } from '../../i18n/dateFormat';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'PostDetail'>;
   route: RouteProp<RootStackParamList, 'PostDetail'>;
 };
 
-const formatRelativeTime = (dateStr: string) => {
-  const diff = Date.now() - new Date(dateStr).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return 'now';
-  if (mins < 60) return `${mins}m`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h`;
-  return `${Math.floor(hrs / 24)}d`;
-};
-
-const AvatarThumb = ({ name, avatar, size = 36 }: { name: string; avatar: string | null; size?: number }) => {
-  const initials = name.split(' ').filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
-  if (avatar) {
-    return <Image source={{ uri: avatar }} style={{ width: size, height: size, borderRadius: size / 2 }} />;
-  }
-  return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: palette.brand[600], alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ color: palette.white, fontWeight: '700', fontSize: size * 0.38 }}>{initials}</Text>
-    </View>
-  );
-};
-
 export const PostDetailScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
+  const timeAgo = useRelativeTime();
   const { postId } = route.params;
   const { user } = useAuthStore();
   const [post, setPost] = useState<FeedPost | null>(null);
@@ -144,11 +125,11 @@ export const PostDetailScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const CommentItem = ({ item }: { item: PostComment }) => (
     <View style={styles.commentRow}>
-      <AvatarThumb name={item.user.name} avatar={item.user.avatar} size={32} />
+      <UserAvatar user={item.user} size={32} />
       <View style={styles.commentBubble}>
         <View style={styles.commentHeader}>
           <Text style={styles.commentAuthor}>{item.user.name}</Text>
-          <Text style={styles.commentTime}>{formatRelativeTime(item.createdAt)}</Text>
+          <Text style={styles.commentTime}>{timeAgo(item.createdAt)}</Text>
         </View>
         <Text style={styles.commentText}>{item.content}</Text>
       </View>
@@ -186,10 +167,10 @@ export const PostDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           ListHeaderComponent={
             <View style={styles.postSection}>
               <View style={styles.postHeader}>
-                <AvatarThumb name={post.user.name} avatar={post.user.avatar} size={42} />
+                <UserAvatar user={post.user} size={42} />
                 <View style={styles.postHeaderMeta}>
                   <Text style={styles.postAuthor}>{post.user.name}</Text>
-                  <Text style={styles.postTime}>{formatRelativeTime(post.createdAt)}</Text>
+                  <Text style={styles.postTime}>{timeAgo(post.createdAt)}</Text>
                 </View>
               </View>
               {post.content ? <Text style={styles.postContent}>{post.content}</Text> : null}

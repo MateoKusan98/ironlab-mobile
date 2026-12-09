@@ -4,9 +4,9 @@ import * as Sharing from 'expo-sharing';
 import { useTranslation } from 'react-i18next';
 import { palette, alpha } from '../../../theme';
 import type { SessionSet } from '../../../services/session.service';
-import { buildShareCard, formatVolume } from './shareCard';
+import { buildShareCard } from './shareCard';
 import { captureToFile } from './viewShot';
-import { formatWeight } from '../../../units/weight';
+import { formatVolume, formatWeight } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
 
 /** A story is 9:16; anything else gets cropped by Instagram. */

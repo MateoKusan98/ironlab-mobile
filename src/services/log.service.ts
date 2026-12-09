@@ -5,7 +5,7 @@ import { api } from './api';
 import { useAuthStore } from '../stores/auth.store';
 
 import { LogContext } from '@shared';
-const API_URL = process.env.EXPO_PUBLIC_API_URL || `http://localhost:3020/api`;
+import { API_URL } from './apiConfig';
 const APP_VERSION = Constants.expoConfig?.version ?? undefined;
 
 /**

@@ -5,6 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { Trophy, ChartBar, Barbell } from 'phosphor-react-native';
 import { localDateStr, parseLocalDate } from '../../../utils/localDate';
+import { safeLocaleDateString } from '../../../i18n';
+import { useDateLocale } from '../../../i18n/useDateLocale';
+import {
+  COMPETITION_QUICK_WEEKS, CompetitionType, isQuickPickMatch, isSameMonth, upcomingMonths, weeksFromNow, weeksUntil,
+} from './competitionDate';
 
 /**
  * The competition date: the sheet that sets it, the countdown banner, and the offseason banner shown instead.
@@ -14,53 +19,34 @@ import { localDateStr, parseLocalDate } from '../../../utils/localDate';
 
 // ─── Competition Date Modal ───────────────────────────────────────────────────
 
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const QUICK_WEEKS = [4, 8, 12, 16, 20, 24];
-
-function addWeeks(n: number): Date {
-  return new Date(Date.now() + n * 7 * 86_400_000);
-}
-
 export const CompDateModal: React.FC<{
   visible: boolean;
   currentDate: string | null;
   currentType: string | null;
-  onSave: (date: string, type: 'meet' | 'pr_test') => void;
+  onSave: (date: string, type: CompetitionType) => void;
   onClear: () => void;
   onClose: () => void;
 }> = ({ visible, currentDate, currentType, onSave, onClear, onClose }) => {
   const { t } = useTranslation();
-  const [type, setType] = useState<'meet' | 'pr_test'>('meet');
+  const locale = useDateLocale();
+  const [type, setType] = useState<CompetitionType>('meet');
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-
-  // Build next 14 months starting from current month
-  const monthOptions: { label: string; date: Date }[] = [];
-  const now = new Date();
-  for (let i = 1; i <= 14; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    monthOptions.push({
-      label: `${MONTHS[d.getMonth()]} ${d.getFullYear()}`,
-      date: d,
-    });
-  }
 
   useEffect(() => {
     if (visible) {
-      setType((currentType as 'meet' | 'pr_test') ?? 'meet');
+      setType((currentType as CompetitionType) ?? 'meet');
       setSelectedDate(currentDate ? parseLocalDate(currentDate) : null);
     }
   }, [visible, currentDate, currentType]);
 
-  const handleQuickPick = (weeks: number) => setSelectedDate(addWeeks(weeks));
+  const handleQuickPick = (weeks: number) => setSelectedDate(weeksFromNow(weeks));
 
   const handleConfirm = () => {
     if (!selectedDate) return;
     onSave(localDateStr(selectedDate), type);
   };
 
-  const weeksLeft = selectedDate
-    ? Math.ceil((selectedDate.getTime() - Date.now()) / (7 * 86_400_000))
-    : null;
+  const weeksLeft = selectedDate ? weeksUntil(selectedDate) : null;
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
@@ -101,9 +87,8 @@ export const CompDateModal: React.FC<{
           {/* Quick picks */}
           <Text style={comp.sectionLabel}>{t('aiCoach.competition.quickPick')}</Text>
           <View style={comp.quickRow}>
-            {QUICK_WEEKS.map((w) => {
-              const d = addWeeks(w);
-              const active = selectedDate && Math.abs(selectedDate.getTime() - d.getTime()) < 3 * 86_400_000;
+            {COMPETITION_QUICK_WEEKS.map((w) => {
+              const active = isQuickPickMatch(selectedDate, w);
               return (
                 <TouchableOpacity
                   accessibilityRole="button"
@@ -113,7 +98,7 @@ export const CompDateModal: React.FC<{
                 >
                   <Text style={[comp.quickBtnWks, active && comp.quickBtnTextActive]}>{w}wk</Text>
                   <Text style={[comp.quickBtnMonth, active && comp.quickBtnTextActive]}>
-                    {MONTHS[d.getMonth()]}
+                    {safeLocaleDateString(weeksFromNow(w), locale, { month: 'short' })}
                   </Text>
                 </TouchableOpacity>
               );
@@ -122,18 +107,18 @@ export const CompDateModal: React.FC<{
 
           {/* Month picker */}
           <Text style={comp.sectionLabel}>{t('aiCoach.competition.pickMonth')}</Text>
-          {monthOptions.map(({ label, date }) => {
-            const active = selectedDate &&
-              selectedDate.getMonth() === date.getMonth() &&
-              selectedDate.getFullYear() === date.getFullYear();
+          {upcomingMonths().map((month) => {
+            const active = isSameMonth(selectedDate, month);
             return (
               <TouchableOpacity
                 accessibilityRole="button"
-                key={label}
+                key={localDateStr(month)}
                 style={[comp.monthRow, active && comp.monthRowActive]}
-                onPress={() => setSelectedDate(date)}
+                onPress={() => setSelectedDate(month)}
               >
-                <Text style={[comp.monthLabel, active && comp.monthLabelActive]}>{label}</Text>
+                <Text style={[comp.monthLabel, active && comp.monthLabelActive]}>
+                  {safeLocaleDateString(month, locale, { month: 'short', year: 'numeric' })}
+                </Text>
                 {active && <Text style={comp.monthCheck}>✓</Text>}
               </TouchableOpacity>
             );
@@ -179,7 +164,7 @@ export const CompBanner: React.FC<{
   compType: string | null;
   onPress: () => void;
 }> = ({ compDate, compType, onPress }) => {
-  const weeksToComp = Math.ceil((new Date(compDate).getTime() - Date.now()) / (7 * 86_400_000));
+  const weeksToComp = weeksUntil(parseLocalDate(compDate));
   const label = compType === 'pr_test' ? 'PR Test' : 'Meet';
   const dateStr = parseLocalDate(compDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 

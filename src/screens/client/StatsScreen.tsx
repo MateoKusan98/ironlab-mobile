@@ -27,16 +27,12 @@ import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { useOpenExerciseHistory } from './exercise-history/useOpenExerciseHistory';
 import { RpeCalculatorButton } from './rpe-calculator/RpeCalculatorButton';
 import { localDateStr } from '../../utils/localDate';
+import { formatDate } from '../../i18n/dateFormat';
+import { useDateLocale } from '../../i18n/useDateLocale';
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 
 const fmtNum = (n: number): string => n.toLocaleString();
-
-const fmtDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-
-const fmtDay = (iso: string): string =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
 const MOOD_ICON: Record<string, React.ReactElement> = {
   tired:   <Moon size={18} weight="fill" color={theme.mood.tired} />,
@@ -279,6 +275,7 @@ const StrengthLiftRow: React.FC<{ liftKey: string; lift: StrengthLift }> = ({ li
 
 const PRRow: React.FC<{ pr: PRTimelineEntry }> = ({ pr }) => {
   const unit = useLiftingUnit();
+  const locale = useDateLocale();
   const { exName } = useExerciseName();
   const isTrue = pr.tier === 'pr';
   return (
@@ -290,7 +287,7 @@ const PRRow: React.FC<{ pr: PRTimelineEntry }> = ({ pr }) => {
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.prName}>{exName(pr.exerciseName)}</Text>
-        <Text style={styles.prMeta}>{formatWeight(pr.weight, unit)} × {pr.reps} · {fmtDay(pr.date)}</Text>
+        <Text style={styles.prMeta}>{formatWeight(pr.weight, unit)} × {pr.reps} · {formatDate(pr.date, locale, 'dayMonth')}</Text>
       </View>
       <View style={{ alignItems: 'flex-end' }}>
         <Text style={[styles.prValue, { color: isTrue ? palette.yellow[500] : palette.gray[200] }]}>{formatWeight(pr.weight, unit)}</Text>
@@ -436,6 +433,7 @@ type Tab = 'performance' | 'records' | 'body' | 'wellbeing';
 export const StatsScreen: React.FC = () => {
   const unit = useLiftingUnit();
   const { t } = useTranslation();
+  const locale = useDateLocale();
   const user = useAuthStore((s) => s.user);
   const [stats, setStats] = useState<AthleteStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -491,7 +489,7 @@ export const StatsScreen: React.FC = () => {
       <ScreenHeader
         left={<UserAvatar user={user} size={36} />}
         title={t('stats.title')}
-        subtitle={overview.firstSessionDate ? t('stats.trainingSince', { date: fmtDate(overview.firstSessionDate) }) : undefined}
+        subtitle={overview.firstSessionDate ? t('stats.trainingSince', { date: formatDate(overview.firstSessionDate, locale, 'monthYear') }) : undefined}
         right={<RpeCalculatorButton />}
       />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -790,13 +788,13 @@ export const StatsScreen: React.FC = () => {
                   <View style={styles.bwStat}>
                     <Text style={styles.bwVal}>{bodyweight[0].weight}kg</Text>
                     <Text style={styles.bwLabel}>{t('stats.firstLogged')}</Text>
-                    <Text style={styles.bwDate}>{fmtDate(bodyweight[0].date)}</Text>
+                    <Text style={styles.bwDate}>{formatDate(bodyweight[0].date, locale, 'monthYear')}</Text>
                   </View>
                   <Text style={[styles.bwArrow, { color: bodyweight[bodyweight.length - 1].weight <= bodyweight[0].weight ? palette.success[500] : palette.warning[500] }]}>→</Text>
                   <View style={styles.bwStat}>
                     <Text style={styles.bwVal}>{bodyweight[bodyweight.length - 1].weight}kg</Text>
                     <Text style={styles.bwLabel}>{t('stats.latest')}</Text>
-                    <Text style={styles.bwDate}>{fmtDate(bodyweight[bodyweight.length - 1].date)}</Text>
+                    <Text style={styles.bwDate}>{formatDate(bodyweight[bodyweight.length - 1].date, locale, 'monthYear')}</Text>
                   </View>
                 </View>
                 <View style={styles.bwMiniChart}>

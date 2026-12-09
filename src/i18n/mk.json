@@ -1,5 +1,11 @@
 {
   "common": {
+    "relativeTime": {
+      "justNow": "сега",
+      "minutes": "{{count}} мин",
+      "hours": "{{count}} ч",
+      "days": "{{count}} д"
+    },
     "save": "Зачувај",
     "cancel": "Откажи",
     "back": "Назад",

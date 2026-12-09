@@ -1,5 +1,5 @@
 import type { SessionSet } from '../../../../services/session.service';
-import { buildShareCard, formatVolume, MAX_SHARE_LIFTS } from '../shareCard';
+import { buildShareCard, MAX_SHARE_LIFTS } from '../shareCard';
 
 const set = (o: Partial<SessionSet>): SessionSet => ({
   id: 'x', sessionId: 's', exerciseName: 'Competition Squat', exerciseOrder: 0, setNumber: 1,
@@ -35,10 +35,5 @@ describe('share card', () => {
   it('caps the list so the story image stays readable', () => {
     const sets = Array.from({ length: 8 }, (_, i) => set({ exerciseName: `Lift ${i}`, exerciseOrder: i }));
     expect(buildShareCard(sets).lifts).toHaveLength(MAX_SHARE_LIFTS);
-  });
-
-  it('switches to tonnes past a tonne, rounding down so it never overstates', () => {
-    expect(formatVolume(850)).toBe('850 kg');
-    expect(formatVolume(12_490)).toBe('12.4 t');
   });
 });

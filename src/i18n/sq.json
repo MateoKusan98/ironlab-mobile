@@ -1,5 +1,11 @@
 {
   "common": {
+    "relativeTime": {
+      "justNow": "tani",
+      "minutes": "{{count}} min",
+      "hours": "{{count}} orë",
+      "days": "{{count}} d"
+    },
     "save": "Ruaj",
     "cancel": "Anulo",
     "back": "Kthehu",

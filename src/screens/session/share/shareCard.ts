@@ -1,5 +1,4 @@
 import type { SessionSet } from '../../../services/session.service';
-import { LiftingUnit, formatVolume as formatVolumeInUnit } from '../../../units/weight';
 
 /**
  * What goes on the shareable session image. Pure, so the numbers on the picture are
@@ -46,9 +45,4 @@ export function buildShareCard(sets: SessionSet[]): ShareCardData {
     .slice(0, MAX_SHARE_LIFTS)
     .map(({ name, weight, reps }) => ({ name, weight, reps }));
   return { setCount: done.length, volumeKg: Math.round(volumeKg), lifts };
-}
-
-/** "12,450 kg" → "12.4 t" past a tonne — see units/weight.ts formatVolume. */
-export function formatVolume(kg: number, unit: LiftingUnit = 'kg'): string {
-  return formatVolumeInUnit(kg, unit);
 }

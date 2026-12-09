@@ -14,11 +14,9 @@ import { theme, palette } from '../../theme';
 
 import { Card } from '../../components/ui';
 import { apiErrorMessage } from '../../utils/apiError';
+import { formatDate } from '../../i18n/dateFormat';
+import { useDateLocale } from '../../i18n/useDateLocale';
 type FilterStatus = 'PENDING' | 'THANKED' | 'REJECTED' | 'ALL';
-
-function fmtDate(iso: string) {
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING: palette.warning[400],
@@ -33,6 +31,7 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 export const AdminIdeasScreen: React.FC = () => {
+  const locale = useDateLocale();
   const [ideas, setIdeas] = useState<IdeaSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterStatus>('PENDING');
@@ -131,7 +130,7 @@ export const AdminIdeasScreen: React.FC = () => {
 
         <Text style={styles.ideaContent}>{item.content}</Text>
 
-        <Text style={styles.ideaDate}>Submitted {fmtDate(item.createdAt)}</Text>
+        <Text style={styles.ideaDate}>Submitted {formatDate(item.createdAt, locale, 'dayMonthYear')}</Text>
 
         {isPending && (
           <View style={styles.actions}>

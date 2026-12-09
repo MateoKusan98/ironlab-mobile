@@ -7,6 +7,11 @@ import { palette, alpha } from '../../../theme';
 import { FormValue, FormValues, asNumber, asOptionalText, asStringList, asText, asTriState } from '@shared';
 import { DONT_KNOW, Option, Question, TFunction } from './questions';
 import { localDateStr, parseLocalDate } from '../../../utils/localDate';
+import { safeLocaleDateString } from '../../../i18n';
+import { useDateLocale } from '../../../i18n/useDateLocale';
+import {
+  COMPETITION_QUICK_WEEKS, CompetitionType, isQuickPickMatch, isSameMonth, upcomingMonths, weeksFromNow,
+} from '../plan/competitionDate';
 
 const SingleChoice = ({ options, value, onChange }: { options: Option[]; value: string; onChange: (v: string) => void }) => (
   <View style={q.optionList}>
@@ -140,13 +145,9 @@ const FocusSlider = ({ value, onChange, t }: { value: string; onChange: (v: stri
 );
 
 // ─── Competition / PR-test date field ────────────────────────────────────────
-// Mirrors the quick-pick + month-picker UX of CompDateModal so setting a target
-// date feels identical wherever the athlete does it. Stores competitionDate as an
-// ISO 'YYYY-MM-DD' string (or null) and competitionType as 'meet' | 'pr_test'.
-
-const CD_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const CD_QUICK_WEEKS = [4, 8, 12, 16, 20, 24];
-const cdAddWeeks = (n: number): Date => new Date(Date.now() + n * 7 * 86_400_000);
+// Same quick-pick + month-picker as CompDateModal (shared logic in
+// plan/competitionDate) so setting a target date feels identical wherever the
+// athlete does it. Stores competitionDate as a local 'YYYY-MM-DD' string (or null).
 
 const CompDateField = ({
   date,
@@ -155,20 +156,14 @@ const CompDateField = ({
   t,
 }: {
   date: string | null;
-  type: 'meet' | 'pr_test' | null;
-  onChange: (date: string | null, type: 'meet' | 'pr_test' | null) => void;
+  type: CompetitionType | null;
+  onChange: (date: string | null, type: CompetitionType | null) => void;
   t: TFunction;
 }) => {
+  const locale = useDateLocale();
   const selected = date ? parseLocalDate(date) : null;
 
-  const monthOptions: { label: string; date: Date }[] = [];
-  const now = new Date();
-  for (let i = 1; i <= 14; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    monthOptions.push({ label: `${CD_MONTHS[d.getMonth()]} ${d.getFullYear()}`, date: d });
-  }
-
-  const pickType = (next: 'meet' | 'pr_test' | null) => {
+  const pickType = (next: CompetitionType | null) => {
     if (next === null) onChange(null, null);
     else onChange(date, next);
   };
@@ -203,9 +198,9 @@ const CompDateField = ({
         <>
           <Text style={cd.sectionLabel}>{t('aiCoach.competition.quickPick')}</Text>
           <View style={cd.quickRow}>
-            {CD_QUICK_WEEKS.map((w) => {
-              const d = cdAddWeeks(w);
-              const active = selected && Math.abs(selected.getTime() - d.getTime()) < 3 * 86_400_000;
+            {COMPETITION_QUICK_WEEKS.map((w) => {
+              const d = weeksFromNow(w);
+              const active = isQuickPickMatch(selected, w);
               return (
                 <TouchableOpacity
                   accessibilityRole="button"
@@ -214,7 +209,7 @@ const CompDateField = ({
                   onPress={() => onChange(localDateStr(d), type)}
                 >
                   <Text style={[cd.quickWks, active && cd.quickTextActive]}>{w}wk</Text>
-                  <Text style={[cd.quickMonth, active && cd.quickTextActive]}>{CD_MONTHS[d.getMonth()]}</Text>
+                  <Text style={[cd.quickMonth, active && cd.quickTextActive]}>{safeLocaleDateString(d, locale, { month: 'short' })}</Text>
                 </TouchableOpacity>
               );
             })}
@@ -222,18 +217,18 @@ const CompDateField = ({
 
           <Text style={cd.sectionLabel}>{t('aiCoach.competition.pickMonth')}</Text>
           <View style={cd.monthWrap}>
-            {monthOptions.map(({ label, date: d }) => {
-              const active = selected &&
-                selected.getMonth() === d.getMonth() &&
-                selected.getFullYear() === d.getFullYear();
+            {upcomingMonths().map((month) => {
+              const active = isSameMonth(selected, month);
               return (
                 <TouchableOpacity
                   accessibilityRole="button"
-                  key={label}
+                  key={localDateStr(month)}
                   style={[cd.monthChip, active && cd.monthChipActive]}
-                  onPress={() => onChange(localDateStr(d), type)}
+                  onPress={() => onChange(localDateStr(month), type)}
                 >
-                  <Text style={[cd.monthText, active && cd.monthTextActive]}>{label}</Text>
+                  <Text style={[cd.monthText, active && cd.monthTextActive]}>
+                    {safeLocaleDateString(month, locale, { month: 'short', year: 'numeric' })}
+                  </Text>
                 </TouchableOpacity>
               );
             })}

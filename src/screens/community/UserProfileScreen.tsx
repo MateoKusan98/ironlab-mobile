@@ -6,10 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
-  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
@@ -19,25 +17,19 @@ import { communityService, FeedPost } from '../../services/community.service';
 import { messagingService } from '../../services/messaging.service';
 import { useAuthStore } from '../../stores/auth.store';
 import { ChatCircleDots, Heart, ChatCircle, Barbell, Trophy } from 'phosphor-react-native';
+import { UserAvatar } from '../../components/ui/UserAvatar';
+import { useRelativeTime } from '../../i18n/dateFormat';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'UserProfile'>;
   route: RouteProp<RootStackParamList, 'UserProfile'>;
 };
 
-const formatRelativeTime = (dateStr: string, t: TFunction) => {
-  const diff = Date.now() - new Date(dateStr).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 60) return t('userProfile.minutesAgo', { count: mins });
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return t('userProfile.hoursAgo', { count: hrs });
-  return t('userProfile.daysAgo', { count: Math.floor(hrs / 24) });
-};
-
 export const UserProfileScreen: React.FC<Props> = ({ navigation, route }) => {
   const { userId, userName } = route.params;
   const { user: me } = useAuthStore();
   const { t } = useTranslation();
+  const timeAgo = useRelativeTime();
   const [posts, setPosts] = useState<FeedPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [startingConv, setStartingConv] = useState(false);
@@ -75,7 +67,6 @@ export const UserProfileScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const profileUser = posts[0]?.user;
-  const initials = userName.split(' ').filter(Boolean).map((n: string) => n[0]).join('').toUpperCase().slice(0, 2);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -87,13 +78,9 @@ export const UserProfileScreen: React.FC<Props> = ({ navigation, route }) => {
 
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.profileSection}>
-          {profileUser?.avatar ? (
-            <Image source={{ uri: profileUser.avatar }} style={styles.avatar} />
-          ) : (
-            <View style={[styles.avatar, styles.avatarFallback]}>
-              <Text style={styles.avatarInitials}>{initials}</Text>
-            </View>
-          )}
+          <View style={styles.avatarGap}>
+            <UserAvatar user={{ name: userName, avatar: profileUser?.avatar }} size={80} />
+          </View>
           <Text style={styles.profileName}>{userName}</Text>
           <Text style={styles.postCount}>{t('userProfile.postsCount', { count: posts.length })}</Text>
 
@@ -137,7 +124,7 @@ export const UserProfileScreen: React.FC<Props> = ({ navigation, route }) => {
                   {post.type === 'PR_SHARE' && (
                     <Trophy size={14} color={palette.warning[400]} weight="fill" />
                   )}
-                  <Text style={styles.miniCardTime}>{formatRelativeTime(post.createdAt, t)}</Text>
+                  <Text style={styles.miniCardTime}>{timeAgo(post.createdAt)}</Text>
                 </View>
                 {post.content ? (
                   <Text style={styles.miniCardContent} numberOfLines={3}>
@@ -190,9 +177,7 @@ const styles = StyleSheet.create({
   backBtn: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   headerTitle: { flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '700', color: theme.colors.text },
   profileSection: { alignItems: 'center', padding: 24, borderBottomWidth: 1, borderBottomColor: theme.colors.border },
-  avatar: { width: 80, height: 80, borderRadius: 40, marginBottom: 12 },
-  avatarFallback: { backgroundColor: palette.brand[600], alignItems: 'center', justifyContent: 'center' },
-  avatarInitials: { color: palette.white, fontWeight: '700', fontSize: 28 },
+  avatarGap: { marginBottom: 12 },
   profileName: { fontSize: 20, fontWeight: '700', color: theme.colors.text, marginBottom: 4 },
   postCount: { fontSize: 14, color: theme.colors.textSecondary, marginBottom: 16 },
   messageBtn: {
