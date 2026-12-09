@@ -59,5 +59,5 @@ const styles = StyleSheet.create({
   hint: { color: palette.gray[400], fontSize: 12, marginBottom: 16 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   cell: { width: '48%' },
-  readOnly: { opacity: 0.7, backgroundColor: theme.colors.backgroundSecondary },
+  readOnly: { opacity: 0.7, backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
 });

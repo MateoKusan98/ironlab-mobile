@@ -192,18 +192,18 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12 },
   title: { flex: 1, fontSize: 20, fontWeight: '700', color: theme.colors.text },
-  count: { fontSize: 13, color: palette.gray[500], backgroundColor: palette.gray[800], paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
+  count: { fontSize: 13, color: palette.gray[500], backgroundColor: theme.glass.fillStrong, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
 
   searchRow: { flexDirection: 'row', paddingHorizontal: 16, marginBottom: 8, gap: 8 },
   search: {
-    flex: 1, backgroundColor: palette.gray[900], borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10,
-    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: palette.gray[700],
+    flex: 1, backgroundColor: theme.glass.fillStrong, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10,
+    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: theme.glass.border,
   },
   searchBtn: { backgroundColor: palette.brand[600], borderRadius: 10, paddingHorizontal: 16, justifyContent: 'center' },
   searchBtnText: { color: palette.white, fontWeight: '700', fontSize: 13 },
 
   filterRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 8, marginBottom: 10, flexWrap: 'wrap' },
-  filterChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700] },
+  filterChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border },
   filterChipActive: { backgroundColor: palette.brand[600] + '33', borderColor: palette.brand[500] },
   filterChipText: { fontSize: 12, color: palette.gray[400] },
   filterChipTextActive: { color: palette.brand[300], fontWeight: '600' },
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   levelBadge: { borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2, borderWidth: 1 },
   levelText: { fontSize: 10, fontWeight: '700' },
   source: { fontSize: 11, color: palette.gray[500] },
-  statusBadge: { backgroundColor: palette.gray[800], borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
+  statusBadge: { backgroundColor: theme.glass.fillStrong, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
   statusText: { fontSize: 11, fontWeight: '700', color: palette.gray[300] },
   time: { flex: 1, textAlign: 'right', fontSize: 11, color: palette.gray[600] },
 

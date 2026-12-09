@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     marginHorizontal: 24,
-    backgroundColor: theme.colors.backgroundSecondary,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,
     borderRadius: 16,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { palette } from '../../../theme';
+import { palette, theme } from '../../../theme';
 import type { PlateSet } from '../../../utils/plateMath';
 import { prescribedInUnit } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
@@ -78,9 +78,9 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: palette.gray[600],
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
   },
-  chipDone: { borderColor: palette.brand[600], backgroundColor: palette.gray[900] },
+  chipDone: { borderColor: palette.brand[600], backgroundColor: theme.glass.fill },
   chipText: { fontSize: 13, fontWeight: '600', color: palette.gray[200] },
   chipTextDone: { color: palette.brand[400] },
 });

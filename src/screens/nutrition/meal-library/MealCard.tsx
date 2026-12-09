@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     height: 28,
     marginRight: 12,
     borderRadius: 14,
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },

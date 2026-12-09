@@ -247,7 +247,10 @@ const inj = StyleSheet.create({
 
   injuryRow: {
     flexDirection: 'row', gap: 10, marginBottom: 10,
-    backgroundColor: palette.gray[900], borderRadius: 10, padding: 12,
+    backgroundColor: theme.glass.fill, borderRadius: 10, padding: 12,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   injuryDot: { fontSize: 14, color: palette.warning[400], marginTop: 1 },
   injuryExercise: { fontSize: 13, fontWeight: '700', color: palette.warning[400], marginBottom: 2 },

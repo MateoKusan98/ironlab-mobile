@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     alignItems: 'center',
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,
   },

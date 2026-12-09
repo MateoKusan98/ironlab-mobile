@@ -411,8 +411,8 @@ const s = StyleSheet.create({
   searchWrap: {
     flexDirection: 'row', alignItems: 'center', gap: 8,
     marginHorizontal: 20, marginBottom: 12, paddingHorizontal: 14, paddingVertical: 10,
-    backgroundColor: palette.gray[900], borderRadius: 12,
-    borderWidth: 1, borderColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong, borderRadius: 12,
+    borderWidth: 1, borderColor: theme.glass.border,
   },
   searchIcon: { fontSize: 14 },
   searchInput: { flex: 1, color: palette.white, fontSize: 14, padding: 0 },
@@ -427,8 +427,8 @@ const s = StyleSheet.create({
   noResults: { color: palette.gray[500], fontSize: 14, textAlign: 'center', marginTop: 40 },
 
   card: {
-    backgroundColor: theme.colors.card, borderRadius: 16, marginBottom: 12,
-    borderWidth: 1, borderColor: palette.gray[800], overflow: 'hidden',
+    backgroundColor: theme.glass.fill, borderRadius: 16, marginBottom: 12,
+    borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop, overflow: 'hidden',
   },
   cardDirty: { borderColor: palette.brand[700] },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16 },

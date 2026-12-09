@@ -117,9 +117,10 @@ export const Accordion: React.FC<AccordionProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: palette.gray[950],
+    backgroundColor: theme.glass.fill,
     borderWidth: 1,
-    borderColor: palette.gray[800],
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
     borderRadius: theme.borderRadius.lg,
     overflow: 'hidden',
     marginBottom: theme.spacing.md,

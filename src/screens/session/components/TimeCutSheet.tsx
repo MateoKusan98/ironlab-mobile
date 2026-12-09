@@ -85,8 +85,8 @@ function describeChange(c: TimeCutChange, exName: (n: string) => string, t: Retu
 
 const styles = StyleSheet.create({
   options: { flexDirection: 'row', gap: 8, marginTop: 4 },
-  option: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 10, backgroundColor: palette.gray[800], borderWidth: 1, borderColor: palette.gray[700] },
-  optionPicked: { borderColor: palette.brand[500], backgroundColor: palette.gray[700] },
+  option: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 10, backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
+  optionPicked: { borderColor: palette.brand[500], backgroundColor: theme.glass.fillStrong },
   optionText: { fontSize: 14, fontWeight: '700', color: theme.colors.text },
   preview: { marginTop: 14, gap: 6 },
   change: { fontSize: 14, color: theme.colors.text },

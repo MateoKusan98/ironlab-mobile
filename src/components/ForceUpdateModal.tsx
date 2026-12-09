@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     width: 88,
     height: 88,
     borderRadius: theme.borderRadius.full,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.border,
     alignItems: 'center',

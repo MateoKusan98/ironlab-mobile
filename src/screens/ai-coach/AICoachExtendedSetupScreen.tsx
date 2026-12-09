@@ -363,13 +363,13 @@ const s = StyleSheet.create({
   topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, gap: 12 },
   backBtn: { width: 32 },
   backIcon: { color: palette.white, fontSize: 28 },
-  progressTrack: { flex: 1, height: 3, backgroundColor: palette.gray[800], borderRadius: 2, overflow: 'hidden' },
+  progressTrack: { flex: 1, height: 3, backgroundColor: theme.glass.fillStrong, borderRadius: 2, overflow: 'hidden' },
   progressFill: { height: '100%', backgroundColor: palette.brand[500], borderRadius: 2 },
   skipBtn: {},
   skipText: { color: palette.gray[500], fontSize: 13 },
 
   tabs: { paddingHorizontal: 16, gap: 8, paddingBottom: 8 },
-  tab: { width: 36, height: 36, borderRadius: 10, backgroundColor: palette.gray[900], alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: palette.gray[800] },
+  tab: { width: 36, height: 36, borderRadius: 10, backgroundColor: theme.glass.fillStrong, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.glass.border },
   tabActive: { borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.1) },
 
   scrollContent: { paddingHorizontal: 20, paddingTop: 12 },

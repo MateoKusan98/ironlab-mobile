@@ -81,9 +81,9 @@ export const fat = StyleSheet.create({
   // Notes
   noteInputRow: { flexDirection: 'row', gap: 10, marginBottom: 22, alignItems: 'flex-end' },
   noteInput: {
-    flex: 1, minHeight: 48, maxHeight: 120, backgroundColor: palette.gray[900],
+    flex: 1, minHeight: 48, maxHeight: 120, backgroundColor: theme.glass.fillStrong,
     borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12,
-    color: palette.white, fontSize: 14, borderWidth: 1, borderColor: palette.gray[800],
+    color: palette.white, fontSize: 14, borderWidth: 1, borderColor: theme.glass.border,
   },
   noteAddBtn: {
     backgroundColor: palette.brand[600], borderRadius: 12,
@@ -93,7 +93,10 @@ export const fat = StyleSheet.create({
   noteAddBtnText: { fontSize: 14, fontWeight: '700', color: palette.white },
   noteCard: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 10,
-    backgroundColor: palette.gray[900], borderRadius: 10, padding: 12, marginBottom: 10,
+    backgroundColor: theme.glass.fill, borderRadius: 10, padding: 12, marginBottom: 10,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   noteCat: {
     fontSize: 10, fontWeight: '700', color: palette.brand[400],

@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   },
   addText: { color: theme.colors.primary, fontWeight: theme.fontWeight.semibold },
   exerciseCard: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing.md,
     marginBottom: theme.spacing.sm,

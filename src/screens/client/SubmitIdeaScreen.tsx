@@ -172,18 +172,18 @@ const styles = StyleSheet.create({
   successBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.success[500] + '22', borderRadius: 10, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: palette.success[500] + '55' },
   successText: { fontSize: 14, color: palette.success[300], fontWeight: '600' },
 
-  inputCard: { backgroundColor: palette.gray[900], borderRadius: 14, padding: 14, borderWidth: 1, borderColor: palette.gray[800], marginBottom: 24 },
+  inputCard: { backgroundColor: theme.glass.fill, borderRadius: 14, padding: 14, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop, marginBottom: 24 },
   inputLabel: { fontSize: 12, fontWeight: '700', color: palette.gray[400], letterSpacing: 0.5, marginBottom: 8 },
   input: {
     minHeight: 140,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 10,
     padding: 12,
     color: theme.colors.text,
     fontSize: 14,
     lineHeight: 22,
     borderWidth: 1,
-    borderColor: palette.gray[700],
+    borderColor: theme.glass.border,
   },
   charCount: { fontSize: 11, color: palette.gray[600], textAlign: 'right', marginTop: 6, marginBottom: 14 },
   submitBtn: {
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   historySection: { marginTop: 4 },
   historyTitle: { fontSize: 13, fontWeight: '700', color: palette.gray[400], letterSpacing: 0.5, marginBottom: 10 },
 
-  ideaCard: { backgroundColor: palette.gray[900], borderRadius: 10, padding: 12, marginBottom: 10, borderWidth: 1, borderColor: palette.gray[800] },
+  ideaCard: { backgroundColor: theme.glass.fill, borderRadius: 10, padding: 12, marginBottom: 10, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
   ideaContent: { fontSize: 13, color: palette.gray[300], lineHeight: 20, marginBottom: 8 },
   ideaMeta: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   ideaStatus: { fontSize: 11, fontWeight: '700' },

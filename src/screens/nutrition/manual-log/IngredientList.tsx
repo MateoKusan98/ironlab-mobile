@@ -45,7 +45,7 @@ export const IngredientList: React.FC<Props> = ({ ingredients, onRemove }) => {
 const styles = StyleSheet.create({
   list: { marginBottom: 16, gap: 10 },
   item: {
-    backgroundColor: theme.colors.backgroundSecondary,
+    backgroundColor: theme.glass.fill,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,
     borderRadius: 12,
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },

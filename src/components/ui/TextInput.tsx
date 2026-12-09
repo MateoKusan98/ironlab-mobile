@@ -71,9 +71,9 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: palette.gray[950],
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
-    borderColor: palette.gray[800],
+    borderColor: theme.glass.border,
     borderRadius: theme.borderRadius.md,
     paddingHorizontal: theme.spacing.md,
     minHeight: 64,

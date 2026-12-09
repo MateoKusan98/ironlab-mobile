@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   sendText: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.semibold, color: theme.colors.text },
   scrollView: { flex: 1, paddingHorizontal: theme.spacing.md },
   noteCard: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: theme.borderRadius.md,
     padding: theme.spacing.md,
     marginBottom: theme.spacing.sm,

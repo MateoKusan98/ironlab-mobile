@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
   dotWrap: { flex: 1, paddingVertical: 6 },
   dot: {
     height: 10, borderRadius: 5,
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1, borderColor: theme.colors.border,
   },
 
@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: theme.spacing.md, paddingVertical: theme.spacing.sm,
     borderRadius: theme.borderRadius.full,
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1, borderColor: 'transparent',
   },
   chipActive: {

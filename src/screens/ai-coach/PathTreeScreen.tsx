@@ -192,7 +192,7 @@ const s = StyleSheet.create({
 
   foundation: {
     flexDirection: 'row', alignItems: 'center', gap: 12,
-    backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700],
+    backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop,
     borderRadius: 14, padding: 14,
   },
   foundationCurrent: { borderColor: palette.brand[400], backgroundColor: alpha(palette.brand[600], 0.10) },
@@ -203,7 +203,7 @@ const s = StyleSheet.create({
   branchStem: { color: palette.gray[700], fontSize: 16, textAlign: 'center', marginVertical: 2 },
 
   branch: {
-    backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[800],
+    backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop,
     borderRadius: 14, padding: 14, marginBottom: 10, opacity: 0.7,
   },
   branchCurrent: { opacity: 1, borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.06) },
@@ -223,7 +223,7 @@ const s = StyleSheet.create({
 
   msRow: {
     flexDirection: 'row', alignItems: 'center', gap: 12,
-    backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[800],
+    backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop,
     borderRadius: 12, padding: 12, marginBottom: 8,
   },
   msRowDone: { borderColor: palette.brand[600], backgroundColor: alpha(palette.brand[600], 0.06) },
@@ -233,6 +233,6 @@ const s = StyleSheet.create({
   msLabel: { color: palette.gray[300], fontSize: 14, fontWeight: '700', flex: 1 },
   msLabelDone: { color: palette.white },
   msMeta: { color: palette.gray[500], fontSize: 12, fontWeight: '600', marginLeft: 8 },
-  progressTrack: { height: 6, backgroundColor: palette.gray[800], borderRadius: 3, overflow: 'hidden' },
+  progressTrack: { height: 6, backgroundColor: theme.glass.fillStrong, borderRadius: 3, overflow: 'hidden' },
   progressFill: { height: '100%', backgroundColor: palette.brand[500], borderRadius: 3 },
 });

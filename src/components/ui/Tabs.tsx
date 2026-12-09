@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.md,
   },
   pillContainer: {
-    backgroundColor: palette.gray[900],
+    backgroundColor: theme.glass.fill,
     borderRadius: theme.borderRadius.full,
     padding: theme.spacing.xs,
   },
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.borderRadius.full,
   },
   activePillTab: {
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     ...theme.shadow.sm,
   },
   label: {

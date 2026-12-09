@@ -83,7 +83,7 @@ export const ComponentPicker: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,

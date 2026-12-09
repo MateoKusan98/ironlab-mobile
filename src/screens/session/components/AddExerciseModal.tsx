@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   close: { fontSize: 18, color: palette.gray[400] },
   searchInput: {
     margin: 16,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 13,

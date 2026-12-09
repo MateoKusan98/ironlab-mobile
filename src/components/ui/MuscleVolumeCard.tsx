@@ -134,7 +134,7 @@ export const MuscleVolumeCard: React.FC = () => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: palette.zinc[900],
+    backgroundColor: theme.glass.fill,
     borderRadius: 18,
     paddingHorizontal: 18,
     paddingTop: 18,

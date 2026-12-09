@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
-import { palette, alpha } from '../../../theme';
+import { palette, alpha, theme } from '../../../theme';
 import { FormValue, FormValues, asNumber, asOptionalText, asStringList, asText, asTriState } from '@shared';
 import { DONT_KNOW, Option, Question, TFunction } from './questions';
 import { localDateStr, parseLocalDate } from '../../../utils/localDate';
@@ -279,7 +279,7 @@ const fs = StyleSheet.create({
     left: 10,
     right: 10,
     height: 2,
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 1,
   },
   dotsRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -287,7 +287,7 @@ const fs = StyleSheet.create({
   dot: {
     width: 18, height: 18, borderRadius: 9,
     borderWidth: 2, borderColor: palette.gray[600],
-    backgroundColor: palette.gray[900],
+    backgroundColor: theme.glass.fillStrong,
     alignItems: 'center', justifyContent: 'center',
   },
   dotActive: { borderColor: palette.brand[500], backgroundColor: palette.brand[500] },
@@ -302,7 +302,7 @@ const fs = StyleSheet.create({
 
 const q = StyleSheet.create({
   optionList: { gap: 10 },
-  optionCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: palette.gray[900], borderRadius: 14, padding: 16, borderWidth: 1, borderColor: palette.gray[800] },
+  optionCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: theme.glass.fill, borderRadius: 14, padding: 16, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
   optionSelected: { borderColor: palette.brand[600], backgroundColor: alpha(palette.brand[600], 0.08) },
   optionText: { color: palette.gray[300], fontSize: 14, fontWeight: '600' },
   optionTextSelected: { color: palette.brand[400] },
@@ -310,20 +310,20 @@ const q = StyleSheet.create({
   radioSelected: { borderColor: palette.brand[500], backgroundColor: palette.brand[500] },
   radioInner: { width: 8, height: 8, borderRadius: 4, backgroundColor: palette.white },
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  chip: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20, backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700], flexDirection: 'row', alignItems: 'center', gap: 6 },
+  chip: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20, backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border, flexDirection: 'row', alignItems: 'center', gap: 6 },
   chipSelected: { borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.12) },
   optionLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
   chipText: { color: palette.gray[400], fontSize: 13, fontWeight: '600' },
   chipTextSelected: { color: palette.brand[400] },
   numberRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  numberInput: { backgroundColor: palette.gray[900], borderRadius: 12, paddingHorizontal: 20, paddingVertical: 14, color: palette.white, fontSize: 24, fontWeight: '700', borderWidth: 1, borderColor: palette.gray[700], minWidth: 100, textAlign: 'center' },
+  numberInput: { backgroundColor: theme.glass.fillStrong, borderRadius: 12, paddingHorizontal: 20, paddingVertical: 14, color: palette.white, fontSize: 24, fontWeight: '700', borderWidth: 1, borderColor: theme.glass.border, minWidth: 100, textAlign: 'center' },
   numberUnit: { color: palette.gray[400], fontSize: 16 },
-  boolBtn: { flex: 1, paddingVertical: 14, borderRadius: 14, backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700], alignItems: 'center' },
+  boolBtn: { flex: 1, paddingVertical: 14, borderRadius: 14, backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border, alignItems: 'center' },
   boolBtnSelected: { borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.12) },
   boolText: { color: palette.gray[400], fontSize: 15, fontWeight: '700' },
   boolTextSelected: { color: palette.brand[400] },
   sliderRow: { flexDirection: 'row', gap: 10 },
-  sliderDot: { flex: 1, aspectRatio: 1, borderRadius: 12, backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700], alignItems: 'center', justifyContent: 'center' },
+  sliderDot: { flex: 1, aspectRatio: 1, borderRadius: 12, backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border, alignItems: 'center', justifyContent: 'center' },
   sliderDotActive: { backgroundColor: alpha(palette.brand[600], 0.15), borderColor: palette.brand[500] },
   sliderDotText: { color: palette.gray[500], fontSize: 16, fontWeight: '700' },
   sliderDotTextActive: { color: palette.brand[400] },
@@ -331,7 +331,7 @@ const q = StyleSheet.create({
 
 
 const f = StyleSheet.create({
-  textArea: { backgroundColor: palette.gray[900], borderRadius: 12, padding: 14, color: palette.white, fontSize: 14, borderWidth: 1, borderColor: palette.gray[700], minHeight: 80, textAlignVertical: 'top' },
+  textArea: { backgroundColor: theme.glass.fillStrong, borderRadius: 12, padding: 14, color: palette.white, fontSize: 14, borderWidth: 1, borderColor: theme.glass.border, minHeight: 80, textAlignVertical: 'top' },
   textAreaLarge: { minHeight: 200, fontSize: 13 },
   dontKnowBtn: {
     marginTop: 12,

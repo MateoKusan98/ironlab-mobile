@@ -67,7 +67,7 @@ export const LiftingUnitSection: React.FC = () => {
 
 const styles = StyleSheet.create({
   section: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 16,
     padding: 18,
     marginBottom: 16,
@@ -83,8 +83,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: palette.gray[700],
-    backgroundColor: palette.gray[800],
+    borderColor: theme.glass.border,
+    backgroundColor: theme.glass.fillStrong,
   },
   btnActive: { backgroundColor: palette.brand[600], borderColor: palette.brand[500] },
   btnText: { fontSize: 14, fontWeight: '700', color: palette.gray[300] },

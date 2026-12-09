@@ -92,14 +92,14 @@ const styles = StyleSheet.create({
   countdown: { fontSize: 30, fontWeight: '800', letterSpacing: -1 },
   controls: { flexDirection: 'row', gap: 6, alignItems: 'center' },
   btn: {
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 7,
   },
   btnText: { fontSize: 13, fontWeight: '700', color: theme.colors.text },
   skipBtn: {
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 7,

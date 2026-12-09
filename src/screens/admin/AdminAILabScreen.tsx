@@ -54,7 +54,7 @@ function PhaseBar({ week, total, phase }: { week: number; total: number; phase: 
 }
 
 const phasebar = StyleSheet.create({
-  track: { height: 6, backgroundColor: palette.gray[800], borderRadius: 3, marginTop: 6, overflow: 'hidden' },
+  track: { height: 6, backgroundColor: theme.glass.fillStrong, borderRadius: 3, marginTop: 6, overflow: 'hidden' },
   fill:  { height: '100%', borderRadius: 3, position: 'absolute', left: 0 },
   label: { fontSize: 10, fontWeight: '700', textAlign: 'right', marginTop: 2 },
 });
@@ -488,8 +488,8 @@ const edit = StyleSheet.create({
   fieldLabel:    { fontSize: 12, fontWeight: '600', color: palette.gray[300] },
   fieldHint:     { fontSize: 10, color: palette.gray[600], fontStyle: 'italic' },
   input: {
-    backgroundColor: palette.gray[900], borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9,
-    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9,
+    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: theme.glass.border,
   },
   inputMultiline: { minHeight: 64, textAlignVertical: 'top' },
   chipRow:     { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
@@ -1091,8 +1091,8 @@ const picker = StyleSheet.create({
   title:  { fontSize: 18, fontWeight: '700', color: theme.colors.text },
   close:  { fontSize: 22, color: palette.gray[400] },
   search: {
-    backgroundColor: palette.gray[900], borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10,
-    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10,
+    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: theme.glass.border,
   },
   item:       { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: palette.gray[800] },
   name:       { fontSize: 14, fontWeight: '600', color: theme.colors.text },
@@ -1124,7 +1124,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 11, fontWeight: '700', color: palette.brand[400], textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 },
 
   statGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 10 },
-  statCell: { flex: 1, minWidth: '45%', backgroundColor: palette.gray[800], borderRadius: 8, padding: 10 },
+  statCell: { flex: 1, minWidth: '45%', backgroundColor: theme.glass.fill, borderRadius: 8, padding: 10, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
   statBig:  { fontSize: 18, fontWeight: '800', color: theme.colors.text },
   statOf:   { fontSize: 13, fontWeight: '400', color: palette.gray[500] },
   statSub:  { fontSize: 10, color: palette.gray[500], marginTop: 2 },
@@ -1157,7 +1157,7 @@ const styles = StyleSheet.create({
   ermGrid:  { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
   ermField: { width: '47%' },
   input: {
-    backgroundColor: palette.gray[800], borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9,
-    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9,
+    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: theme.glass.border,
   },
 });

@@ -99,7 +99,7 @@ export const BreakDownPanel: React.FC<Props> = ({ meal, onSave }) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,

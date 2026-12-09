@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingBottom: 100 },
   
   progressBox: {
-      backgroundColor: theme.colors.card,
+      backgroundColor: theme.glass.fill,
       borderRadius: 16,
       padding: 20,
       borderWidth: 1,
@@ -203,14 +203,14 @@ const styles = StyleSheet.create({
   },
   progressLabel: { color: palette.gray[400], fontSize: 14, marginBottom: 8 },
   progressNumbers: { fontSize: 32, fontWeight: 'bold', marginBottom: 12 },
-  progressBar: { height: 6, backgroundColor: theme.colors.cardElevated, borderRadius: 3, overflow: 'hidden' },
+  progressBar: { height: 6, backgroundColor: theme.glass.fillStrong, borderRadius: 3, overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 3 },
   warningText: { color: palette.error[400], fontSize: 12, marginTop: 12 },
 
   instructions: { color: palette.gray[400], fontSize: 14, marginBottom: 20, lineHeight: 20 },
 
   blockCard: {
-      backgroundColor: theme.colors.card,
+      backgroundColor: theme.glass.fill,
       borderRadius: 16,
       padding: 16,
       borderWidth: 1,
@@ -227,8 +227,8 @@ const styles = StyleSheet.create({
   blockNameVal: { color: palette.white, fontSize: 18, fontWeight: '500' },
   
   counterWrap: { alignItems: 'center' },
-  counterControls: { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.colors.cardElevated, borderRadius: 12, padding: 4 },
-  counterBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.zinc[700], borderRadius: 8 },
+  counterControls: { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.glass.fillStrong, borderRadius: 12, padding: 4 },
+  counterBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.glass.fillStrong, borderRadius: 8 },
   counterBtnText: { color: palette.white, fontSize: 20 },
   counterVal: { color: palette.white, fontSize: 16, fontWeight: 'bold', width: 40, textAlign: 'center' },
 

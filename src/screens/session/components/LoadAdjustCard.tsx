@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
   },
   applyText: { fontSize: 14, fontWeight: '800', color: palette.gray[900] },
   keepBtn: {
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 10,
     paddingVertical: 11,
     paddingHorizontal: 18,

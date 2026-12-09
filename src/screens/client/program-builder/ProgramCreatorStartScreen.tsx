@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   inputGroup: { marginBottom: 24 },
   label: { color: palette.gray[300], fontSize: 14, fontWeight: '600', marginBottom: 8 },
   input: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,
     borderRadius: 12,
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
   textArea: { height: 100, textAlignVertical: 'top' },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   chip: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.cardElevated,
     borderRadius: 20,

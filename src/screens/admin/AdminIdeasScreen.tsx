@@ -214,10 +214,10 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12 },
   backBtn: { padding: 4, marginRight: 10 },
   title: { flex: 1, fontSize: 20, fontWeight: '700', color: theme.colors.text },
-  count: { fontSize: 13, color: palette.gray[500], backgroundColor: palette.gray[800], paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
+  count: { fontSize: 13, color: palette.gray[500], backgroundColor: theme.glass.fillStrong, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
 
   filterRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 8, marginBottom: 10, flexWrap: 'wrap' },
-  filterChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700] },
+  filterChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border },
   filterChipActive: { backgroundColor: palette.brand[600] + '33', borderColor: palette.brand[500] },
   filterChipText: { fontSize: 12, color: palette.gray[400] },
   filterChipTextActive: { color: palette.brand[300], fontWeight: '600' },

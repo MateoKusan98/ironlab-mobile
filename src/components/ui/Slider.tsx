@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   trackBackground: {
     width: '100%',
     height: 4,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 2,
   },
   trackFill: {

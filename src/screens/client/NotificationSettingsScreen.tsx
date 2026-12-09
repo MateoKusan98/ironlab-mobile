@@ -5,7 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import * as Notifications from 'expo-notifications';
 import { UserRole } from '@shared';
-import { palette } from '../../theme';
+import { palette, theme } from '../../theme';
 import { Switch } from '../../components/ui/Switch';
 import { useAuthStore } from '../../stores/auth.store';
 import { notificationPrefsService, NotificationPrefs } from '../../services/notificationPrefs.service';
@@ -121,18 +121,18 @@ export const NotificationSettingsScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: palette.gray[900] },
+  container: { flex: 1, backgroundColor: theme.colors.background },
   content: { padding: 16, paddingBottom: 48 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   title: { fontSize: 24, fontWeight: '800', color: palette.white, marginBottom: 16, paddingHorizontal: 16, paddingTop: 8 },
   retry: { color: palette.brand[400], fontSize: 14 },
-  osBanner: { backgroundColor: palette.gray[800], borderColor: palette.warning[500], borderWidth: 1, borderRadius: 12, padding: 14, marginBottom: 16 },
+  osBanner: { backgroundColor: theme.glass.fill, borderColor: palette.warning[500], borderWidth: 1, borderRadius: 12, padding: 14, marginBottom: 16 },
   osBannerTitle: { color: palette.warning[400], fontWeight: '700', fontSize: 14 },
   osBannerBody: { color: palette.gray[300], fontSize: 13, marginTop: 4 },
   section: { marginTop: 20 },
   sectionTitle: { fontSize: 12, fontWeight: '700', color: palette.gray[400], letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: palette.gray[800] },
-  masterRow: { backgroundColor: palette.gray[800], borderRadius: 12, paddingHorizontal: 14, borderBottomWidth: 0 },
+  masterRow: { backgroundColor: theme.glass.fill, borderRadius: 12, paddingHorizontal: 14, borderBottomWidth: 0, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
   dimmed: { opacity: 0.45 },
   rowText: { flex: 1 },
   rowTitle: { fontSize: 15, fontWeight: '600', color: palette.white },

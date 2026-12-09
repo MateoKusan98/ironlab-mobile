@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
   },
   dividerText: {
     color: palette.gray[600],

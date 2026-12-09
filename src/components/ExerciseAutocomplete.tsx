@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     marginTop: 6,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: theme.colors.border,

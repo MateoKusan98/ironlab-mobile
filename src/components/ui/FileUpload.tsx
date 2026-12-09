@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: theme.borderRadius.md,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: theme.spacing.md,

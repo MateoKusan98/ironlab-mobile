@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: theme.colors.border,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
   },
   typeLabel: {
     fontSize: 13,
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   },
   inputRow: { marginBottom: 10 },
   fieldInput: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.border,
     borderRadius: 10,

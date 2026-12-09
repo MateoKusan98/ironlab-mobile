@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   blockMeta: { color: palette.gray[500], fontSize: 12 },
 
   weekCard: {
-      backgroundColor: theme.colors.card,
+      backgroundColor: theme.glass.fill,
       borderRadius: 16,
       padding: 16,
       borderWidth: 1,
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   },
   weekHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   weekTitle: { color: palette.white, fontSize: 16, fontWeight: 'bold' },
-  copyBtn: { backgroundColor: theme.colors.cardElevated, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  copyBtn: { backgroundColor: theme.glass.fillStrong, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
   copyBtnText: { color: palette.gray[300], fontSize: 10, fontWeight: 'bold' },
 
   daysScroll: { gap: 12 },
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   sourceOptionTextSelected: { color: palette.brand[500], fontWeight: 'bold' },
 
   modalActions: { flexDirection: 'row', gap: 12, marginTop: 12 },
-  modalBtnCancel: { flex: 1, paddingVertical: 16, backgroundColor: theme.colors.cardElevated, borderRadius: 12, alignItems: 'center' },
+  modalBtnCancel: { flex: 1, paddingVertical: 16, backgroundColor: theme.glass.fillStrong, borderRadius: 12, alignItems: 'center' },
   modalBtnTextCancel: { color: palette.white, fontWeight: 'bold' },
   modalBtnSubmit: { flex: 1, paddingVertical: 16, backgroundColor: palette.brand[500], borderRadius: 12, alignItems: 'center' },
   modalBtnTextSubmit: { color: palette.black, fontWeight: 'bold' },

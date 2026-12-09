@@ -32,7 +32,6 @@ import { isImageShareAvailable } from './share/viewShot';
 import { Card, SessionDebriefCard } from '../../components/ui';
 import { formatGain, formatWeight, loggedInUnit, unitLabel } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
-import { IconText } from '../../components/ui/InlineIcon';
 type SummaryRouteProp = RouteProp<RootStackParamList, 'SessionSummary'>;
 
 // ── Post-workout debrief ────────────────────────────────────────────────────
@@ -294,22 +293,23 @@ export const SessionSummaryScreen: React.FC = () => {
         {/* Stats Row */}
         <View style={styles.statsRow}>
           <TouchableOpacity accessibilityRole="button" style={styles.statCard} onPress={openDurationEdit} activeOpacity={0.7}>
-            <Text style={styles.statValue}>
+            <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
               {duration >= 60 ? `${Math.floor(duration / 60)}h ${duration % 60}m` : `${duration}m`}
             </Text>
-            <IconText icon={PencilSimple} weight="bold" style={styles.statLabel}>{t('sessionSummary.duration').toUpperCase()}</IconText>
+            <Text style={styles.statLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('sessionSummary.duration').toUpperCase()}</Text>
+            <PencilSimple size={11} weight="bold" color={palette.gray[500]} style={styles.statEditIcon} />
           </TouchableOpacity>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>{stats.totalSets}</Text>
-            <Text style={styles.statLabel}>{t('sessionSummary.totalSets').toUpperCase()}</Text>
+            <Text style={styles.statLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('sessionSummary.totalSets').toUpperCase()}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>{stats.exercises}</Text>
-            <Text style={styles.statLabel}>{t('sessionSummary.exercises').toUpperCase()}</Text>
+            <Text style={styles.statLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('sessionSummary.exercises').toUpperCase()}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>{stats.totalVolume > 0 ? `${Math.round(loggedInUnit(stats.totalVolume, unit) / 1000)}k` : '—'}</Text>
-            <Text style={styles.statLabel}>VOL ({unitLabel(unit)})</Text>
+            <Text style={styles.statLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>VOL ({unitLabel(unit)})</Text>
           </View>
         </View>
 
@@ -687,16 +687,22 @@ const styles = StyleSheet.create({
   statsRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
   statCard: {
     flex: 1,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fill,
     borderRadius: 14,
     padding: 14,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   statValue: { fontSize: 22, fontWeight: '800', color: palette.brand[400], marginBottom: 2 },
-  statLabel: { fontSize: 9, fontWeight: '700', color: palette.gray[500], letterSpacing: 0.8 },
+  // One line, shrinking to fit: four cards share the row and a label must never break mid-word.
+  statLabel: { fontSize: 9, fontWeight: '700', color: palette.gray[500], letterSpacing: 0.5 },
+  // Corner hint that the duration card is tappable, kept out of the label's width so it never wraps.
+  statEditIcon: { position: 'absolute', top: 8, right: 8 },
 
   pointsCard: {
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fill,
     borderRadius: 16,
     padding: 18,
     marginBottom: 12,
@@ -730,7 +736,7 @@ const styles = StyleSheet.create({
   moodNameActive: { color: palette.brand[400] },
 
   notesInput: {
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 10,
     padding: 14,
     fontSize: 14,
@@ -750,7 +756,7 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
   },
   shareGenText: { fontSize: 15, fontWeight: '700', color: palette.white },
-  shareImageBtn: { backgroundColor: palette.gray[700], marginBottom: 14 },
+  shareImageBtn: { backgroundColor: theme.glass.fillStrong, marginBottom: 14 },
   shareLoading: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
   styleTabs: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   styleTab: {
@@ -758,14 +764,14 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 10,
     alignItems: 'center',
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
   },
   styleTabActive: { backgroundColor: palette.brand[600] + '33', borderWidth: 1, borderColor: palette.brand[500] },
   styleTabDisabled: { opacity: 0.35 },
   styleTabText: { fontSize: 13, fontWeight: '700', color: palette.gray[300] },
   styleTabTextActive: { color: palette.brand[400] },
   captionBox: {
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 12,
     padding: 14,
     marginBottom: 12,
@@ -776,7 +782,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 14,
     borderRadius: 8,
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
   },
   langBtnActive: { backgroundColor: palette.brand[600] },
   langBtnText: { fontSize: 12, fontWeight: '700', color: palette.gray[300] },
@@ -791,7 +797,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingVertical: 12,
   },
-  copyBtn: { backgroundColor: palette.gray[700] },
+  copyBtn: { backgroundColor: theme.glass.fillStrong },
   shareSheetBtn: { backgroundColor: palette.brand[600] },
   shareActionText: { fontSize: 14, fontWeight: '700', color: palette.gray[200] },
   regenLink: { fontSize: 13, fontWeight: '600', color: palette.gray[400], textAlign: 'center', marginTop: 14 },
@@ -821,12 +827,13 @@ const styles = StyleSheet.create({
   prDelta: { fontSize: 10, color: palette.warning[400], marginTop: 2 },
 
   miniPrCard: {
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fill,
     borderRadius: 16,
     padding: 18,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: palette.gray[700],
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   miniPrCardTitle: { fontSize: 14, fontWeight: '700', color: palette.gray[200], marginBottom: 14 },
   miniPrExercise: { fontSize: 14, fontWeight: '700', color: theme.colors.text },
@@ -860,7 +867,7 @@ const durStyles = StyleSheet.create({
   inputsRow: { flexDirection: 'row', gap: 12, marginBottom: 20 },
   inputGroup: { flex: 1, alignItems: 'center' },
   input: {
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 12,
     paddingVertical: 14,
     fontSize: 28,
@@ -873,7 +880,7 @@ const durStyles = StyleSheet.create({
   unit: { fontSize: 12, color: palette.gray[500], fontWeight: '600', marginTop: 6 },
   actions: { flexDirection: 'row', gap: 10 },
   actionBtn: { flex: 1, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  cancelBtn: { backgroundColor: palette.gray[800] },
+  cancelBtn: { backgroundColor: theme.glass.fillStrong },
   cancelText: { fontSize: 15, fontWeight: '700', color: palette.gray[300] },
   confirmBtn: { backgroundColor: palette.brand[600] },
   confirmText: { fontSize: 15, fontWeight: '700', color: palette.white },

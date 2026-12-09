@@ -271,7 +271,7 @@ const comp = StyleSheet.create({
     paddingHorizontal: 16, paddingVertical: 14,
     borderBottomWidth: 1, borderBottomColor: palette.gray[800],
   },
-  monthRowActive: { backgroundColor: palette.gray[800] },
+  monthRowActive: { backgroundColor: theme.glass.fillStrong },
   monthLabel: { fontSize: 14, color: palette.gray[300] },
   monthLabelActive: { color: palette.white, fontWeight: '700' },
   monthCheck: { fontSize: 16, color: palette.brand[500] },

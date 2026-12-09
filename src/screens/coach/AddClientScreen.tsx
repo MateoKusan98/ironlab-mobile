@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm },
   chip: {
     paddingHorizontal: theme.spacing.md, paddingVertical: theme.spacing.sm,
-    borderRadius: theme.borderRadius.full, backgroundColor: theme.colors.cardElevated,
+    borderRadius: theme.borderRadius.full, backgroundColor: theme.glass.fillStrong,
     borderWidth: 1, borderColor: 'transparent',
   },
   chipActive: {

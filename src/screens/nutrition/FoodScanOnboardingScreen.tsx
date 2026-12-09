@@ -133,10 +133,13 @@ const styles = StyleSheet.create({
   checklist: {
     width: '100%',
     gap: 1,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 20,
     overflow: 'hidden',
     marginBottom: 80,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   checkItem: {
     flexDirection: 'row',
@@ -165,7 +168,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },

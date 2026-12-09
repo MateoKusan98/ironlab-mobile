@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { palette, alpha } from '../../../theme';
+import { palette, alpha, theme } from '../../../theme';
 import { StrengthBlockRow, StrengthBlockSession } from '../../../services/ai-coach.service';
 
 /** "Mon 14" from a YYYY-MM-DD calendar date — no time zone can move a date string. */
@@ -57,7 +57,7 @@ export const BlockSessionCard: React.FC<Props> = ({ session, isNext }) => {
 
 const s = StyleSheet.create({
   card: {
-    backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[800],
+    backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop,
     borderRadius: 14, padding: 14, marginBottom: 10,
   },
   cardNext: { borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.08) },

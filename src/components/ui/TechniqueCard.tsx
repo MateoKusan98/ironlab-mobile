@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { palette, alpha } from '../../theme';
+import { palette, alpha, theme } from '../../theme';
 import { aiCoachService, TechniqueLift } from '../../services/ai-coach.service';
 import { useExerciseName } from '../../hooks/useExerciseName';
 
@@ -172,7 +172,7 @@ export const TechniqueCard: React.FC = () => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: palette.zinc[900],
+    backgroundColor: theme.glass.fill,
     borderRadius: 18,
     paddingHorizontal: 18,
     paddingTop: 18,

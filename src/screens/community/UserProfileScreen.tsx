@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   miniCard: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 12,
     padding: 12,
     marginBottom: 10,

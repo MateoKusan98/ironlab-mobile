@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: theme.spacing.md,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
     borderRadius: theme.borderRadius.lg,
@@ -439,11 +439,14 @@ const styles = StyleSheet.create({
 
   explainBox: {
     marginTop: theme.spacing.sm,
-    backgroundColor: theme.colors.backgroundSecondary,
+    backgroundColor: theme.glass.fill,
     borderRadius: theme.borderRadius.lg,
     borderLeftWidth: 3,
     borderLeftColor: palette.brand[500],
     padding: theme.spacing.lg,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   explainLabel: {
     ...theme.typography.textSm,

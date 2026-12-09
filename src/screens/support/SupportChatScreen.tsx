@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   },
   quickGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   quickChip: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.border,
     paddingHorizontal: 12,

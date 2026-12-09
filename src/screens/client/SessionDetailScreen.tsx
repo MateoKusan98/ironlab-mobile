@@ -12,7 +12,7 @@ import { useRoute, RouteProp } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useExerciseName } from '../../hooks/useExerciseName';
 import { RootStackParamList } from '../../navigation/AppNavigator';
-import { theme, palette } from '../../theme';
+import { theme, palette, alpha } from '../../theme';
 import { sessionService, WorkoutSession, SessionSet } from '../../services/session.service';
 import { Moon, Minus, ThumbsUp, Fire, Lightning, Trophy, ChatCircleText } from 'phosphor-react-native';
 import { SessionDebriefCard } from '../../components/ui';
@@ -243,8 +243,11 @@ const styles = StyleSheet.create({
   prBadgeText: { fontSize: 12, fontWeight: '700', color: palette.warning[400] },
 
   readinessCard: {
-    backgroundColor: palette.gray[800], borderRadius: 14,
+    backgroundColor: theme.glass.fill, borderRadius: 14,
     padding: 16, marginBottom: 10,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   sectionLabel: {
     fontSize: 10, fontWeight: '700', color: palette.gray[500],
@@ -260,18 +263,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row', gap: 10, marginBottom: 12,
   },
   summaryStat: {
-    flex: 1, backgroundColor: palette.gray[800],
+    flex: 1, backgroundColor: theme.glass.fill,
     borderRadius: 12, padding: 14, alignItems: 'center',
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   summaryValue: { fontSize: 22, fontWeight: '800', color: theme.colors.text },
   summaryLabel: { fontSize: 11, color: palette.gray[500], marginTop: 2 },
 
   exerciseCard: {
-    backgroundColor: palette.gray[800], borderRadius: 14,
+    backgroundColor: theme.glass.fill, borderRadius: 14,
     padding: 16, marginBottom: 10,
-    borderLeftWidth: 3, borderLeftColor: palette.gray[700],
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
-  exerciseCardPR: { borderLeftColor: palette.warning[500] },
+  exerciseCardPR: { borderColor: alpha(palette.warning[500], 0.45), borderTopColor: alpha(palette.warning[400], 0.6) },
   exerciseHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
   exerciseName: { fontSize: 15, fontWeight: '700', color: theme.colors.text, flex: 1 },
   prTag: { flexDirection: 'row', alignItems: 'center' },
@@ -292,8 +300,11 @@ const styles = StyleSheet.create({
   },
 
   notesCard: {
-    backgroundColor: palette.gray[800], borderRadius: 14,
+    backgroundColor: theme.glass.fill, borderRadius: 14,
     padding: 16, marginBottom: 10,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   notesText: { fontSize: 14, color: palette.gray[300], lineHeight: 20 },
 });

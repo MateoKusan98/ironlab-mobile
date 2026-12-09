@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { palette } from '../../../theme';
+import { palette, theme } from '../../../theme';
 import { formatRpe, quickRpeOptions } from '../quickRpe';
 
 export interface QuickRpeChipsProps {
@@ -48,9 +48,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 7,
     borderRadius: 8,
-    backgroundColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
-    borderColor: palette.gray[700],
+    borderColor: theme.glass.border,
   },
   chipTarget: { borderColor: palette.brand[500] },
   chipText: { fontSize: 13, fontWeight: '700', color: palette.gray[200] },

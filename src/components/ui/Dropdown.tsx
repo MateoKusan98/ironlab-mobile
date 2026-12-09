@@ -150,9 +150,9 @@ const styles = StyleSheet.create({
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: palette.gray[950],
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
-    borderColor: palette.gray[800],
+    borderColor: theme.glass.border,
     borderRadius: theme.borderRadius.md,
     paddingHorizontal: theme.spacing.md,
     minHeight: 48,
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     padding: theme.spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: palette.gray[800],
-    backgroundColor: palette.gray[950],
+    backgroundColor: theme.glass.fillStrong,
   },
   list: {
     flexGrow: 0,

@@ -109,14 +109,14 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     marginRight: theme.spacing.md,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
   },
   avatarPlaceholder: {
     width: 40,
     height: 40,
     borderRadius: 20,
     marginRight: theme.spacing.md,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
   },
   textContainer: {
     flex: 1,

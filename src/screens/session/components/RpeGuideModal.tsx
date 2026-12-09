@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../../navigation/AppNavigator';
-import { palette } from '../../../theme';
+import { palette, theme } from '../../../theme';
 import { InfoSheet } from '../../../components/ui/InfoSheet';
 
 /**
@@ -89,10 +89,13 @@ const styles = StyleSheet.create({
   rowLabel: { fontSize: 14, fontWeight: '700', color: palette.white, marginBottom: 2 },
   rowDetail: { fontSize: 12, color: palette.gray[400] },
   note: {
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fill,
     borderRadius: 10,
     padding: 12,
     marginTop: 16,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   noteText: { fontSize: 12, color: palette.brand[300], lineHeight: 18 },
   calcLink: { paddingVertical: 12, marginTop: 4, alignItems: 'center' },

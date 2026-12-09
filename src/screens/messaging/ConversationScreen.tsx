@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   bubble: { borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10 },
   bubbleMe: { backgroundColor: palette.brand[600], borderBottomRightRadius: 4 },
   bubbleOther: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderWidth: 1,
     borderColor: theme.colors.border,
     borderBottomLeftRadius: 4,
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
     borderWidth: 1,
     borderColor: theme.colors.border,
     borderRadius: 22,

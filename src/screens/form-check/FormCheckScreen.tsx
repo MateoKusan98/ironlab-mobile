@@ -760,7 +760,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.border,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fillStrong,
   },
   tab: {
     flex: 1,
@@ -864,7 +864,7 @@ const styles = StyleSheet.create({
 
   // Result card
   resultCard: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 16,
     padding: 18,
     marginTop: 20,
@@ -917,7 +917,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 15, fontWeight: '700', color: theme.colors.text, marginBottom: 12 },
 
   coachCard: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 14, padding: 14, marginBottom: 10,
     borderWidth: 1, borderColor: theme.colors.border,
   },

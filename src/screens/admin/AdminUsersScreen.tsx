@@ -320,21 +320,21 @@ const styles = StyleSheet.create({
   closeBtn: { padding: 4, marginRight: 10 },
   closeIcon: { fontSize: 20, color: theme.colors.text, fontWeight: '600' },
   title: { flex: 1, fontSize: 20, fontWeight: '700', color: theme.colors.text },
-  count: { fontSize: 13, color: palette.gray[500], backgroundColor: palette.gray[800], paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
+  count: { fontSize: 13, color: palette.gray[500], backgroundColor: theme.glass.fillStrong, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
 
-  totalsBar: { flexDirection: 'row', backgroundColor: palette.gray[900], marginHorizontal: 16, borderRadius: 10, padding: 12, marginBottom: 10, gap: 8 },
+  totalsBar: { flexDirection: 'row', backgroundColor: theme.glass.fill, marginHorizontal: 16, borderRadius: 10, padding: 12, marginBottom: 10, gap: 8, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
   totalStatItem: { flex: 1, alignItems: 'center' },
   totalValue: { fontSize: 14, fontWeight: '700', color: palette.error[400] },
   totalLabel: { fontSize: 10, color: palette.gray[500], marginTop: 2 },
 
   searchRow: { paddingHorizontal: 16, marginBottom: 8 },
   search: {
-    backgroundColor: palette.gray[900], borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10,
-    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: palette.gray[700],
+    backgroundColor: theme.glass.fillStrong, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10,
+    color: theme.colors.text, fontSize: 14, borderWidth: 1, borderColor: theme.glass.border,
   },
 
   filterRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 8, marginBottom: 10, flexWrap: 'wrap' },
-  filterChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700] },
+  filterChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border },
   filterChipActive: { backgroundColor: palette.brand[600] + '33', borderColor: palette.brand[500] },
   filterChipText: { fontSize: 12, color: palette.gray[400] },
   filterChipTextActive: { color: palette.brand[300], fontWeight: '600' },
@@ -353,14 +353,14 @@ const styles = StyleSheet.create({
   roleText: { fontSize: 10, fontWeight: '700' },
 
   statsRow: { flexDirection: 'row', gap: 4, marginBottom: 10 },
-  statItem: { flex: 1, alignItems: 'center', backgroundColor: palette.gray[800], borderRadius: 8, paddingVertical: 6 },
+  statItem: { flex: 1, alignItems: 'center', backgroundColor: theme.glass.fill, borderRadius: 8, paddingVertical: 6, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
   statValue: { fontSize: 13, fontWeight: '600', color: theme.colors.text },
   statLabel: { fontSize: 9, color: palette.gray[500], marginTop: 1 },
 
   setupRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 },
   setupBadge: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
   setupBadgeDone: { backgroundColor: palette.success[500] + '22' },
-  setupBadgePending: { backgroundColor: palette.gray[800] },
+  setupBadgePending: { backgroundColor: theme.glass.fillStrong },
   setupBadgeText: { fontSize: 10, fontWeight: '600' },
   setupBadgeTextDone: { color: palette.success[400] },
   setupBadgeTextPending: { color: palette.gray[600] },
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
   goalText: { fontSize: 10, fontWeight: '600', color: palette.brand[300] },
 
   usageRow: { flexDirection: 'row', gap: 4, paddingTop: 8, borderTopWidth: 1, borderTopColor: palette.gray[800] },
-  usageStatItem: { flex: 1, alignItems: 'center', backgroundColor: palette.gray[800] + '88', borderRadius: 8, paddingVertical: 6 },
+  usageStatItem: { flex: 1, alignItems: 'center', backgroundColor: theme.glass.fill + '88', borderRadius: 8, paddingVertical: 6, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop },
   usageValue: { fontSize: 13, fontWeight: '600', color: palette.gray[300] },
   usageValueHighlight: { color: palette.error[400] },
   usageLabel: { fontSize: 9, color: palette.gray[500], marginTop: 1 },

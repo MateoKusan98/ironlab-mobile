@@ -99,9 +99,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.md,
     paddingVertical: theme.spacing.sm,
     borderWidth: 1,
-    borderColor: palette.gray[800],
+    borderColor: theme.glass.border,
     borderRadius: theme.borderRadius.md,
-    backgroundColor: palette.gray[950],
+    backgroundColor: theme.glass.fillStrong,
   },
   disabled: {
     opacity: 0.5,

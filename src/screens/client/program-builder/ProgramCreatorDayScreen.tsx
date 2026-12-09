@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      backgroundColor: theme.colors.card,
+      backgroundColor: theme.glass.fill,
       borderRadius: 16,
       padding: 16,
       borderWidth: 1,
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   restDaySub: { color: palette.gray[400], fontSize: 12 },
 
   exerciseCard: {
-      backgroundColor: theme.colors.card,
+      backgroundColor: theme.glass.fill,
       borderRadius: 16,
       padding: 16,
       borderWidth: 1,
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
       marginBottom: 16,
   },
   exHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
-  exOrder: { width: 24, height: 24, borderRadius: 12, backgroundColor: theme.colors.cardElevated, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  exOrder: { width: 24, height: 24, borderRadius: 12, backgroundColor: theme.glass.fillStrong, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   exOrderText: { color: palette.white, fontSize: 12, fontWeight: 'bold' },
   exName: { flex: 1, color: palette.white, fontSize: 16, fontWeight: 'bold' },
   exMenuIcon: { color: palette.gray[500], fontSize: 20, fontWeight: 'bold' },
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   setVal: { flex: 1, color: palette.white, fontSize: 13, textAlign: 'center' },
   setValBadge: {
       flex: 1,
-      backgroundColor: theme.colors.cardElevated,
+      backgroundColor: theme.glass.fillStrong,
       color: palette.zinc[400],
       fontSize: 8,
       fontWeight: 'bold',

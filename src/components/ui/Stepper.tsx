@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
   },
   circleActive: {
     borderWidth: 4,

@@ -91,7 +91,7 @@ export const IngredientSearchPanel: React.FC<Props> = ({ onAdd }) => {
 const styles = StyleSheet.create({
   loader: { marginTop: 10 },
   results: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 12,
     padding: 10,
     marginTop: 8,
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
   resultDetails: { color: palette.gray[500], fontSize: 12, marginTop: 2 },
   noResults: { color: palette.gray[500], textAlign: 'center', paddingVertical: 10 },
   prompt: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
