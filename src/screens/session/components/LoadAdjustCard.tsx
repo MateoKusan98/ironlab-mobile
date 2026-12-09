@@ -5,6 +5,8 @@ import { theme, palette, alpha } from '../../../theme';
 import { InSessionAdjustment } from '../../../services/ai-coach.service';
 import { formatNumber, prescribedInUnit, unitLabel } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { ArrowRight } from 'phosphor-react-native';
 
 export interface LoadAdjustCardProps {
   adjustment: InSessionAdjustment | null;
@@ -61,7 +63,7 @@ export const LoadAdjustCard: React.FC<LoadAdjustCardProps> = ({
       </Text>
       <View style={styles.weights}>
         <Text style={styles.from}>{currentWeight}{u}</Text>
-        <Text style={styles.arrow}>→</Text>
+        <InlineIcon icon={ArrowRight} style={styles.arrow} />
         <Text style={styles.to}>{suggestedWeight}{u}</Text>
       </View>
       <Text style={styles.detail}>

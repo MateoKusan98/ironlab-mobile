@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { theme, palette, alpha } from '../../theme';
+import { theme, palette } from '../../theme';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -15,12 +15,23 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useAuthStore } from '../../stores/auth.store';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import { ScreenHeader } from '../../components/ui/ScreenHeader';
-import { PersonSimpleRun, Lightning, Robot, CalendarBlank, ChartBar, ArrowRight, Camera, Flask, Trophy } from 'phosphor-react-native';
+import { PersonSimpleRun, Lightning, CalendarBlank, ChartBar, Camera, Flask, Trophy, type Icon } from 'phosphor-react-native';
 import { UserRole } from '@shared';
 import { RecoveryWeekCard } from '../../components/ui/RecoveryWeekControl';
 import { MuscleVolumeCard } from '../../components/ui/MuscleVolumeCard';
 import { TechniqueCard } from '../../components/ui/TechniqueCard';
 import { AmbientGlow } from '../../components/ui/AmbientGlow';
+import { GlassIcon } from '../../components/ui/GlassIcon';
+import { ActionRow } from './workouts/ActionRow';
+import { CoachHeroCard } from './workouts/CoachHeroCard';
+
+const QuickTile: React.FC<{ icon: Icon; label: string; sub: string; onPress: () => void }> = ({ icon, label, sub, onPress }) => (
+  <TouchableOpacity accessibilityRole="button" accessibilityLabel={label} style={styles.quickCard} onPress={onPress} activeOpacity={0.75}>
+    <GlassIcon icon={icon} size={40} />
+    <Text style={styles.quickLabel}>{label}</Text>
+    <Text style={styles.quickSub}>{sub}</Text>
+  </TouchableOpacity>
+);
 
 export const WorkoutScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -36,66 +47,36 @@ export const WorkoutScreen: React.FC = () => {
       />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
 
-        {/* AI Banner — opens the coach hub (plan screen), which owns the competition
+        {/* Coach hero — opens the coach hub (plan screen), which owns the competition
             date, coach memory and recovery controls, and has its own Start button.
             Jumping straight to StartSession from here hid all of that: no other
             entry point in the Workouts tab reaches AICoachPlan. */}
-        <TouchableOpacity
-          accessibilityRole="button"
-          style={styles.aiBanner}
+        <CoachHeroCard
+          title={user?.isAICoachSetupComplete ? t('workouts.sessionReady') : t('workouts.getAI')}
+          cta={user?.isAICoachSetupComplete ? 'Open coach' : 'Get started'}
           onPress={() => user?.isAICoachSetupComplete ? navigation.navigate('AICoachPlan') : navigation.navigate('AICoachWelcome')}
-        >
-          <View style={styles.aiBannerLeft}>
-            <Text style={styles.aiBannerLabel}>M-7EO · Personal AI Trainer</Text>
-            <Text style={styles.aiBannerTitle}>
-              {user?.isAICoachSetupComplete ? t('workouts.sessionReady') : t('workouts.getAI')}
-            </Text>
-            <View style={styles.aiBannerCta}>
-              <Text style={styles.aiBannerCtaText}>{user?.isAICoachSetupComplete ? 'Open coach' : 'Get started'}</Text>
-              <ArrowRight size={14} weight="bold" color={alpha(palette.black, 0.7)} />
-            </View>
-          </View>
-          <Robot size={52} weight="fill" color={alpha(palette.black, 0.18)} style={styles.aiBannerIcon} />
-        </TouchableOpacity>
+        />
 
-        {/* Section: Start Training */}
         <Text style={styles.sectionTitle}>Start Training</Text>
-
-        {/* Start Session Banner */}
-        <TouchableOpacity accessibilityRole="button" style={styles.startSessionBanner} onPress={() => navigation.navigate('StartSession', { freeSession: true })}>
-          <View style={[styles.bannerIconWrap, { backgroundColor: palette.brand[600] + '33' }]}>
-            <Lightning size={22} weight="fill" color={palette.brand[400]} />
-          </View>
-          <View style={styles.bannerText}>
-            <Text style={styles.bannerTitle}>{t('workouts.logSession')}</Text>
-            <Text style={styles.bannerSub}>{t('workouts.trackSets')}</Text>
-          </View>
-          <ArrowRight size={18} weight="bold" color={palette.gray[500]} />
-        </TouchableOpacity>
-
-        {/* Cardio Log Banner */}
-        <TouchableOpacity accessibilityRole="button" style={styles.cardioBanner} onPress={() => navigation.navigate('CardioLog')}>
-          <View style={[styles.bannerIconWrap, { backgroundColor: alpha(palette.brand[400], 0.133) }]}>
-            <PersonSimpleRun size={22} weight="bold" color={palette.brand[400]} />
-          </View>
-          <View style={styles.bannerText}>
-            <Text style={styles.bannerTitle}>Log Cardio</Text>
-            <Text style={styles.bannerSub}>Running, cycling, HIIT and more</Text>
-          </View>
-          <ArrowRight size={18} weight="bold" color={palette.gray[500]} />
-        </TouchableOpacity>
-
-        {/* Form Check Banner */}
-        <TouchableOpacity accessibilityRole="button" style={styles.formCheckBanner} onPress={() => navigation.navigate('FormCheck')}>
-          <View style={[styles.bannerIconWrap, { backgroundColor: alpha(palette.violet[600], 0.133) }]}>
-            <Camera size={22} weight="fill" color={palette.violet[400]} />
-          </View>
-          <View style={styles.bannerText}>
-            <Text style={styles.bannerTitle}>Assess Form</Text>
-            <Text style={styles.bannerSub}>AI analysis or IronLab coach review</Text>
-          </View>
-          <ArrowRight size={18} weight="bold" color={palette.gray[500]} />
-        </TouchableOpacity>
+        <ActionRow
+          icon={Lightning}
+          title={t('workouts.logSession')}
+          subtitle={t('workouts.trackSets')}
+          onPress={() => navigation.navigate('StartSession', { freeSession: true })}
+        />
+        <ActionRow
+          icon={PersonSimpleRun}
+          title="Log Cardio"
+          subtitle="Running, cycling, HIIT and more"
+          onPress={() => navigation.navigate('CardioLog')}
+        />
+        <ActionRow
+          icon={Camera}
+          color={palette.violet[400]}
+          title="Assess Form"
+          subtitle="AI analysis or IronLab coach review"
+          onPress={() => navigation.navigate('FormCheck')}
+        />
 
         {/* Recovery week / vacation — banner while active, entry card otherwise */}
         {user?.isAICoachSetupComplete && <RecoveryWeekCard />}
@@ -112,59 +93,28 @@ export const WorkoutScreen: React.FC = () => {
             has never filmed. Renders itself away until his own logs can name them. */}
         {user?.isAICoachSetupComplete && <TechniqueCard />}
 
-        {/* History & Stats row */}
         <View style={styles.quickRow}>
-          <TouchableOpacity accessibilityRole="button" style={styles.quickCard} onPress={() => navigation.navigate('WorkoutHistory')}>
-            <View style={styles.quickIconWrap}>
-              <CalendarBlank size={22} weight="bold" color={palette.brand[400]} />
-            </View>
-            <Text style={styles.quickLabel}>{t('nav.history')}</Text>
-            <Text style={styles.quickSub}>Past sessions</Text>
-          </TouchableOpacity>
-          <TouchableOpacity accessibilityRole="button" style={styles.quickCard} onPress={() => navigation.navigate('Stats')}>
-            <View style={styles.quickIconWrap}>
-              <ChartBar size={22} weight="bold" color={palette.brand[400]} />
-            </View>
-            <Text style={styles.quickLabel}>{t('nav.stats')}</Text>
-            <Text style={styles.quickSub}>Volume trends</Text>
-          </TouchableOpacity>
-          <TouchableOpacity accessibilityRole="button" style={styles.quickCard} onPress={() => navigation.navigate('PRs')}>
-            <View style={styles.quickIconWrap}>
-              <Trophy size={22} weight="bold" color={palette.brand[400]} />
-            </View>
-            <Text style={styles.quickLabel}>{t('nav.prs', { defaultValue: 'Records' })}</Text>
-            <Text style={styles.quickSub}>All-time bests</Text>
-          </TouchableOpacity>
+          <QuickTile icon={CalendarBlank} label={t('nav.history')} sub="Past sessions" onPress={() => navigation.navigate('WorkoutHistory')} />
+          <QuickTile icon={ChartBar} label={t('nav.stats')} sub="Volume trends" onPress={() => navigation.navigate('Stats')} />
+          <QuickTile icon={Trophy} label={t('nav.prs', { defaultValue: 'Records' })} sub="All-time bests" onPress={() => navigation.navigate('PRs')} />
         </View>
 
         {(user?.role === UserRole.ROLE_ADMIN || user?.role === UserRole.ROLE_SUPER_ADMIN) && (
           <>
             <Text style={styles.sectionTitle}>Admin</Text>
-            <TouchableOpacity
-              accessibilityRole="button"
-              style={styles.aiLabBanner}
+            <ActionRow
+              icon={Flask}
+              color={palette.violet[400]}
+              title="AI Coach Lab"
+              subtitle="Test & time-travel coach state for any user"
               onPress={() => navigation.navigate('AdminAILab', {})}
-            >
-              <View style={[styles.bannerIconWrap, { backgroundColor: alpha(palette.violet[600], 0.133) }]}>
-                <Flask size={22} weight="fill" color={palette.violet[400]} />
-              </View>
-              <View style={styles.bannerText}>
-                <Text style={styles.bannerTitle}>AI Coach Lab</Text>
-                <Text style={styles.bannerSub}>Test & time-travel coach state for any user</Text>
-              </View>
-              <ArrowRight size={18} weight="bold" color={palette.gray[500]} />
-            </TouchableOpacity>
+            />
           </>
         )}
 
         <View style={{ height: 100 }} />
       </ScrollView>
 
-      {/* BUILD YOUR PROGRAM FAB — hidden for now, re-enable when feature is ready */}
-      {/* <TouchableOpacity accessibilityRole="button" style={styles.fab} onPress={() => navigation.navigate('ProgramCreatorStart')}>
-        <Text style={styles.fabIcon}>+</Text>
-        <Text style={styles.fabText}>{t('workouts.buildProgram')}</Text>
-      </TouchableOpacity> */}
     </SafeAreaView>
   );
 };
@@ -178,84 +128,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 12,
   },
-  sectionTitle: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: palette.gray[500],
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
-    marginBottom: 12,
-    marginTop: 28,
-  },
-
-  // AI Banner
-  aiBanner: {
-    flexDirection: 'row',
-    backgroundColor: palette.brand[500],
-    borderRadius: 20,
-    paddingHorizontal: 22,
-    paddingVertical: 24,
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 4,
-    overflow: 'hidden',
-  },
-  aiBannerLeft: { flex: 1 },
-  aiBannerLabel: { color: alpha(palette.black, 0.55), fontSize: 11, fontWeight: '600', letterSpacing: 0.4, marginBottom: 6 },
-  aiBannerTitle: { color: palette.black, fontSize: 18, fontWeight: '800', marginBottom: 14, lineHeight: 22 },
-  aiBannerCta: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  aiBannerCtaText: { color: alpha(palette.black, 0.7), fontSize: 13, fontWeight: '700' },
-  aiBannerIcon: { position: 'absolute', right: -8, bottom: -10 },
-
-  // Action banners
-  startSessionBanner: {
-    flexDirection: 'row',
-    backgroundColor: theme.glass.fill,
-    borderRadius: theme.card.radius,
-    padding: 18,
-    alignItems: 'center',
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: theme.glass.border,
-    borderTopColor: theme.glass.borderTop,
-    gap: 14,
-  },
-  cardioBanner: {
-    flexDirection: 'row',
-    backgroundColor: theme.glass.fill,
-    borderRadius: theme.card.radius,
-    padding: 18,
-    alignItems: 'center',
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: theme.glass.border,
-    borderTopColor: theme.glass.borderTop,
-    gap: 14,
-  },
-  formCheckBanner: {
-    flexDirection: 'row',
-    backgroundColor: theme.glass.fill,
-    borderRadius: theme.card.radius,
-    padding: 18,
-    alignItems: 'center',
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: theme.glass.border,
-    borderTopColor: theme.glass.borderTop,
-    gap: 14,
-  },
-  bannerIconWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  bannerText: { flex: 1 },
-  bannerTitle: { fontSize: 15, fontWeight: '700', color: palette.white, marginBottom: 2 },
-  bannerSub: { fontSize: 12, color: palette.gray[400] },
-
-  // Quick cards
+  sectionTitle: { ...theme.kicker, color: palette.gray[500], marginBottom: 12, marginTop: 28 },
   quickRow: { flexDirection: 'row', gap: 12 },
   quickCard: {
     flex: 1,
@@ -266,29 +139,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.glass.border,
     borderTopColor: theme.glass.borderTop,
-    gap: 6,
-  },
-  quickIconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: palette.brand[600] + '22',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 4,
+    gap: 8,
   },
   quickLabel: { fontSize: 14, fontWeight: '700', color: palette.white },
   quickSub: { fontSize: 12, color: palette.gray[500] },
-
-  aiLabBanner: {
-    flexDirection: 'row',
-    backgroundColor: theme.glass.fill,
-    borderRadius: theme.card.radius,
-    padding: 18,
-    alignItems: 'center',
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: theme.surface.violetBorder,
-    gap: 14,
-  },
 });

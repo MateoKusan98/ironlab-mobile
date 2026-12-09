@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette, alpha } from '../../theme';
 import { CoachPreferences } from '../../services/ai-coach.service';
 import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
-import { Robot, Plant, Trophy, Star } from 'phosphor-react-native';
+import { Robot, Plant, Trophy, Star, CaretLeft } from 'phosphor-react-native';
 import type { Icon } from 'phosphor-react-native';
 import { GlassIcon } from '../../components/ui/GlassIcon';
 
@@ -311,7 +311,7 @@ export const AICoachSetupScreen: React.FC<Props> = ({ navigation }) => {
             accessibilityRole="button"
             accessibilityLabel={t('a11y.back', { defaultValue: 'Go back' })}
           >
-            <Text style={styles.backBtn}>‹</Text>
+            <InlineIcon icon={CaretLeft} style={styles.backBtn} />
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
@@ -320,7 +320,7 @@ export const AICoachSetupScreen: React.FC<Props> = ({ navigation }) => {
             accessibilityRole="button"
             accessibilityLabel={t('a11y.back', { defaultValue: 'Go back' })}
           >
-            <Text style={styles.backBtn}>‹</Text>
+            <InlineIcon icon={CaretLeft} style={styles.backBtn} />
           </TouchableOpacity>
         )}
         <View style={styles.progressTrack}>

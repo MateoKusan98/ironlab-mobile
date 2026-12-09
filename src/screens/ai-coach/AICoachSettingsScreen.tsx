@@ -20,7 +20,7 @@ import {
 import { QuestionField } from './questionnaire/QuestionField';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { InlineIcon } from '../../components/ui/InlineIcon';
-import { Check, Compass, MagnifyingGlass, X } from 'phosphor-react-native';
+import { Check, Compass, MagnifyingGlass, X, CaretDown, CaretRight, CaretUp } from 'phosphor-react-native';
 import { GlassIcon } from '../../components/ui/GlassIcon';
 
 type Props = {
@@ -255,7 +255,7 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
             </Text>
           </View>
           {sectionDirty && <View style={s.dirtyDot} />}
-          {!searching && <Text style={s.chevron}>{isOpen ? '⌃' : '⌄'}</Text>}
+          {!searching && <InlineIcon icon={isOpen ? CaretUp : CaretDown} style={s.chevron} />}
         </TouchableOpacity>
 
         {!isOpen && previews.length > 0 && (
@@ -367,7 +367,7 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
                 <Text style={s.fullSetupTitle}>{t('aiCoachSettings.fullSetupTitle')}</Text>
                 <Text style={s.fullSetupSub}>{t('aiCoachSettings.fullSetupSub')}</Text>
               </View>
-              <Text style={s.chevron}>›</Text>
+              <InlineIcon icon={CaretRight} style={s.chevron} />
             </TouchableOpacity>
           )}
 

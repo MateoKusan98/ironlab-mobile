@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette, alpha } from '../../../theme';
 import { InlineIcon } from '../../../components/ui/InlineIcon';
-import { Warning, X } from 'phosphor-react-native';
+import { Warning, X, ArrowRight } from 'phosphor-react-native';
 
 export interface SubstituteExerciseModalProps {
   /** The exercise being replaced, or null when the sheet is closed. */
@@ -157,7 +157,7 @@ export const SubstituteExerciseModal: React.FC<SubstituteExerciseModalProps> = (
             {ranked.map((name) => (
               <TouchableOpacity accessibilityRole="button" key={name} style={styles.row} onPress={() => pick(name)}>
                 <Text style={styles.rowText}>{name}</Text>
-                <Text style={styles.arrow}>→</Text>
+                <InlineIcon icon={ArrowRight} style={styles.arrow} />
               </TouchableOpacity>
             ))}
           </ScrollView>

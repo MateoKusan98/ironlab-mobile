@@ -2,8 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { styles } from '../ActiveWorkoutScreen.styles';
-import { IconText } from '../../../components/ui/InlineIcon';
-import { Pause } from 'phosphor-react-native';
+import { IconText, InlineIcon } from '../../../components/ui/InlineIcon';
+import { Pause, ArrowLeft } from 'phosphor-react-native';
 
 export interface WorkoutHeaderProps {
   elapsedSeconds: number;
@@ -48,7 +48,7 @@ export const WorkoutHeader: React.FC<WorkoutHeaderProps> = ({
           accessibilityLabel={t('activeWorkout.minimize', { defaultValue: 'Minimize workout' })}
           accessibilityHint={t('activeWorkout.minimizeHint', { defaultValue: 'Double tap and hold to cancel the workout' })}
         >
-          <Text style={styles.cancelBtnText}>←</Text>
+          <InlineIcon icon={ArrowLeft} style={styles.cancelBtnText} />
         </TouchableOpacity>
         <TouchableOpacity
           accessibilityRole="button"

@@ -496,7 +496,7 @@ export const StartSessionScreen: React.FC = () => {
         {step === 1 ? (
           <>
             {/* Mood */}
-            <Card background={palette.gray[800]} bordered={false} padding={20} style={styles.cardSpacing}>
+            <Card padding={20} style={styles.cardSpacing}>
               <Text style={styles.cardLabel}>{t('session.howAreYouFeeling')}</Text>
               <View style={styles.moodRow}>
                 {MOODS.map((m) => (
@@ -514,7 +514,7 @@ export const StartSessionScreen: React.FC = () => {
             </Card>
 
             {/* Energy Level */}
-            <Card background={palette.gray[800]} bordered={false} padding={20} style={styles.cardSpacing}>
+            <Card padding={20} style={styles.cardSpacing}>
               <Text style={styles.cardLabel}>{t('session.energyLevel')}</Text>
               <Text style={styles.energyValue}>{ENERGY_LABELS[energyLevel]}</Text>
               <View style={styles.energyDots}>
@@ -647,12 +647,12 @@ export const StartSessionScreen: React.FC = () => {
                 ) : null}
               </View>
             ) : route.params?.freeSession ? (
-              <Card background={palette.gray[800]} bordered={false} padding={20} style={styles.cardSpacing}>
+              <Card padding={20} style={styles.cardSpacing}>
                 <Text style={styles.cardLabel}>{t('session.freeSession')}</Text>
                 <Text style={styles.noplanText}>{t('session.noPlansLoaded')}</Text>
               </Card>
             ) : (
-              <Card background={palette.gray[800]} bordered={false} padding={20} style={styles.cardSpacing}>
+              <Card padding={20} style={styles.cardSpacing}>
                 <Text style={styles.cardLabel}>{t('session.planNotLoaded')}</Text>
                 <Text style={styles.noplanText}>{t('session.planNotLoadedSub')}</Text>
               </Card>
@@ -823,9 +823,12 @@ const styles = StyleSheet.create({
   statsRow: { flexDirection: 'row', gap: 12, marginBottom: 16 },
   statCard: {
     flex: 1,
-    backgroundColor: palette.gray[800],
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 18,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   statLabel: { fontSize: 11, fontWeight: '700', color: palette.gray[400], letterSpacing: 1, marginBottom: 12 },
   inputRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
@@ -834,7 +837,7 @@ const styles = StyleSheet.create({
     flex: 1, padding: 0,
   },
   statUnit: { fontSize: 14, color: palette.gray[400], fontWeight: '600' },
-  statCardError: { borderWidth: 1, borderColor: palette.error[500] },
+  statCardError: { borderColor: palette.error[500], borderTopColor: palette.error[500] },
   required: { color: palette.error[500], fontSize: 11 },
   errorText: { fontSize: 10, color: palette.error[500], marginTop: 6 },
 
@@ -868,14 +871,15 @@ const styles = StyleSheet.create({
   gateDismissText: { fontSize: 15, fontWeight: '600', color: palette.gray[300] },
 
   planCard: {
-    backgroundColor: palette.gray[800],
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 18,
     marginBottom: 16,
-    borderLeftWidth: 3,
-    borderLeftColor: palette.brand[500],
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
-  planRow: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: palette.gray[700] },
+  planRow: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: theme.glass.border },
   planExName: { fontSize: 15, fontWeight: '700', color: theme.colors.text },
   planExDetail: { fontSize: 13, color: palette.brand[400], fontWeight: '600', marginTop: 2 },
   whyBtn: {

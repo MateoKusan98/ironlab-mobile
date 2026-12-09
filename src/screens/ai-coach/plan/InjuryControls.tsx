@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
+import { HUB_CARD } from './planSheet.styles';
 import { InlineIcon } from '../../../components/ui/InlineIcon';
 import { ArrowsClockwise, Bandaids, Check, Prohibit, TrendDown, Warning, X } from 'phosphor-react-native';
 
@@ -215,9 +216,9 @@ const inj = StyleSheet.create({
   // Banner
   banner: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: 16, paddingVertical: 10,
+    ...HUB_CARD,
     backgroundColor: theme.surfaceTint.warning,
-    borderBottomWidth: 1, borderBottomColor: palette.warning[800],
+    borderColor: palette.warning[800],
   },
   bannerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   bannerEmoji: { fontSize: 18 },

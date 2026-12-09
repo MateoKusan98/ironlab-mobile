@@ -18,7 +18,7 @@ import { ScreenHeader } from '../../components/ui/ScreenHeader';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import {
   Moon, Minus, ThumbsUp, Fire, Lightning, Barbell,
-  Trophy, Medal, Timer, Heart, Pulse, Scales, Gauge, ChartLineUp, ChartBar } from 'phosphor-react-native';
+  Trophy, Medal, Timer, Heart, Pulse, Scales, Gauge, ChartLineUp, ChartBar, ArrowRight } from 'phosphor-react-native';
 
 import { Card } from '../../components/ui';
 import { formatNumber, formatVolume, formatWeight, loggedInUnit, unitLabel } from '../../units/weight';
@@ -30,6 +30,7 @@ import { formatDate } from '../../i18n/dateFormat';
 import { useDateLocale } from '../../i18n/useDateLocale';
 import { AmbientGlow } from '../../components/ui/AmbientGlow';
 import { GlassIcon } from '../../components/ui/GlassIcon';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 
@@ -75,8 +76,11 @@ const DOW_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const SectionCard: React.FC<{ title: string; children: React.ReactNode; accentColor?: string; subtitle?: string }> = ({
   title, children, accentColor, subtitle,
 }) => (
-  <Card background={palette.gray[800]} bordered={false} radius={20} style={[styles.cardSpacing, accentColor && { borderLeftColor: accentColor, borderLeftWidth: 3 }]}>
-    <Text style={styles.sectionTitle}>{title}</Text>
+  <Card style={styles.cardSpacing}>
+    <View style={styles.sectionTitleRow}>
+      {accentColor && <View style={[styles.sectionAccent, { backgroundColor: accentColor }]} />}
+      <Text style={styles.sectionTitle}>{title}</Text>
+    </View>
     {subtitle && <Text style={styles.sectionSubtitle}>{subtitle}</Text>}
     {children}
   </Card>
@@ -792,7 +796,7 @@ export const StatsScreen: React.FC = () => {
                     <Text style={styles.bwLabel}>{t('stats.firstLogged')}</Text>
                     <Text style={styles.bwDate}>{formatDate(bodyweight[0].date, locale, 'monthYear')}</Text>
                   </View>
-                  <Text style={[styles.bwArrow, { color: bodyweight[bodyweight.length - 1].weight <= bodyweight[0].weight ? palette.success[500] : palette.warning[500] }]}>→</Text>
+                  <InlineIcon icon={ArrowRight} style={[styles.bwArrow, { color: bodyweight[bodyweight.length - 1].weight <= bodyweight[0].weight ? palette.success[500] : palette.warning[500] }]} />
                   <View style={styles.bwStat}>
                     <Text style={styles.bwVal}>{bodyweight[bodyweight.length - 1].weight}kg</Text>
                     <Text style={styles.bwLabel}>{t('stats.latest')}</Text>
@@ -951,26 +955,28 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: 20, fontWeight: '700', color: theme.colors.text, marginTop: 12 },
   emptyText: { fontSize: 14, color: palette.gray[400], textAlign: 'center', paddingHorizontal: 32, marginTop: 6 },
 
-  heroGrid: { flexDirection: 'row', backgroundColor: palette.gray[800], borderRadius: 20, padding: 20, marginBottom: 12 },
+  heroGrid: { flexDirection: 'row', backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop, borderRadius: 20, padding: 20, marginBottom: 12 },
   heroStat: { flex: 1, alignItems: 'center' },
   heroValue: { fontSize: 22, fontWeight: '800', color: theme.colors.text },
   heroSub: { fontSize: 14, marginTop: -2 },
   heroLabel: { fontSize: 10, color: palette.gray[400], fontWeight: '600', letterSpacing: 0.5, marginTop: 2, textAlign: 'center' },
 
-  activityRow: { flexDirection: 'row', backgroundColor: palette.gray[800], borderRadius: 16, paddingVertical: 14, paddingHorizontal: 8, marginBottom: 16 },
+  activityRow: { flexDirection: 'row', backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 8, marginBottom: 16 },
   activityChip: { flex: 1, alignItems: 'center' },
   activityVal: { fontSize: 17, fontWeight: '700', color: theme.colors.text },
   activityLabel: { fontSize: 10, color: palette.gray[400], marginTop: 2, textAlign: 'center' },
-  activityDivider: { width: 1, backgroundColor: palette.gray[700] },
+  activityDivider: { width: 1, backgroundColor: theme.glass.border },
 
-  tabRow: { flexDirection: 'row', backgroundColor: palette.gray[800], borderRadius: 14, padding: 4, marginBottom: 16, gap: 4 },
+  tabRow: { flexDirection: 'row', backgroundColor: theme.glass.fill, borderWidth: 1, borderColor: theme.glass.border, borderTopColor: theme.glass.borderTop, borderRadius: 14, padding: 4, marginBottom: 16, gap: 4 },
   tab: { flex: 1, paddingVertical: 8, borderRadius: 10, alignItems: 'center' },
   tabActive: { backgroundColor: palette.brand[600] },
   tabText: { fontSize: 11, fontWeight: '600', color: palette.gray[400] },
   tabTextActive: { color: palette.white },
 
   cardSpacing: { marginBottom: 14 },
-  sectionTitle: { fontSize: 11, fontWeight: '700', color: palette.gray[400], letterSpacing: 1, marginBottom: 16 },
+  sectionTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
+  sectionAccent: { width: 6, height: 6, borderRadius: 3 },
+  sectionTitle: { ...theme.kicker, color: palette.gray[400] },
   sectionSubtitle: { fontSize: 11, color: palette.gray[500], marginTop: -10, marginBottom: 14 },
 
   barChartContainer: { flexDirection: 'row', alignItems: 'flex-end', height: 120, gap: 3, marginBottom: 6 },
@@ -993,11 +999,11 @@ const styles = StyleSheet.create({
   muscleColorDot: { width: 10, height: 10, borderRadius: 5 },
   muscleName: { fontSize: 14, fontWeight: '600', color: theme.colors.text },
   muscleDetail: { fontSize: 11, color: palette.gray[400] },
-  muscleBarBg: { height: 8, backgroundColor: palette.gray[700], borderRadius: 4 },
+  muscleBarBg: { height: 8, backgroundColor: theme.glass.fillStrong, borderRadius: 4 },
   muscleBarFill: { height: 8, borderRadius: 4 },
 
   liftGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  liftCard: { flex: 1, minWidth: '45%', backgroundColor: palette.gray[700], borderRadius: 14, padding: 14, alignItems: 'center', gap: 2 },
+  liftCard: { flex: 1, minWidth: '45%', backgroundColor: theme.glass.fillStrong, borderRadius: 14, padding: 14, alignItems: 'center', gap: 2 },
   liftIcon: { fontSize: 22, marginBottom: 4 },
   liftName: { fontSize: 11, fontWeight: '600', color: palette.gray[400], letterSpacing: 0.5, textAlign: 'center' },
   liftEst1RM: { fontSize: 28, fontWeight: '800', color: palette.brand[400], marginTop: 4 },
@@ -1016,7 +1022,7 @@ const styles = StyleSheet.create({
   ssMetaRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
   ssMeta: { fontSize: 12, color: palette.gray[300] },
   ssMetaDim: { fontSize: 12, color: palette.gray[500] },
-  ssBarBg: { height: 8, backgroundColor: palette.gray[700], borderRadius: 4 },
+  ssBarBg: { height: 8, backgroundColor: theme.glass.fillStrong, borderRadius: 4 },
   ssBarFill: { height: 8, borderRadius: 4 },
   ssTotals: { flexDirection: 'row', marginTop: 6, paddingTop: 14, borderTopWidth: 1, borderTopColor: palette.gray[700] },
   ssTotalItem: { flex: 1, alignItems: 'center' },
@@ -1033,7 +1039,7 @@ const styles = StyleSheet.create({
   intColLabel: { fontSize: 8, color: palette.gray[600], marginTop: 3 },
 
   densityGrid: { flexDirection: 'row', gap: 10 },
-  densityItem: { flex: 1, backgroundColor: palette.gray[700], borderRadius: 14, padding: 14, alignItems: 'center', gap: 4 },
+  densityItem: { flex: 1, backgroundColor: theme.glass.fillStrong, borderRadius: 14, padding: 14, alignItems: 'center', gap: 4 },
   densityVal: { fontSize: 20, fontWeight: '800', color: theme.colors.text, marginTop: 2 },
   densityLabel: { fontSize: 10, color: palette.gray[400], textAlign: 'center' },
 
@@ -1060,15 +1066,15 @@ const styles = StyleSheet.create({
   prValue: { fontSize: 16, fontWeight: '800' },
   prTier: { fontSize: 9, color: palette.gray[500], marginTop: 1 },
 
-  rmCard: { backgroundColor: palette.gray[700], borderRadius: 14, padding: 14, marginBottom: 10 },
+  rmCard: { backgroundColor: theme.glass.fillStrong, borderRadius: 14, padding: 14, marginBottom: 10 },
   rmTitle: { fontSize: 14, fontWeight: '700', color: theme.colors.text, marginBottom: 10 },
   rmGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  rmCell: { backgroundColor: palette.gray[800], borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, alignItems: 'center', minWidth: 64 },
+  rmCell: { backgroundColor: theme.glass.fill, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, alignItems: 'center', minWidth: 64 },
   rmReps: { fontSize: 10, color: palette.gray[400], fontWeight: '600' },
   rmWeight: { fontSize: 15, fontWeight: '800', color: palette.brand[400], marginTop: 2 },
 
   mileRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: palette.gray[700], gap: 12 },
-  mileIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: palette.gray[700], alignItems: 'center', justifyContent: 'center' },
+  mileIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: theme.glass.fillStrong, alignItems: 'center', justifyContent: 'center' },
   mileLabel: { fontSize: 14, fontWeight: '700', color: theme.colors.text },
   mileNext: { fontSize: 11, color: palette.gray[500], marginTop: 2 },
   mileVal: { fontSize: 18, fontWeight: '800', color: palette.brand[400] },
@@ -1084,13 +1090,13 @@ const styles = StyleSheet.create({
   dowRow: { flexDirection: 'row', alignItems: 'flex-end', height: 110, gap: 6 },
   dowCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', height: '100%' },
   dowVal: { fontSize: 11, fontWeight: '700', color: palette.gray[300] },
-  dowBarBg: { width: '60%', flex: 1, backgroundColor: palette.gray[700], borderRadius: 4, justifyContent: 'flex-end', marginVertical: 4 },
+  dowBarBg: { width: '60%', flex: 1, backgroundColor: theme.glass.fillStrong, borderRadius: 4, justifyContent: 'flex-end', marginVertical: 4 },
   dowBarFill: { width: '100%', backgroundColor: palette.brand[500], borderRadius: 4 },
   dowLabel: { fontSize: 10, color: palette.gray[500] },
 
   lmRow: { marginBottom: 18 },
   lmStatus: { fontSize: 11, fontWeight: '700' },
-  lmTrack: { height: 10, backgroundColor: palette.gray[700], borderRadius: 5, marginTop: 4, justifyContent: 'center' },
+  lmTrack: { height: 10, backgroundColor: theme.glass.fillStrong, borderRadius: 5, marginTop: 4, justifyContent: 'center' },
   lmZone: { position: 'absolute', height: 10, backgroundColor: alpha(palette.success[500], 0.267), borderRadius: 5 },
   lmMarker: { position: 'absolute', width: 4, height: 16, borderRadius: 2, marginLeft: -2 },
   lmScale: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
@@ -1100,17 +1106,17 @@ const styles = StyleSheet.create({
   bcHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   bcLabel: { fontSize: 13, fontWeight: '600', color: theme.colors.text },
   bcVal: { fontSize: 16, fontWeight: '800', color: theme.colors.text },
-  bcChart: { flexDirection: 'row', alignItems: 'flex-end', gap: 3, height: 48, backgroundColor: palette.gray[700], borderRadius: 10, padding: 6 },
+  bcChart: { flexDirection: 'row', alignItems: 'flex-end', gap: 3, height: 48, backgroundColor: theme.glass.fillStrong, borderRadius: 10, padding: 6 },
   bcBar: { flex: 1, borderRadius: 2, opacity: 0.85 },
 
   cardioGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  cardioItem: { flex: 1, minWidth: '45%', backgroundColor: palette.gray[700], borderRadius: 14, padding: 14, alignItems: 'center', gap: 4 },
+  cardioItem: { flex: 1, minWidth: '45%', backgroundColor: theme.glass.fillStrong, borderRadius: 14, padding: 14, alignItems: 'center', gap: 4 },
   cardioVal: { fontSize: 20, fontWeight: '800', color: theme.colors.text, marginTop: 2 },
   cardioLabel: { fontSize: 10, color: palette.gray[400], textAlign: 'center' },
 
   wellRow: { flexDirection: 'row', alignItems: 'flex-start' },
   wellItem: { flex: 1, alignItems: 'center', paddingVertical: 8 },
-  wellDivider: { width: 1, backgroundColor: palette.gray[700], marginHorizontal: 8, alignSelf: 'stretch' },
+  wellDivider: { width: 1, backgroundColor: theme.glass.border, marginHorizontal: 8, alignSelf: 'stretch' },
   wellVal: { fontSize: 36, fontWeight: '800', color: theme.colors.text },
   wellUnit: { fontSize: 16, fontWeight: '600', color: palette.gray[400] },
   wellLabel: { fontSize: 12, color: palette.gray[400], marginTop: 4 },
@@ -1119,12 +1125,12 @@ const styles = StyleSheet.create({
   moodRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
   moodEmoji: { fontSize: 20, width: 28 },
   moodLabel: { fontSize: 13, color: theme.colors.text, fontWeight: '600', width: 60 },
-  moodBarBg: { flex: 1, height: 8, backgroundColor: palette.gray[700], borderRadius: 4 },
+  moodBarBg: { flex: 1, height: 8, backgroundColor: theme.glass.fillStrong, borderRadius: 4 },
   moodBarFill: { height: 8, backgroundColor: palette.brand[500], borderRadius: 4 },
   moodPct: { fontSize: 12, color: palette.gray[400], width: 32, textAlign: 'right' },
 
   totalsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  totalItem: { flex: 1, minWidth: '45%', backgroundColor: palette.gray[700], borderRadius: 14, padding: 14, alignItems: 'center' },
+  totalItem: { flex: 1, minWidth: '45%', backgroundColor: theme.glass.fillStrong, borderRadius: 14, padding: 14, alignItems: 'center' },
   totalVal: { fontSize: 24, fontWeight: '800', color: palette.brand[400] },
   totalLabel: { fontSize: 11, color: palette.gray[400], marginTop: 4, textAlign: 'center' },
 
@@ -1134,6 +1140,6 @@ const styles = StyleSheet.create({
   bwLabel: { fontSize: 11, color: palette.gray[400], marginTop: 2 },
   bwDate: { fontSize: 10, color: palette.gray[600] },
   bwArrow: { fontSize: 24, fontWeight: '700' },
-  bwMiniChart: { flexDirection: 'row', alignItems: 'flex-end', gap: 3, height: 56, backgroundColor: palette.gray[700], borderRadius: 10, padding: 6 },
+  bwMiniChart: { flexDirection: 'row', alignItems: 'flex-end', gap: 3, height: 56, backgroundColor: theme.glass.fillStrong, borderRadius: 10, padding: 6 },
   bwBar: { flex: 1, backgroundColor: palette.brand[500], borderRadius: 2, opacity: 0.8 },
 });

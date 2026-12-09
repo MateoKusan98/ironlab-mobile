@@ -31,7 +31,7 @@ import { nutritionService } from '../../services/nutrition.service';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, LanguageCode } from '../../i18n';
-import { Barbell, ThumbsUp, Robot, Bell, Lock, ForkKnife, Question, Package, Users, Camera, Trophy, Lightbulb, Pill, ChatCircleDots, Bug, Sparkle, Brain, ScanSmiley, TreeStructure, FileCsv } from 'phosphor-react-native';
+import { Barbell, ThumbsUp, Robot, Bell, Lock, ForkKnife, Question, Package, Users, Camera, Trophy, Lightbulb, Pill, ChatCircleDots, Bug, Sparkle, Brain, ScanSmiley, TreeStructure, FileCsv, Minus } from 'phosphor-react-native';
 import { TrainingExportSheet } from './training-export/TrainingExportSheet';
 import { useWhatsNew } from '../../contexts/WhatsNewContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -405,7 +405,7 @@ export const ProfileScreen: React.FC = () => {
                 accessibilityRole="button"
                 accessibilityLabel={t('a11y.decreaseTrainingDays', { defaultValue: 'One fewer training day' })}
               >
-                <Text style={styles.sessionStepText}>−</Text>
+                <InlineIcon icon={Minus} style={styles.sessionStepText} />
               </TouchableOpacity>
               <Text style={styles.sessionStepValue}>{trainingDays.length}</Text>
               <TouchableOpacity
@@ -478,7 +478,7 @@ export const ProfileScreen: React.FC = () => {
                 accessibilityRole="button"
                 accessibilityLabel={t('profile.decreaseCompoundRest', { defaultValue: 'Less rest between compound sets' })}
               >
-                <Text style={styles.stepBtnText}>−</Text>
+                <InlineIcon icon={Minus} style={styles.stepBtnText} />
               </TouchableOpacity>
               <Text style={styles.stepValue}>{fmtSecs(compoundRestSecs)}</Text>
               <TouchableOpacity
@@ -512,7 +512,7 @@ export const ProfileScreen: React.FC = () => {
                 accessibilityRole="button"
                 accessibilityLabel={t('profile.decreaseIsolationRest', { defaultValue: 'Less rest between isolation sets' })}
               >
-                <Text style={styles.stepBtnText}>−</Text>
+                <InlineIcon icon={Minus} style={styles.stepBtnText} />
               </TouchableOpacity>
               <Text style={styles.stepValue}>{fmtSecs(isolationRestSecs)}</Text>
               <TouchableOpacity

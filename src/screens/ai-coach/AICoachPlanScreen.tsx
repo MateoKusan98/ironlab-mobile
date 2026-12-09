@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
@@ -32,7 +31,9 @@ import { useRecoveryWeek } from './plan/useRecoveryWeek';
 import { useCoachNotes } from './plan/useCoachNotes';
 import { useCoachPlanLoad } from './plan/useCoachPlanLoad';
 import { IconText } from '../../components/ui/InlineIcon';
-import { ChatCircleDots, Lightning } from 'phosphor-react-native';
+import { Brain, ChatCircleDots, Lifebuoy, Lightning, Trophy } from 'phosphor-react-native';
+import { HubRow } from './plan/HubRow';
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
 type NavProp = NativeStackNavigationProp<RootStackParamList, 'AICoachPlan'>;
 
 /**
@@ -108,6 +109,7 @@ export const AICoachPlanScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
+      <AmbientGlow />
       <DebugModal visible={debugVisible} onClose={() => setDebugVisible(false)} />
       <InjuryModal
         visible={injuryModalVisible}
@@ -162,6 +164,7 @@ export const AICoachPlanScreen: React.FC = () => {
         handleGenerate={handleGenerate}
       />
 
+      <View style={styles.hub}>
       {/* Recovery / fatigue status — always visible so the athlete can manage it */}
       {fatigue && (
         <FatigueBanner status={fatigue} onPress={() => setFatigueModalVisible(true)} />
@@ -182,12 +185,11 @@ export const AICoachPlanScreen: React.FC = () => {
       )}
 
       {/* Coach memory — free-form notes the athlete wants the coach to remember */}
-      <TouchableOpacity accessibilityRole="button" style={styles.setCompRow} onPress={() => setNotesModalVisible(true)}>
-        <Text style={styles.setCompText}>
-          Coach memory{notes.length > 0 ? ` (${notes.length})` : ' — tell me what to remember'}
-        </Text>
-        <Text style={styles.setCompArrow}>›</Text>
-      </TouchableOpacity>
+      <HubRow
+        icon={Brain}
+        label={`Coach memory${notes.length > 0 ? ` (${notes.length})` : ' — tell me what to remember'}`}
+        onPress={() => setNotesModalVisible(true)}
+      />
 
       {/* Competition countdown banner or "set date" nudge */}
       {compDate ? (
@@ -195,21 +197,16 @@ export const AICoachPlanScreen: React.FC = () => {
       ) : blockIntent === 'offseason' ? (
         <OffseasonBanner busy={peakBusy} onTest={handleTriggerPeak} onEdit={() => setCompModalVisible(true)} />
       ) : (
-        <TouchableOpacity accessibilityRole="button" style={styles.setCompRow} onPress={() => setCompModalVisible(true)}>
-          <Text style={styles.setCompText}>{t('aiCoach.setCompDate')}</Text>
-          <Text style={styles.setCompArrow}>›</Text>
-        </TouchableOpacity>
+        <HubRow icon={Trophy} label={t('aiCoach.setCompDate')} onPress={() => setCompModalVisible(true)} />
       )}
 
       {/* Recovery week / vacation — active banner or entry row */}
       {recoveryWeek ? (
-        <RecoveryBanner status={recoveryWeek} onEnd={handleEndRecovery} />
+        <RecoveryBanner status={recoveryWeek} onEnd={handleEndRecovery} rounded />
       ) : (
-        <TouchableOpacity accessibilityRole="button" style={styles.setCompRow} onPress={() => setRecoveryModalVisible(true)}>
-          <Text style={styles.setCompText}>{t('aiCoach.recovery.entry')}</Text>
-          <Text style={styles.setCompArrow}>›</Text>
-        </TouchableOpacity>
+        <HubRow icon={Lifebuoy} label={t('aiCoach.recovery.entry')} onPress={() => setRecoveryModalVisible(true)} />
       )}
+      </View>
 
       <View style={styles.footer}>
         <TouchableOpacity

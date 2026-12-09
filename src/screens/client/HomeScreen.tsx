@@ -48,8 +48,7 @@ import {
   Heartbeat,
   FastForward,
   CheckCircle,
-  ClipboardText,
-} from 'phosphor-react-native';
+  ClipboardText, CaretRight } from 'phosphor-react-native';
 
 import { Card } from '../../components/ui';
 import { formatNumber, formatVolume, formatWeight, loggedInUnit } from '../../units/weight';
@@ -57,6 +56,7 @@ import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { localDateStr } from '../../utils/localDate';
 import { AmbientGlow } from '../../components/ui/AmbientGlow';
 import { GlassIconButton } from '../../components/ui/GlassIconButton';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 const CREATINE_ENABLED_KEY = '@ironlab_creatine_enabled';
 const CREATINE_DATE_KEY = '@ironlab_creatine_date';
 const STEPS_DATE_KEY = '@ironlab_steps_date';
@@ -578,7 +578,7 @@ export const HomeScreen: React.FC = () => {
             >
               <View style={styles.resumePulse} />
               <Text style={styles.resumeBtnText}>{t('home.tapToResume')}</Text>
-              <Text style={styles.resumeChevron}>›</Text>
+              <InlineIcon icon={CaretRight} style={styles.resumeChevron} />
             </TouchableOpacity>
           ) : planLoading ? (
             <ActivityIndicator color={palette.brand[500]} style={{ marginVertical: 16 }} />

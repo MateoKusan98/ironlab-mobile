@@ -16,7 +16,8 @@ import { useClients } from '../../hooks/useUsers';
 import { useAuthStore } from '../../stores/auth.store';
 import { UserResponse } from '@shared';
 import { theme, palette, alpha } from '../../theme';
-import { Users, Camera, UserPlus } from 'phosphor-react-native';
+import { Users, Camera, UserPlus, ArrowRight } from 'phosphor-react-native';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 
 type Nav = NativeStackNavigationProp<CoachStackParamList, 'Dashboard'>;
 
@@ -47,7 +48,7 @@ export const DashboardScreen: React.FC = () => {
         <Text style={styles.clientName}>{item.name}</Text>
         <Text style={styles.clientEmail}>{item.email}</Text>
       </View>
-      <Text style={styles.arrow}>→</Text>
+      <InlineIcon icon={ArrowRight} style={styles.arrow} />
     </TouchableOpacity>
   );
 

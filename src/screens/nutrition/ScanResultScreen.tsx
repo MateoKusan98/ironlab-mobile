@@ -17,7 +17,7 @@ import { useAuthStore } from '../../stores/auth.store';
 
 import { Card } from '../../components/ui';
 import { InlineIcon } from '../../components/ui/InlineIcon';
-import { X, Bone, Drop, Fire, HandFist, Lightning, Percent } from 'phosphor-react-native';
+import { X, Bone, Drop, Fire, HandFist, Lightning, Percent, CaretRight } from 'phosphor-react-native';
 import type { Icon } from 'phosphor-react-native';
 import { GlassIcon } from '../../components/ui/GlassIcon';
 const { width } = Dimensions.get('window');
@@ -220,7 +220,7 @@ export const ScanResultScreen: React.FC = () => {
               <View style={styles.implicationList}>
                 {analysis.leverages.implications.map((line, i) => (
                   <View key={i} style={styles.implicationItem}>
-                    <Text style={styles.implicationBullet}>›</Text>
+                    <InlineIcon icon={CaretRight} style={styles.implicationBullet} />
                     <Text style={styles.implicationText}>{line}</Text>
                   </View>
                 ))}

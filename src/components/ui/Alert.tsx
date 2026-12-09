@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { theme, palette } from '../../theme';
 import i18n from '../../i18n';
 import { Button } from './Button';
+import { InlineIcon } from './InlineIcon';
+import { X } from 'phosphor-react-native';
 
 export type AlertVariant = 'solid' | 'outline' | 'tinted';
 export type AlertColor = 'brand' | 'success' | 'warning' | 'error' | 'gray';
@@ -122,7 +124,7 @@ export const Alert: React.FC<AlertProps> = ({
                 accessibilityLabel={i18n.t('common.close', { defaultValue: 'Close' })}
               >
                 {/* Fallback X if no icon passed, usually handled by caller or generic Text */}
-                <Text style={{ color: vStyle.iconColor, fontSize: 18, fontWeight: 'bold' }}>×</Text>
+                <InlineIcon icon={X} style={{ color: vStyle.iconColor, fontSize: 18, fontWeight: 'bold' }} />
               </TouchableOpacity>
             )}
           </View>

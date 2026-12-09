@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { theme, palette } from '../../../theme';
 import { aiCoachService } from '../../../services/ai-coach.service';
 import { InlineIcon } from '../../../components/ui/InlineIcon';
-import { X } from 'phosphor-react-native';
+import { X, CaretDown, CaretUp } from 'phosphor-react-native';
 
 /**
  * The admin prompt-debug sheet: the exact system prompt and layers sent to the model.
@@ -78,7 +78,7 @@ export const DebugModal: React.FC<{ visible: boolean; onClose: () => void }> = (
               onPress={() => setOpenKey(openKey === '__system__' ? null : '__system__')}
             >
               <Text style={dbg.layerLabel}>System Prompt</Text>
-              <Text style={dbg.layerChevron}>{openKey === '__system__' ? '▲' : '▼'}</Text>
+              <InlineIcon icon={openKey === '__system__' ? CaretUp : CaretDown} style={dbg.layerChevron} />
             </TouchableOpacity>
             {openKey === '__system__' && (
               <View style={dbg.layerBody}>

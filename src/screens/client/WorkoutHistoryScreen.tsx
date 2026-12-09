@@ -22,7 +22,7 @@ import { aiCoachService } from '../../services/ai-coach.service';
 import { useAuthStore } from '../../stores/auth.store';
 import { ScreenHeader } from '../../components/ui/ScreenHeader';
 import { UserAvatar } from '../../components/ui/UserAvatar';
-import { Trophy, PersonSimpleRun, Tray } from 'phosphor-react-native';
+import { Trophy, PersonSimpleRun, Tray, CaretLeft, CaretRight } from 'phosphor-react-native';
 import { formatWeight, loggedInUnit, unitLabel } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { AmbientGlow } from '../../components/ui/AmbientGlow';
@@ -156,7 +156,7 @@ export const WorkoutHistoryScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('history.previousWeek', { defaultValue: 'Previous week' })}
         >
-          <Text style={styles.navArrowText}>‹</Text>
+          <CaretLeft size={18} weight="bold" color={theme.colors.text} />
         </TouchableOpacity>
         <Text style={styles.weekLabel}>{label}</Text>
         <TouchableOpacity
@@ -167,7 +167,7 @@ export const WorkoutHistoryScreen: React.FC = () => {
           accessibilityLabel={t('history.nextWeek', { defaultValue: 'Next week' })}
           accessibilityState={{ disabled: weekOffset >= 0 }}
         >
-          <Text style={[styles.navArrowText, weekOffset >= 0 && styles.navArrowTextDisabled]}>›</Text>
+          <CaretRight size={18} weight="bold" color={weekOffset >= 0 ? palette.gray[600] : theme.colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -377,28 +377,25 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 10,
-    backgroundColor: palette.gray[900],
-    borderBottomWidth: 1,
-    borderBottomColor: palette.gray[800],
   },
   navArrow: {
     width: 40,
     height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 10,
-    backgroundColor: palette.gray[700],
+    borderRadius: 20,
+    backgroundColor: theme.glass.fill,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
-  navArrowDisabled: { backgroundColor: palette.gray[800] },
-  navArrowText: { fontSize: 22, color: theme.colors.text, fontWeight: '700', lineHeight: 26 },
-  navArrowTextDisabled: { color: palette.gray[600] },
+  navArrowDisabled: { opacity: 0.5 },
   weekLabel: { fontSize: 15, fontWeight: '700', color: theme.colors.text },
 
   dayStrip: {
     flexDirection: 'row',
     paddingHorizontal: 12,
     paddingVertical: 14,
-    backgroundColor: palette.gray[900],
     gap: 4,
   },
   dayCell: { flex: 1, alignItems: 'center', gap: 6 },
@@ -425,16 +422,19 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: palette.gray[800],
+    backgroundColor: theme.glass.fillStrong,
   },
 
   weekSummary: {
     flexDirection: 'row',
-    backgroundColor: palette.gray[800],
+    marginHorizontal: 16,
     paddingVertical: 12,
     paddingHorizontal: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: palette.gray[700],
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   weekStat: { flex: 1, alignItems: 'center' },
   weekStatValue: { fontSize: 18, fontWeight: '800', color: palette.brand[400] },
@@ -449,12 +449,13 @@ const styles = StyleSheet.create({
   emptySubtext: { fontSize: 13, color: palette.gray[600] },
 
   sessionCard: {
-    backgroundColor: palette.gray[800],
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: palette.gray[700],
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   sessionCardPR: {
     borderColor: palette.warning[800],

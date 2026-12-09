@@ -22,7 +22,7 @@ import { palette, theme } from '../../theme';
 import { apiErrorMessage } from '../../utils/apiError';
 import { FormValue, FormValues, asStringList, asText } from '@shared';
 import { InlineIcon } from '../../components/ui/InlineIcon';
-import { X } from 'phosphor-react-native';
+import { X, ArrowClockwise, CaretDown } from 'phosphor-react-native';
 type RouteProps = RouteProp<RootStackParamList, 'AdminAILab'>;
 
 const PHASES = ['accumulation', 'intensification', 'peaking', 'deload'] as const;
@@ -615,7 +615,7 @@ export const AdminAILabScreen: React.FC = () => {
             accessibilityRole="button"
             accessibilityLabel="Refresh"
           >
-            <Text style={styles.refreshText}>↻</Text>
+            <InlineIcon icon={ArrowClockwise} style={styles.refreshText} />
           </TouchableOpacity>
         )}
       </View>
@@ -625,7 +625,7 @@ export const AdminAILabScreen: React.FC = () => {
         <Text style={styles.userPickerLabel}>
           {selectedUser ? `${selectedUser.name} (${selectedUser.email})` : 'Select a user...'}
         </Text>
-        <Text style={styles.userPickerChevron}>▾</Text>
+        <InlineIcon icon={CaretDown} style={styles.userPickerChevron} />
       </TouchableOpacity>
 
       {/* User search modal */}

@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
+import { HUB_CARD } from './planSheet.styles';
 import { Trophy, ChartBar, Barbell, Check, X } from 'phosphor-react-native';
 import { localDateStr, parseLocalDate } from '../../../utils/localDate';
 import { safeLocaleDateString } from '../../../i18n';
@@ -293,8 +294,7 @@ const comp = StyleSheet.create({
 const banner = StyleSheet.create({
   wrap: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: 16, paddingVertical: 10,
-    borderBottomWidth: 1,
+    ...HUB_CARD,
   },
   left: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   label: { fontSize: 13, fontWeight: '700', color: palette.white },

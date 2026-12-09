@@ -395,7 +395,7 @@ export const SessionSummaryScreen: React.FC = () => {
 
         {/* Exercise breakdown */}
         {exerciseNames.length > 0 && (
-          <Card background={palette.gray[800]} bordered={false} style={styles.cardSpacing}>
+          <Card style={styles.cardSpacing}>
             <Text style={styles.cardLabel}>{t('sessionSummary.exercises').toUpperCase()}</Text>
             {exerciseNames.map((name) => {
               const exSets = session!.sets.filter((s) => s.exerciseName === name && s.isCompleted);
@@ -419,7 +419,7 @@ export const SessionSummaryScreen: React.FC = () => {
         )}
 
         {/* Post-session mood */}
-        <Card background={palette.gray[800]} bordered={false} style={styles.cardSpacing}>
+        <Card style={styles.cardSpacing}>
           <Text style={styles.cardLabel}>HOW WAS THE WORKOUT?</Text>
           <View style={styles.moodRow}>
             {MOODS.map((m) => (
@@ -437,7 +437,7 @@ export const SessionSummaryScreen: React.FC = () => {
         </Card>
 
         {/* Notes */}
-        <Card background={palette.gray[800]} bordered={false} style={styles.cardSpacing}>
+        <Card style={styles.cardSpacing}>
           <Text style={styles.cardLabel}>{t('sessionSummary.sessionNotes').toUpperCase()}</Text>
           <TextInput
             style={styles.notesInput}
@@ -452,7 +452,7 @@ export const SessionSummaryScreen: React.FC = () => {
         </Card>
 
         {/* Share to socials */}
-        <Card background={palette.gray[800]} bordered={false} style={styles.cardSpacing}>
+        <Card style={styles.cardSpacing}>
           <Text style={styles.cardLabel}>SHARE TO SOCIALS</Text>
 
           {canShareImage && session?.sessionType === 'strength' && session.sets.some((st) => st.isCompleted) && (

@@ -19,7 +19,7 @@ import { nutritionService } from '../../services/nutrition.service';
 import { Button } from '../../components/ui/Button';
 import { FitnessGoal } from '@shared';
 import { InlineIcon } from '../../components/ui/InlineIcon';
-import { ForkKnife, BowlFood, Bread, Cow, Drop, Egg, Fire, Fish, GearSix, Grains, HandFist, Plant, Scales, Shrimp, X, Lightning } from 'phosphor-react-native';
+import { ForkKnife, BowlFood, Bread, Cow, Drop, Egg, Fire, Fish, GearSix, Grains, HandFist, Plant, Scales, Shrimp, X, Lightning, Info, MinusCircle, PlusCircle } from 'phosphor-react-native';
 import type { Icon } from 'phosphor-react-native';
 import { GlassIcon } from '../../components/ui/GlassIcon';
 
@@ -234,7 +234,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
           })}
         </View>
         <View style={styles.infoRow}>
-          <Text style={styles.infoIcon}>ⓘ</Text>
+          <InlineIcon icon={Info} style={styles.infoIcon} />
           <Text style={styles.infoText}>{t('nutritionSetup.multipleOptions')}</Text>
         </View>
       </View>
@@ -327,7 +327,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
               accessibilityRole="button"
               accessibilityLabel={t('a11y.decreaseTrainingDays', { defaultValue: 'One fewer training day' })}
             >
-              <Text style={styles.stepBtnText}>⊖</Text>
+              <InlineIcon icon={MinusCircle} style={styles.stepBtnText} />
             </TouchableOpacity>
             <Text style={styles.caloriesValue}>{trainingDaysPerWeek}</Text>
             <TouchableOpacity
@@ -337,7 +337,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
               accessibilityRole="button"
               accessibilityLabel={t('a11y.increaseTrainingDays', { defaultValue: 'One more training day' })}
             >
-              <Text style={styles.stepBtnText}>⊕</Text>
+              <InlineIcon icon={PlusCircle} style={styles.stepBtnText} />
             </TouchableOpacity>
           </View>
           <Text style={styles.adaptNote}>{activityHint(trainingDaysPerWeek)}</Text>
@@ -431,7 +431,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
                 accessibilityRole="button"
                 accessibilityLabel={t('a11y.decreaseTarget', { defaultValue: 'Decrease target' })}
               >
-                <Text style={styles.stepBtnText}>⊖</Text>
+                <InlineIcon icon={MinusCircle} style={styles.stepBtnText} />
               </TouchableOpacity>
               <Text style={styles.caloriesValue}>{dailyCalorieTarget.toLocaleString()}</Text>
               <TouchableOpacity
@@ -441,7 +441,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
                 accessibilityRole="button"
                 accessibilityLabel={t('a11y.increaseTarget', { defaultValue: 'Increase target' })}
               >
-                <Text style={styles.stepBtnText}>⊕</Text>
+                <InlineIcon icon={PlusCircle} style={styles.stepBtnText} />
               </TouchableOpacity>
             </View>
             {renderMacroPreview()}
@@ -466,7 +466,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
                 accessibilityRole="button"
                 accessibilityLabel={t('a11y.decreaseTarget', { defaultValue: 'Decrease target' })}
               >
-                <Text style={styles.stepBtnText}>⊖</Text>
+                <InlineIcon icon={MinusCircle} style={styles.stepBtnText} />
               </TouchableOpacity>
               <Text style={styles.caloriesValue}>{dailyCalorieTarget.toLocaleString()}</Text>
               <TouchableOpacity
@@ -476,7 +476,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
                 accessibilityRole="button"
                 accessibilityLabel={t('a11y.increaseTarget', { defaultValue: 'Increase target' })}
               >
-                <Text style={styles.stepBtnText}>⊕</Text>
+                <InlineIcon icon={PlusCircle} style={styles.stepBtnText} />
               </TouchableOpacity>
             </View>
             <Text style={styles.macroPreviewTitle}>{t('nutritionSetup.macroTargets')}</Text>

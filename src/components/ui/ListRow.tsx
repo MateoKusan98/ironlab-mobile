@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { theme, palette } from '../../theme';
 import { ProgressBar } from './ProgressBar';
 import { Badge } from './Badge';
+import { InlineIcon } from './InlineIcon';
+import { DotsThreeVertical } from 'phosphor-react-native';
 
 export interface ListRowProps {
   title: string;
@@ -79,7 +81,7 @@ export const ListRow: React.FC<ListRowProps> = ({
             accessibilityRole="button"
             accessibilityLabel={actionLabel}
           >
-            <Text style={styles.actionIcon}>⋮</Text>
+            <InlineIcon icon={DotsThreeVertical} style={styles.actionIcon} />
           </TouchableOpacity>
         )}
       </View>

@@ -1,12 +1,19 @@
 import { StyleSheet } from 'react-native';
 import { theme, palette } from '../../../theme';
 
+/**
+ * Shape of every status card in the plan hub (recovery, injury, competition,
+ * recovery week, hub rows): inset and fully bordered, so the hub reads as a
+ * stack of cards rather than full-width strips ruled off by hairlines.
+ */
+export const HUB_CARD = { borderRadius: 14, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 12 } as const;
+
 /** Shared by the fatigue and coach-memory sheets on the plan screen. */
 export const fat = StyleSheet.create({
   // Banner
   banner: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1,
+    ...HUB_CARD,
   },
   bannerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
   bannerEmoji: { fontSize: 16 },

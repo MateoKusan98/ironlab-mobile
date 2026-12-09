@@ -5,7 +5,7 @@ import { theme, palette } from '../../../theme';
 import { MealComponent, MealOption, optionLabel } from '@shared';
 import { AddOptionRow } from './AddOptionRow';
 import { InlineIcon } from '../../../components/ui/InlineIcon';
-import { X } from 'phosphor-react-native';
+import { X, CaretDown, CaretUp } from 'phosphor-react-native';
 
 interface Props {
   component: MealComponent;
@@ -37,7 +37,7 @@ export const ComponentPicker: React.FC<Props> = ({
           <Text style={styles.current} numberOfLines={2}>{optionLabel(selected)}</Text>
           <Text style={styles.kcal}>{Math.round(selected.calories)} kcal</Text>
         </View>
-        <Text style={styles.chevron}>{expanded ? '▴' : '▾'}</Text>
+        <InlineIcon icon={expanded ? CaretUp : CaretDown} style={styles.chevron} />
       </TouchableOpacity>
 
       {expanded && (

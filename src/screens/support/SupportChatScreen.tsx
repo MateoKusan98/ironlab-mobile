@@ -16,7 +16,8 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useTranslation } from 'react-i18next';
 import { palette, theme } from '../../theme';
 import { supportService, SupportMessage } from '../../services/support.service';
-import { Robot } from 'phosphor-react-native';
+import { Robot, CaretRight } from 'phosphor-react-native';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'SupportChat'>;
@@ -213,7 +214,7 @@ export const SupportChatScreen: React.FC<Props> = () => {
             {isLoading ? (
               <ActivityIndicator size="small" color={palette.black} />
             ) : (
-              <Text style={styles.sendIcon}>›</Text>
+              <InlineIcon icon={CaretRight} style={styles.sendIcon} />
             )}
           </TouchableOpacity>
         </View>

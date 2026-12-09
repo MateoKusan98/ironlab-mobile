@@ -5,6 +5,8 @@ import { theme, palette } from '../../../theme';
 import { CalendarDay } from '@shared';
 import { SectionTitle } from './SectionTitle';
 import { localMonthStr } from '../../../utils/localDate';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { CaretLeft, CaretRight } from 'phosphor-react-native';
 
 interface Props {
   calendar: CalendarDay[] | undefined;
@@ -53,13 +55,13 @@ export const NutritionCalendar: React.FC<Props> = ({
                       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                       accessibilityRole="button"
                       accessibilityLabel={t('a11y.previousMonth', { defaultValue: 'Previous month' })}
-                  ><Text style={styles.calNavText}>‹</Text></TouchableOpacity>
+                  ><InlineIcon icon={CaretLeft} style={styles.calNavText} /></TouchableOpacity>
                   <TouchableOpacity
                       onPress={() => onShiftMonth(1)}
                       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                       accessibilityRole="button"
                       accessibilityLabel={t('a11y.nextMonth', { defaultValue: 'Next month' })}
-                  ><Text style={styles.calNavText}>›</Text></TouchableOpacity>
+                  ><InlineIcon icon={CaretRight} style={styles.calNavText} /></TouchableOpacity>
               </View>
           </View>
           <View style={styles.calendarGrid}>

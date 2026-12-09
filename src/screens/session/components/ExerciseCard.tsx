@@ -18,7 +18,7 @@ import { LastTimeLine } from './LastTimeLine';
 import { WarmupStrip } from './WarmupStrip';
 import { QuickRpeChips } from './QuickRpeChips';
 import { InlineIcon } from '../../../components/ui/InlineIcon';
-import { X } from 'phosphor-react-native';
+import { X, ArrowsLeftRight, CaretDown, CaretUp, Info, Play } from 'phosphor-react-native';
 
 /** The handlers an exercise card needs, all addressed by this card's exercise index. */
 export interface ExerciseCardActions {
@@ -100,7 +100,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           accessibilityRole="button"
           accessibilityLabel={t('activeWorkout.watchTutorial', { defaultValue: 'Watch exercise tutorial' })}
         >
-          <Text style={styles.tutorialBtnText}>▶</Text>
+          <InlineIcon icon={Play} style={styles.tutorialBtnText} />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => actions.openSubstitute(exIdx)}
@@ -109,7 +109,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           accessibilityRole="button"
           accessibilityLabel={t('activeWorkout.substituteExercise', { defaultValue: 'Substitute exercise' })}
         >
-          <Text style={styles.substituteBtnText}>⇄</Text>
+          <InlineIcon icon={ArrowsLeftRight} style={styles.substituteBtnText} />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => actions.removeExercise(exIdx)}
@@ -119,7 +119,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
         >
           <InlineIcon icon={X} style={styles.removeBtnText} />
         </TouchableOpacity>
-        <Text style={styles.chevron}>{ex.isExpanded ? '▲' : '▼'}</Text>
+        <InlineIcon icon={ex.isExpanded ? CaretUp : CaretDown} style={styles.chevron} />
       </TouchableOpacity>
 
       {ex.isExpanded && (
@@ -158,7 +158,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
               <Text style={styles.colHeader}>{t('activeWorkout.rpeLabel')}</Text>
-              <Text style={{ fontSize: 10, color: palette.brand[400] }}>ℹ</Text>
+              <InlineIcon icon={Info} weight="fill" style={{ fontSize: 13, color: palette.brand[400] }} />
             </TouchableOpacity>
             <View style={{ width: 70 }} />
           </View>

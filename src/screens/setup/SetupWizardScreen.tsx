@@ -28,7 +28,7 @@ import { usersService } from '../../services/users.service';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
 import { InlineIcon } from '../../components/ui/InlineIcon';
 import { ageOn } from './age';
-import { X, User as UserIcon, Cake, GenderFemale, GenderIntersex, GenderMale } from 'phosphor-react-native';
+import { X, User as UserIcon, Cake, GenderFemale, GenderIntersex, GenderMale, CaretLeft, Pause } from 'phosphor-react-native';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 
@@ -283,7 +283,7 @@ export const SetupWizardScreen: React.FC = () => {
         accessibilityRole="button"
         accessibilityLabel={t('a11y.previous', { defaultValue: 'Previous' })}
       >
-        <Text style={styles.navText}>‹</Text>
+        <InlineIcon icon={CaretLeft} style={styles.navText} />
       </TouchableOpacity>
       <View style={styles.progressBarWrapper}>
         <ProgressBar progress={progress} color={palette.brand[500]} height={6} />
@@ -576,7 +576,7 @@ export const SetupWizardScreen: React.FC = () => {
                <View style={styles.sliderBarBackground}>
                  {[0,1,2,3,4].map((i) => (
                    <TouchableOpacity key={i} accessibilityRole="adjustable" accessibilityLabel={t('setup.fitnessLevel', { defaultValue: 'Fitness level' })} accessibilityState={{ selected: fitnessLevel === i }} accessibilityValue={{ min: 0, max: 4, now: i }} style={[styles.sliderSegment, { backgroundColor: fitnessLevel >= i ? (i === 0 ? palette.error[500] : i === 1 ? palette.brand[500] : i === 2 ? palette.warning[400] : palette.lime[500]) : palette.gray[800] }]} onPress={() => setFitnessLevel(i)}>
-                      {fitnessLevel === i && <View style={styles.sliderThumbLocal}><Text style={{ color: palette.white, fontWeight: 'bold' }}>||</Text></View>}
+                      {fitnessLevel === i && <View style={styles.sliderThumbLocal}><InlineIcon icon={Pause} style={{ color: palette.white, fontWeight: 'bold' }} /></View>}
                    </TouchableOpacity>
                  ))}
                </View>

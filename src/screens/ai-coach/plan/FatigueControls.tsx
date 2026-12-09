@@ -33,7 +33,7 @@ export const FatigueBanner: React.FC<{ status: FatigueStatus; onPress: () => voi
     ? 'Tap to review or clear it'
     : 'Recovery looks good';
   return (
-    <TouchableOpacity accessibilityRole="button" style={[fat.banner, { backgroundColor: m.bg, borderBottomColor: m.border }]} onPress={onPress}>
+    <TouchableOpacity accessibilityRole="button" style={[fat.banner, { backgroundColor: m.bg, borderColor: m.border }]} onPress={onPress}>
       <View style={fat.bannerLeft}>
         <InlineIcon icon={m.icon} size={14} weight="fill" color={m.color} />
         <View style={{ flex: 1 }}>

@@ -59,7 +59,6 @@ export const SessionDebriefCard: React.FC<SessionDebriefCardProps> = ({ debrief,
 
   return (
     <Card
-      background={palette.gray[800]}
       borderColor={alpha(palette.brand[500], 0.35)}
       padding={18}
       style={style}

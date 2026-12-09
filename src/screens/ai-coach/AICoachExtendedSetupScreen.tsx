@@ -22,7 +22,7 @@ import {
 import { QuestionField } from './questionnaire/QuestionField';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
-import { Check, X, Barbell, CalendarBlank, Repeat, Timer } from 'phosphor-react-native';
+import { Check, X, Barbell, CalendarBlank, Repeat, Timer, CaretLeft } from 'phosphor-react-native';
 import { GlassIcon } from '../../components/ui/GlassIcon';
 import { HandWaving } from 'phosphor-react-native';
 const { width } = Dimensions.get('window');
@@ -233,7 +233,7 @@ export const AICoachExtendedSetupScreen: React.FC<Props> = ({ navigation, route 
           accessibilityRole="button"
           accessibilityLabel={t('a11y.back', { defaultValue: 'Go back' })}
         >
-          <Text style={s.backIcon}>‹</Text>
+          <InlineIcon icon={CaretLeft} style={s.backIcon} />
         </TouchableOpacity>
         <View style={s.progressTrack}>
           <Animated.View style={[s.progressFill, { width: `${progress * 100}%` }]} />

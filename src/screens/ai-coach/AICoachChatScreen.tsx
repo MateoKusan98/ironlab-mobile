@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette, alpha } from '../../theme';
 import { aiCoachService, ChatMessage, CoachPreferences } from '../../services/ai-coach.service';
 import { InlineIcon } from '../../components/ui/InlineIcon';
-import { GearSix, Microphone, Paperclip, Robot } from 'phosphor-react-native';
+import { GearSix, Microphone, Paperclip, Robot, CaretRight } from 'phosphor-react-native';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'AICoachChat'>;
@@ -245,7 +245,7 @@ export const AICoachChatScreen: React.FC<Props> = ({ route }) => {
             {isLoading ? (
               <ActivityIndicator size="small" color={palette.black} />
             ) : (
-              <Text style={styles.sendIcon}>›</Text>
+              <InlineIcon icon={CaretRight} style={styles.sendIcon} />
             )}
           </TouchableOpacity>
         </View>

@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { theme, palette } from '../../theme';
 import i18n from '../../i18n';
 import { ProgressBar } from './ProgressBar';
+import { InlineIcon } from './InlineIcon';
+import { CaretLeft } from 'phosphor-react-native';
 
 export interface HeaderProps {
   title: string;
@@ -37,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
               accessibilityRole="button"
               accessibilityLabel={i18n.t('common.back', { defaultValue: 'Back' })}
             >
-              <Text style={styles.icon}>‹</Text>
+              <InlineIcon icon={CaretLeft} style={styles.icon} />
             </TouchableOpacity>
           )}
         </View>

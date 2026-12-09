@@ -15,6 +15,8 @@ import { useProgramBuilderStore } from '../../../store/useProgramBuilderStore';
 import { ExerciseSearchModal } from './ExerciseSearchModal';
 
 import { ExerciseCatalogItem } from '@shared';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { DotsThreeVertical } from 'phosphor-react-native';
 type RouteParams = {
     params: {
         blockIndex: number;
@@ -101,7 +103,7 @@ export const ProgramCreatorDayScreen: React.FC = () => {
                             <View style={styles.exHeader}>
                                 <View style={styles.exOrder}><Text style={styles.exOrderText}>{i + 1}</Text></View>
                                 <Text style={styles.exName}>{ex.exerciseName}</Text>
-                                <Text style={styles.exMenuIcon}>⋮</Text>
+                                <InlineIcon icon={DotsThreeVertical} style={styles.exMenuIcon} />
                             </View>
                             
                             <View style={styles.setsContainer}>

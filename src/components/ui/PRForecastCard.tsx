@@ -7,7 +7,7 @@ import { PrForecast, PrLiftForecast, PrVerdict } from '../../services/ai-coach.s
 import { formatWeight } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { InlineIcon, IconText } from './InlineIcon';
-import { X, Fire, Hourglass, Prohibit, Target, Wall, Barbell } from 'phosphor-react-native';
+import { X, Fire, Hourglass, Prohibit, Target, Wall, Barbell, ArrowRight } from 'phosphor-react-native';
 import type { Icon } from 'phosphor-react-native';
 
 /**
@@ -55,7 +55,7 @@ const MarginRow: React.FC<{ lift: PrLiftForecast }> = ({ lift }) => {
         <Text style={s.numberLabel}>Your record</Text>
         <Text style={s.numberValue}>{lift.record != null ? formatWeight(lift.record, unit) : '—'}</Text>
       </View>
-      <Text style={[s.arrow, { color: up ? palette.success[500] : palette.gray[500] }]}>→</Text>
+      <InlineIcon icon={ArrowRight} style={[s.arrow, { color: up ? palette.success[500] : palette.gray[500] }]} />
       <View style={s.numberBlock}>
         <Text style={s.numberLabel}>Projected today</Text>
         <Text style={[s.numberValue, { color: up ? palette.success[500] : palette.gray[300] }]}>

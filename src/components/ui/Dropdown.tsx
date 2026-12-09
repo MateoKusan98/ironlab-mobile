@@ -13,7 +13,7 @@ import {
 import { theme, palette, alpha } from '../../theme';
 import { TextInput } from './TextInput';
 import { InlineIcon } from './InlineIcon';
-import { Check } from 'phosphor-react-native';
+import { Check, CaretDown } from 'phosphor-react-native';
 
 // A UI shell representing the Dropdown from Figma Specs
 export interface DropdownItem {
@@ -70,7 +70,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
         <Text style={[theme.typography.textMd, { color: selectedItem ? palette.gray[50] : palette.gray[500] }]}>
           {selectedItem ? selectedItem.label : placeholder}
         </Text>
-        <Text style={styles.chevron}>⌄</Text>
+        <InlineIcon icon={CaretDown} style={styles.chevron} />
       </TouchableOpacity>
 
       <Modal
