@@ -1,0 +1,362 @@
+import { StyleSheet } from 'react-native';
+import { theme, palette, alpha } from '../../../theme';
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: palette.black,
+  },
+  progressContainer: {
+    height: 4,
+    backgroundColor: theme.colors.backgroundTertiary,
+    width: '100%',
+  },
+  progressBar: {
+    height: '100%',
+    backgroundColor: palette.brand[500],
+  },
+  introStep: {
+    flex: 1,
+  },
+  introHero: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  introGlowRing: {
+    position: 'absolute',
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    backgroundColor: palette.brand[500],
+    opacity: 0.08,
+  },
+  introHeroEmoji: {
+    fontSize: 96,
+  },
+  introBottom: {
+    padding: 28,
+    paddingBottom: 40,
+  },
+  introHeading: {
+    fontSize: 30,
+    fontWeight: '900',
+    color: palette.white,
+    letterSpacing: -0.5,
+    lineHeight: 40,
+    marginBottom: 32,
+  },
+  introYesBtn: {
+    backgroundColor: palette.brand[500],
+    height: 58,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  introYesBtnText: {
+    color: palette.black,
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  introNoBtn: {
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  introNoBtnText: {
+    color: palette.gray[500],
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  stepContainer: {
+    flex: 1,
+    padding: theme.spacing.xl,
+    justifyContent: 'space-between',
+  },
+  contentTop: {
+    flex: 1,
+  },
+  contentBottom: {
+    gap: theme.spacing.md,
+    paddingBottom: theme.spacing.xl,
+  },
+  stepTitle: {
+    fontSize: 26,
+    fontWeight: '900',
+    color: theme.colors.text,
+    letterSpacing: -0.5,
+    marginBottom: theme.spacing.xl,
+  },
+  primaryBtn: {
+    backgroundColor: palette.brand[500],
+    height: 58,
+    borderRadius: 16,
+  },
+  optionsList: {
+    flex: 1,
+  },
+  optionItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: theme.spacing.lg,
+    backgroundColor: palette.mono[11],
+    borderRadius: 12,
+    marginBottom: theme.spacing.md,
+    borderWidth: 1,
+    borderColor: palette.mono[33],
+  },
+  optionItemActive: {
+    borderColor: palette.brand[600],
+    backgroundColor: alpha(palette.brand[600], 0.1),
+  },
+  optionLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.md,
+  },
+  optionIcon: {
+    fontSize: 20,
+    color: palette.brand[500],
+  },
+  optionLabel: {
+    fontSize: 16,
+    color: theme.colors.text,
+    fontWeight: theme.fontWeight.medium,
+  },
+  radio: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: palette.mono[44],
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioActive: {
+    borderColor: palette.brand[600],
+  },
+  radioInner: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: palette.brand[500],
+  },
+  chipsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.spacing.md,
+  },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: theme.spacing.lg,
+    paddingVertical: theme.spacing.sm,
+    backgroundColor: palette.mono[11],
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: palette.mono[33],
+    gap: theme.spacing.xs,
+  },
+  chipActive: {
+    borderColor: palette.brand[600],
+  },
+  chipIcon: {
+    fontSize: 14,
+  },
+  chipLabel: {
+    fontSize: 14,
+    color: theme.colors.text,
+    fontWeight: theme.fontWeight.medium,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: theme.spacing.xl * 2,
+    gap: theme.spacing.sm,
+  },
+  infoIcon: {
+    fontSize: 16,
+    color: theme.colors.textSecondary,
+  },
+  infoText: {
+    fontSize: 14,
+    color: theme.colors.textSecondary,
+  },
+  pickerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  pickerItem: {
+    paddingVertical: theme.spacing.sm,
+    width: '100%',
+    alignItems: 'center',
+  },
+  pickerItemActive: {
+    borderWidth: 1,
+    borderColor: palette.brand[600],
+    borderRadius: 12,
+    backgroundColor: alpha(palette.brand[600], 0.05),
+  },
+  pickerText: {
+    fontSize: 20,
+    color: theme.colors.textTertiary,
+  },
+  pickerTextActive: {
+    fontSize: 22,
+    color: palette.brand[500],
+    fontWeight: theme.fontWeight.bold,
+  },
+  caloriesInputContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  caloriesUnit: {
+    fontSize: 14,
+    color: theme.colors.textSecondary,
+    marginBottom: theme.spacing.xl,
+  },
+  stepperRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.xl,
+    borderBottomWidth: 2,
+    borderBottomColor: palette.brand[500],
+    paddingBottom: theme.spacing.md,
+    marginBottom: theme.spacing.xl * 2,
+  },
+  stepBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: palette.mono[22],
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepBtnText: {
+    fontSize: 24,
+    color: theme.colors.textSecondary,
+  },
+  caloriesValue: {
+    fontSize: 64,
+    fontWeight: 'bold',
+    color: palette.white,
+  },
+  calculateBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.spacing.sm,
+    backgroundColor: palette.brand[500],
+    borderRadius: 16,
+    paddingVertical: theme.spacing.lg,
+    paddingHorizontal: theme.spacing.xl,
+    marginBottom: theme.spacing.xl,
+  },
+  calculateBtnIcon: {
+    fontSize: 20,
+    color: palette.black,
+  },
+  calculateBtnText: {
+    fontSize: 16,
+    fontWeight: theme.fontWeight.bold,
+    color: palette.black,
+  },
+  orText: {
+    fontSize: 13,
+    color: theme.colors.textTertiary,
+    textAlign: 'center',
+    marginBottom: theme.spacing.xl,
+  },
+  tdeeCard: {
+    backgroundColor: palette.mono[11],
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.brand[700],
+    padding: theme.spacing.xl,
+    marginBottom: theme.spacing.xl,
+    alignItems: 'center',
+    gap: theme.spacing.sm,
+  },
+  tdeeLabel: {
+    fontSize: 13,
+    color: theme.colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+  tdeeValue: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    color: palette.brand[500],
+  },
+  tdeeSub: {
+    fontSize: 13,
+    color: theme.colors.textSecondary,
+    textAlign: 'center',
+  },
+  tdeeRecalcBtn: {
+    marginTop: theme.spacing.sm,
+  },
+  tdeeRecalcText: {
+    fontSize: 13,
+    color: theme.colors.textTertiary,
+    textDecorationLine: 'underline',
+  },
+  adaptNote: {
+    fontSize: 12,
+    color: theme.colors.textTertiary,
+    textAlign: 'center',
+    marginTop: theme.spacing.xl,
+    lineHeight: 18,
+  },
+  goalList: {
+    gap: theme.spacing.md,
+    marginTop: theme.spacing.sm,
+  },
+  goalItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.md,
+    padding: theme.spacing.lg,
+    backgroundColor: palette.mono[11],
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: palette.mono[33],
+  },
+  goalText: {
+    flex: 1,
+  },
+  goalDesc: {
+    fontSize: 13,
+    color: theme.colors.textSecondary,
+    marginTop: 2,
+  },
+  macroPreviewTitle: {
+    fontSize: 13,
+    color: theme.colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: theme.spacing.md,
+  },
+  macroPreviewRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: theme.spacing.xl,
+  },
+  macroPreviewItem: {
+    alignItems: 'center',
+  },
+  macroPreviewValue: {
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+  macroPreviewLabel: {
+    fontSize: 12,
+    color: theme.colors.textTertiary,
+    marginTop: 2,
+  },
+});
