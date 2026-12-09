@@ -12,6 +12,9 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../theme';
+import { HandFist, Lightning, PersonSimpleRun } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 
 const { width, height } = Dimensions.get('window');
 
@@ -29,7 +32,7 @@ const FloatingBadge = ({
 }: {
   label: string;
   color: string;
-  icon: string;
+  icon: Icon;
   delay: number;
   x: number;
   y: number;
@@ -53,7 +56,7 @@ const FloatingBadge = ({
         { backgroundColor: color, left: x, top: y, transform: [{ translateY: anim }] },
       ]}
     >
-      <Text style={styles.badgeIcon}>{icon}</Text>
+      <InlineIcon icon={icon} style={styles.badgeIcon} weight="fill" />
       <Text style={styles.badgeText}>{label}</Text>
     </Animated.View>
   );
@@ -99,9 +102,9 @@ export const AICoachWelcomeScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <FloatingBadge label={t('aiCoachWelcome.badgeGetUp')} color={palette.brand[500]} icon="⚡" delay={0} x={20} y={height * 0.12} />
-      <FloatingBadge label={t('aiCoachWelcome.badgeWrongForm')} color={palette.violet[600]} icon="🏃" delay={400} x={width - 140} y={height * 0.2} />
-      <FloatingBadge label={t('aiCoachWelcome.badgeDoReps')} color={palette.info[600]} icon="💪" delay={800} x={24} y={height * 0.32} />
+      <FloatingBadge label={t('aiCoachWelcome.badgeGetUp')} color={palette.brand[500]} icon={Lightning} delay={0} x={20} y={height * 0.12} />
+      <FloatingBadge label={t('aiCoachWelcome.badgeWrongForm')} color={palette.violet[600]} icon={PersonSimpleRun} delay={400} x={width - 140} y={height * 0.2} />
+      <FloatingBadge label={t('aiCoachWelcome.badgeDoReps')} color={palette.info[600]} icon={HandFist} delay={800} x={24} y={height * 0.32} />
 
       <View style={styles.heroSection}>
         <RobotHead />

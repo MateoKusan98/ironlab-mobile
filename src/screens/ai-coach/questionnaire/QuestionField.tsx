@@ -12,6 +12,7 @@ import { useDateLocale } from '../../../i18n/useDateLocale';
 import {
   COMPETITION_QUICK_WEEKS, CompetitionType, isQuickPickMatch, isSameMonth, upcomingMonths, weeksFromNow,
 } from '../plan/competitionDate';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
 
 const SingleChoice = ({ options, value, onChange }: { options: Option[]; value: string; onChange: (v: string) => void }) => (
   <View style={q.optionList}>
@@ -19,9 +20,10 @@ const SingleChoice = ({ options, value, onChange }: { options: Option[]; value: 
       const selected = value === opt.value;
       return (
         <TouchableOpacity accessibilityRole="button" key={opt.value} style={[q.optionCard, selected && q.optionSelected]} onPress={() => onChange(opt.value)}>
-          <Text style={[q.optionText, selected && q.optionTextSelected]}>
-            {opt.icon ? `${opt.icon}  ` : ''}{opt.label}
-          </Text>
+          <View style={q.optionLabelRow}>
+            {opt.icon && <InlineIcon icon={opt.icon} size={18} weight="duotone" color={opt.iconColor ?? (selected ? palette.brand[400] : palette.gray[400])} />}
+            <Text style={[q.optionText, selected && q.optionTextSelected]}>{opt.label}</Text>
+          </View>
           <View style={[q.radio, selected && q.radioSelected]}>
             {selected && <View style={q.radioInner} />}
           </View>
@@ -45,7 +47,7 @@ const MultiChoice = ({ options, value, onChange }: { options: Option[]; value: s
             else onChange([...value, opt.value]);
           }}
         >
-          {opt.icon && <Text style={q.chipIcon}>{opt.icon}</Text>}
+          {opt.icon && <InlineIcon icon={opt.icon} size={14} weight="duotone" color={opt.iconColor ?? (selected ? palette.brand[400] : palette.gray[400])} />}
           <Text style={[q.chipText, selected && q.chipTextSelected]}>{opt.label}</Text>
         </TouchableOpacity>
       );
@@ -310,7 +312,7 @@ const q = StyleSheet.create({
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   chip: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20, backgroundColor: palette.gray[900], borderWidth: 1, borderColor: palette.gray[700], flexDirection: 'row', alignItems: 'center', gap: 6 },
   chipSelected: { borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.12) },
-  chipIcon: { fontSize: 14 },
+  optionLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
   chipText: { color: palette.gray[400], fontSize: 13, fontWeight: '600' },
   chipTextSelected: { color: palette.brand[400] },
   numberRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },

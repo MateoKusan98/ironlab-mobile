@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { palette } from '../../theme';
+import { palette, theme } from '../../theme';
 import { useAuthStore } from '../../stores/auth.store';
-import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useQueryClient } from '@tanstack/react-query';
 import { useFoodLogs, useNutritionSummary, useNutritionCalendar } from '../../hooks/useNutrition';
 import { NutritionSetupWizard } from '../setup/NutritionSetupWizard';
@@ -21,10 +18,11 @@ import { TodayRingCard } from './nutrition-dashboard/TodayRingCard';
 import { MealHistory } from './nutrition-dashboard/MealHistory';
 import { NutritionCalendar } from './nutrition-dashboard/NutritionCalendar';
 import { localDateStr, localMonthStr } from '../../utils/localDate';
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
+import { ScreenHeader } from '../../components/ui/ScreenHeader';
 
 export const NutritionDashboardScreen: React.FC = () => {
   const { t } = useTranslation();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const user = useAuthStore((s) => s.user);
   const queryClient = useQueryClient();
   const [activeFilter, setActiveFilter] = useState('1w');
@@ -73,19 +71,9 @@ export const NutritionDashboardScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
+      <AmbientGlow />
+      <ScreenHeader left={<UserAvatar user={user} size={36} />} title={t('nav.nutrition')} />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <TouchableOpacity
-            onPress={() => navigation.navigate('ClientApp')}
-            accessibilityRole="button"
-            accessibilityLabel={t('a11y.openProfile', { defaultValue: 'Open profile' })}
-          >
-            <UserAvatar user={user} size={40} />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>{t('nav.nutrition')}</Text>
-          {/* Spacer keeps the title centered (no live notifications screen yet) */}
-          <View style={styles.headerSpacer} />
-        </View>
 
         {summary && <CalorieBankHeader netBalance={summary.netBalance ?? 0} />}
         <CoachAdviceCard />
@@ -120,24 +108,9 @@ export const NutritionDashboardScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: palette.black,
+    backgroundColor: theme.colors.background,
   },
   scrollContent: {
     padding: 20,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 30,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: palette.white,
-  },
-  headerSpacer: {
-    width: 40,
-    height: 40,
   },
 });

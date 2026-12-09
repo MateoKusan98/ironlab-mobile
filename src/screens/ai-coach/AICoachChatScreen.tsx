@@ -18,6 +18,8 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useTranslation } from 'react-i18next';
 import { theme, palette, alpha } from '../../theme';
 import { aiCoachService, ChatMessage, CoachPreferences } from '../../services/ai-coach.service';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { GearSix, Microphone, Paperclip, Robot } from 'phosphor-react-native';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'AICoachChat'>;
@@ -93,7 +95,7 @@ const MessageBubble = ({ message, isUser }: { message: ChatMessage; isUser: bool
     >
       {!isUser && (
         <View style={styles.coachAvatar}>
-          <Text style={styles.coachAvatarIcon}>✚</Text>
+          <InlineIcon icon={Robot} style={styles.coachAvatarIcon} />
         </View>
       )}
       <View style={[styles.bubble, isUser ? styles.bubbleUser : styles.bubbleCoach]}>
@@ -111,7 +113,7 @@ export const AICoachChatScreen: React.FC<Props> = ({ route }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hello! I'm M-7EO, your personal AI fitness coach 💪 I'm here to help you train smarter, track progress, and crush your goals.\n\nWhat do you need today? I can generate a workout, analyze your history, or answer any fitness questions.",
+      content: "Hello! I'm M-7EO, your personal AI fitness coach. I'm here to help you train smarter, track progress, and crush your goals.\n\nWhat do you need today? I can generate a workout, analyze your history, or answer any fitness questions.",
     },
   ]);
   const [input, setInput] = useState('');
@@ -161,7 +163,7 @@ export const AICoachChatScreen: React.FC<Props> = ({ route }) => {
         <View style={styles.headerBack} />
         <View style={styles.headerCenter}>
           <View style={styles.headerAvatar}>
-            <Text style={styles.headerAvatarIcon}>✚</Text>
+            <InlineIcon icon={Robot} style={styles.headerAvatarIcon} />
           </View>
           <View>
             <Text style={styles.headerTitle}>M-7EO AI</Text>
@@ -169,7 +171,7 @@ export const AICoachChatScreen: React.FC<Props> = ({ route }) => {
           </View>
         </View>
         <TouchableOpacity style={styles.headerSettings} accessible={false}>
-          <Text style={styles.headerSettingsIcon}>⚙️</Text>
+          <InlineIcon icon={GearSix} style={styles.headerSettingsIcon} />
         </TouchableOpacity>
       </View>
 
@@ -189,7 +191,7 @@ export const AICoachChatScreen: React.FC<Props> = ({ route }) => {
           ListFooterComponent={isLoading ? (
             <View style={styles.messageRow}>
               <View style={styles.coachAvatar}>
-                <Text style={styles.coachAvatarIcon}>✚</Text>
+                <InlineIcon icon={Robot} style={styles.coachAvatarIcon} />
               </View>
               <TypingIndicator />
             </View>
@@ -217,7 +219,7 @@ export const AICoachChatScreen: React.FC<Props> = ({ route }) => {
 
         <View style={styles.inputBar}>
           <TouchableOpacity style={styles.micBtn} accessible={false}>
-            <Text style={styles.micIcon}>🎤</Text>
+            <InlineIcon icon={Microphone} style={styles.micIcon} />
           </TouchableOpacity>
           <TextInput
             style={styles.input}
@@ -230,7 +232,7 @@ export const AICoachChatScreen: React.FC<Props> = ({ route }) => {
             onSubmitEditing={sendMessage}
           />
           <TouchableOpacity style={styles.attachBtn} accessible={false}>
-            <Text style={styles.attachIcon}>📎</Text>
+            <InlineIcon icon={Paperclip} style={styles.attachIcon} />
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.sendBtn, (!input.trim() || isLoading) && styles.sendBtnDisabled]}

@@ -26,7 +26,9 @@ import { theme, palette, alpha } from '../../theme';
 import { useAuthStore } from '../../stores/auth.store';
 import { usersService } from '../../services/users.service';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 import { ageOn } from './age';
+import { X, User as UserIcon, Cake, GenderFemale, GenderIntersex, GenderMale } from 'phosphor-react-native';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 
@@ -375,7 +377,7 @@ export const SetupWizardScreen: React.FC = () => {
           
           <View style={styles.avatarPlaceholderContainer}>
             <View style={styles.avatarPlaceholder}>
-               <Text style={{ fontSize: 40, color: palette.brand[500] }}>👤</Text>
+               <UserIcon size={40} color={palette.brand[500]} weight="duotone" />
             </View>
           </View>
 
@@ -398,7 +400,7 @@ export const SetupWizardScreen: React.FC = () => {
           </View>
 
           <TouchableOpacity accessibilityRole="button" style={styles.skipWrapper} onPress={nextStep}>
-            <Text style={styles.skipIcon}>✕</Text>
+            <InlineIcon icon={X} style={styles.skipIcon} />
             <Text style={styles.skipLinkText}>{t('setup.skipStep')}</Text>
           </TouchableOpacity>
         </View>
@@ -466,7 +468,7 @@ export const SetupWizardScreen: React.FC = () => {
           </View>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginVertical: 20 }}>
-            <Text style={{ fontSize: 18, color: palette.gray[400] }}>🎂 </Text>
+            <Cake size={18} color={palette.gray[400]} style={{ marginRight: 6 }} />
             <Text style={{ color: palette.gray[400], fontSize: 16, fontWeight: '500' }}>
               {t('setup.yearsOfAge', { age: ageOn({ year: dob.year, month: months.indexOf(dob.month) + 1, day: dob.day }) })}
             </Text>
@@ -491,7 +493,7 @@ export const SetupWizardScreen: React.FC = () => {
           <TouchableOpacity accessibilityRole="button" key={g} style={[styles.radioOption, gender === g && styles.radioOptionSelected]} onPress={() => setGender(g)}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={styles.radioIcon}>{g === 'Male' ? '♂️' : g === 'Female' ? '♀️' : '⚥'}</Text>
+                <InlineIcon icon={g === 'Male' ? GenderMale : g === 'Female' ? GenderFemale : GenderIntersex} style={styles.radioIcon} />
                 <Text style={styles.radioLabel}>I am {g}</Text>
               </View>
               <View style={[styles.radioCircle, gender === g && styles.radioCircleActive]}>
@@ -663,7 +665,7 @@ const styles = StyleSheet.create({
   radioOption: { backgroundColor: palette.gray[900], padding: 20, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: palette.gray[800] },
   radioOptionSelected: { borderColor: palette.brand[600], backgroundColor: alpha(palette.brand[600], 0.05) },
   radioLabel: { color: palette.white, fontSize: 16, fontWeight: 'bold' },
-  radioIcon: { fontSize: 20, marginRight: 12 },
+  radioIcon: { fontSize: 20, marginRight: 12, color: palette.gray[300] },
   radioCircle: { width: 24, height: 24, borderRadius: 12, backgroundColor: palette.gray[950], borderWidth: 1, borderColor: palette.gray[700], alignItems: 'center', justifyContent: 'center' },
   radioCircleActive: { backgroundColor: palette.brand[600], borderColor: palette.brand[600] },
   radioInnerCircle: { width: 10, height: 10, borderRadius: 5, backgroundColor: palette.white },

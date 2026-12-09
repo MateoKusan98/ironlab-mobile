@@ -35,7 +35,7 @@ export const TechniqueNudgeModal: React.FC<TechniqueNudgeModalProps> = ({
     <InfoSheet
       visible={nudge !== null}
       onClose={onDismiss}
-      title={`🎥 ${t('activeWorkout.techniqueNudgeTitle', { defaultValue: 'Film a set of' })} ${movement}`}
+      title={`${t('activeWorkout.techniqueNudgeTitle', { defaultValue: 'Film a set of' })} ${movement}`}
       subtitle={t('activeWorkout.techniqueNudgeSubtitle', {
         defaultValue: 'One of the lifts you train most — and the coach has never seen it.',
       })}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Platform, Alert } from 'react-native';
+import { View, Text, StyleSheet, Platform, Alert, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../../navigation/AuthStack';
@@ -11,7 +11,7 @@ import { theme, palette } from '../../theme';
 import { useAuthStore } from '../../stores/auth.store';
 import { authService } from '../../services/auth.service';
 import { UserRole } from '@shared';
-import { User, Lock } from 'phosphor-react-native';
+import { User, Lock, EnvelopeSimple, Eye, EyeSlash } from 'phosphor-react-native';
 
 import { apiErrorMessage } from '../../utils/apiError';
 type Props = {
@@ -94,7 +94,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
             onChangeText={setEmail}
             autoCapitalize="none"
             keyboardType="email-address"
-            leftIcon={<Text style={{ color: palette.gray[500] }}>✉</Text>}
+            leftIcon={<EnvelopeSimple size={18} color={palette.gray[500]} />}
           />
           <TextInput
             label={t('auth.password')}
@@ -107,12 +107,13 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
             secureTextEntry={!showPassword}
             leftIcon={<Lock size={18} color={palette.gray[500]} />}
             rightIcon={
-              <Text 
-                style={{ color: palette.gray[500] }} 
+              <TouchableOpacity
                 onPress={() => setShowPassword(!showPassword)}
+                accessibilityRole="button"
+                accessibilityLabel={showPassword ? t('auth.hidePassword', { defaultValue: 'Hide password' }) : t('auth.showPassword', { defaultValue: 'Show password' })}
               >
-                {showPassword ? '👁' : '🚫'}
-              </Text>
+                {showPassword ? <EyeSlash size={18} color={palette.gray[500]} /> : <Eye size={18} color={palette.gray[500]} />}
+              </TouchableOpacity>
             }
           />
           

@@ -107,7 +107,7 @@ export const NutritionCalendar: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   calendarCard: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 24,
     padding: 20,
     marginBottom: 40,
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   calCellSelected: {
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 8,
   },
   calCellDate: {

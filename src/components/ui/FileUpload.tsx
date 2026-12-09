@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { theme, palette } from '../../theme';
 import { ProgressBar } from './ProgressBar';
+import { InlineIcon } from './InlineIcon';
+import { Check, FileText, Trash, WarningCircle } from 'phosphor-react-native';
 
 type UploadStatus = 'uploading' | 'success' | 'error';
 
@@ -42,9 +44,7 @@ export const FileUploadItem: React.FC<FileUploadItemProps> = ({
       <View style={styles.topRow}>
         <View style={styles.iconPlaceholder}>
           {/* File generic icon or specific success/error icon depending on designs */}
-          <Text style={{ fontSize: 18, color: colors.progressColor }}>
-            {isSuccess ? '✓' : isError ? '!' : '📄'}
-          </Text>
+          <InlineIcon icon={isSuccess ? Check : isError ? WarningCircle : FileText} size={18} color={colors.progressColor} />
         </View>
 
         <View style={styles.textContainer}>
@@ -84,7 +84,7 @@ export const FileUploadItem: React.FC<FileUploadItemProps> = ({
               accessibilityRole="button"
               accessibilityLabel={removeLabel ?? `Remove ${filename}`}
             >
-              <Text style={{ fontSize: 16, color: palette.gray[400] }}>🗑</Text>
+              <Trash size={16} color={palette.gray[400]} />
             </TouchableOpacity>
           )}
         </View>

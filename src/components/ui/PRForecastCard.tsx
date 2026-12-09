@@ -6,6 +6,9 @@ import { theme, palette, alpha } from '../../theme';
 import { PrForecast, PrLiftForecast, PrVerdict } from '../../services/ai-coach.service';
 import { formatWeight } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { InlineIcon, IconText } from './InlineIcon';
+import { X, Fire, Hourglass, Prohibit, Target, Wall, Barbell } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
 
 /**
  * "Is a PR on today?" — the forecast the athlete sees before they walk up to the bar.
@@ -21,14 +24,14 @@ import { useLiftingUnit } from '../../units/useLiftingUnit';
  * feel like the app quietly taking the attempt away.
  */
 
-type VerdictStyle = { emoji: string; label: string; color: string; tint: string };
+type VerdictStyle = { icon: Icon; label: string; color: string; tint: string };
 
 const VERDICT: Record<Exclude<PrVerdict, 'insufficient_data'>, VerdictStyle> = {
-  primed:     { emoji: '🔥', label: 'PR ON',        color: palette.success[500], tint: theme.surfaceTint.success },
-  on_track:   { emoji: '🎯', label: 'IN RANGE',     color: palette.brand[400],   tint: theme.surfaceTint.brand },
-  hold:       { emoji: '🧱', label: 'BUILDING',     color: palette.gray[400],    tint: theme.surfaceTint.neutral },
-  not_today:  { emoji: '🛑', label: 'NOT TODAY',    color: palette.warning[500], tint: theme.surfaceTint.warning },
-  deferred:   { emoji: '⏳', label: 'HELD',         color: palette.brand[400],   tint: theme.surfaceTint.brand },
+  primed:     { icon: Fire, label: 'PR ON',        color: palette.success[500], tint: theme.surfaceTint.success },
+  on_track:   { icon: Target, label: 'IN RANGE',     color: palette.brand[400],   tint: theme.surfaceTint.brand },
+  hold:       { icon: Wall, label: 'BUILDING',     color: palette.gray[400],    tint: theme.surfaceTint.neutral },
+  not_today:  { icon: Prohibit, label: 'NOT TODAY',    color: palette.warning[500], tint: theme.surfaceTint.warning },
+  deferred:   { icon: Hourglass, label: 'HELD',         color: palette.brand[400],   tint: theme.surfaceTint.brand },
 };
 
 const CONFIDENCE_LABEL: Record<PrLiftForecast['confidence'], string> = {
@@ -77,7 +80,8 @@ const LiftDetail: React.FC<{ lift: PrLiftForecast }> = ({ lift }) => {
         <Text style={s.liftName}>{lift.label}</Text>
         {v && (
           <View style={[s.chip, { backgroundColor: alpha(v.color, 0.15) }]}>
-            <Text style={[s.chipText, { color: v.color }]}>{v.emoji} {v.label}</Text>
+            <InlineIcon icon={v.icon} size={12} weight="fill" color={v.color} />
+            <Text style={[s.chipText, { color: v.color }]}>{v.label}</Text>
           </View>
         )}
       </View>
@@ -153,14 +157,14 @@ export const PRForecastModal: React.FC<{
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <SafeAreaView style={s.modalContainer}>
         <View style={s.modalHeader}>
-          <Text style={s.modalTitle}>🏋 {t('aiCoach.prForecast.title', { defaultValue: 'PR forecast' })}</Text>
+          <IconText icon={Barbell} style={s.modalTitle}>{t('aiCoach.prForecast.title', { defaultValue: 'PR forecast' })}</IconText>
           <TouchableOpacity
             onPress={onClose}
             style={s.closeBtn}
             accessibilityRole="button"
             accessibilityLabel={t('common.close', { defaultValue: 'Close' })}
           >
-            <Text style={s.closeText}>✕</Text>
+            <InlineIcon icon={X} style={s.closeText} />
           </TouchableOpacity>
         </View>
 
@@ -209,7 +213,8 @@ export const PRForecastCard: React.FC<{ forecast: PrForecast | null }> = ({ fore
       >
         <View style={s.cardHeader}>
           <View style={[s.chip, { backgroundColor: alpha(v.color, 0.18) }]}>
-            <Text style={[s.chipText, { color: v.color }]}>{v.emoji} {v.label}</Text>
+            <InlineIcon icon={v.icon} size={12} weight="fill" color={v.color} />
+            <Text style={[s.chipText, { color: v.color }]}>{v.label}</Text>
           </View>
           <Text style={s.cardMore}>{t('common.details', { defaultValue: 'Details' })} ›</Text>
         </View>
@@ -234,7 +239,7 @@ const s = StyleSheet.create({
   cardMore: { color: palette.gray[500], fontSize: 12, fontWeight: '600' },
   cardHeadline: { color: palette.white, fontSize: 15, fontWeight: '700', marginBottom: 10 },
 
-  chip: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
   chipText: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5 },
 
   numbers: { flexDirection: 'row', alignItems: 'center', gap: 10 },

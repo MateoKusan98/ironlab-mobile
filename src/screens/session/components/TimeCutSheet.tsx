@@ -25,7 +25,7 @@ export const TimeCutSheet: React.FC<TimeCutSheetProps> = ({ timeCut, exName }) =
     <InfoSheet
       visible={timeCut.open}
       onClose={() => timeCut.setOpen(false)}
-      title={`⏱ ${t('activeWorkout.timeCutTitle', { defaultValue: 'Short on time?' })}`}
+      title={`${t('activeWorkout.timeCutTitle', { defaultValue: 'Short on time?' })}`}
       subtitle={t('activeWorkout.timeCutSubtitle', {
         minutes: timeCut.minutesLeft,
         defaultValue: 'What is left takes about {{minutes}} min at your rest times. How long have you got?',
@@ -77,7 +77,7 @@ export const TimeCutSheet: React.FC<TimeCutSheetProps> = ({ timeCut, exName }) =
 };
 
 function describeChange(c: TimeCutChange, exName: (n: string) => string, t: ReturnType<typeof useTranslation>['t']): string {
-  if (c.to === 0) return t('activeWorkout.timeCutDropped', { exercise: exName(c.name), defaultValue: '✕ {{exercise}} — skipped today' });
+  if (c.to === 0) return t('activeWorkout.timeCutDropped', { exercise: exName(c.name), defaultValue: '{{exercise}} — skipped today' });
   return t('activeWorkout.timeCutTrimmed', {
     exercise: exName(c.name), from: c.from, to: c.to, defaultValue: '− {{exercise}}: {{from}} → {{to}} sets',
   });

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { Brain, CheckCircle, XCircle, CaretRight } from 'phosphor-react-native';
+import { Brain, CheckCircle, XCircle, CaretRight, Lightning } from 'phosphor-react-native';
 import { theme, palette } from '../theme';
 import { ratingTitle, DIFFICULTY_LABELS } from '../data/fitnessQuiz';
 import { useRatedQuiz } from '../hooks/useRatedQuiz';
@@ -9,6 +9,7 @@ import { useRatedQuiz } from '../hooks/useRatedQuiz';
 import { Card } from '../components/ui';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { IconText } from './ui/InlineIcon';
 /**
  * Compact rated-quiz card for the Home screen: one question at a time,
  * answered inline. Shares the persistent Elo rating with the full quiz
@@ -54,7 +55,7 @@ export const HomeQuizCard: React.FC<{ style?: StyleProp<ViewStyle> }> = ({ style
           accessibilityRole="button"
           accessibilityLabel={`Fitness quiz — rating ${rating}, ${ratingTitle(rating)}`}
         >
-          <Text style={styles.ratingChipText}>⚡ {rating} · {ratingTitle(rating)}</Text>
+          <IconText icon={Lightning} style={styles.ratingChipText}>{rating} · {ratingTitle(rating)}</IconText>
           <CaretRight size={12} weight="bold" color={palette.brand[400]} />
         </TouchableOpacity>
       </View>

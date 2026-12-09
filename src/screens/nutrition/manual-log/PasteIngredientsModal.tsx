@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { ParseIngredientsResult } from '@shared';
 import { nutritionService } from '../../../services/nutrition.service';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 /** The parse endpoint's own input cap (ParseIngredientsDto). */
 const MAX_PASTE_LENGTH = 2000;
@@ -48,7 +50,7 @@ export const PasteIngredientsModal: React.FC<Props> = ({ visible, onClose, onPar
             accessibilityRole="button"
             accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
           >
-            <Text style={styles.closeText}>✕</Text>
+            <InlineIcon icon={X} style={styles.closeText} />
           </TouchableOpacity>
         </View>
 

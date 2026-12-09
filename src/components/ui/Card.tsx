@@ -48,6 +48,10 @@ export const Card: React.FC<CardProps> = ({
   style,
   testID,
 }) => {
+  // The lit top edge belongs to the default glass border only. A caller that
+  // passes its own borderColor (a status card, a tinted card) gets that colour
+  // on all four sides, as before.
+  const litTop = bordered && borderColor === theme.card.border;
   const composed: StyleProp<ViewStyle> = [
     variant === 'row' && styles.row,
     {
@@ -59,6 +63,7 @@ export const Card: React.FC<CardProps> = ({
       borderWidth: bordered ? 1 : 0,
       borderColor: bordered ? borderColor : undefined,
     },
+    litTop && styles.litTop,
     gap !== undefined && { gap },
     style,
   ];
@@ -87,5 +92,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.card.gap,
+  },
+  litTop: {
+    borderTopColor: theme.card.borderTop,
   },
 });

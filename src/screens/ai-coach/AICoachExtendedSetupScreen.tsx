@@ -21,6 +21,10 @@ import {
 } from './questionnaire/questions';
 import { QuestionField } from './questionnaire/QuestionField';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
+import { Check, X, Barbell, CalendarBlank, Repeat, Timer } from 'phosphor-react-native';
+import { GlassIcon } from '../../components/ui/GlassIcon';
+import { HandWaving } from 'phosphor-react-native';
 const { width } = Dimensions.get('window');
 
 type Props = {
@@ -243,14 +247,14 @@ export const AICoachExtendedSetupScreen: React.FC<Props> = ({ navigation, route 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={s.tabs}>
         {SECTIONS.map((sec, i) => (
           <View key={sec.id} style={[s.tab, i === sectionIndex && s.tabActive]}>
-            <Text style={s.tabIcon}>{sec.icon}</Text>
+            <InlineIcon icon={sec.icon} size={16} weight={i === sectionIndex ? 'fill' : 'regular'} color={i === sectionIndex ? palette.brand[400] : palette.gray[400]} />
           </View>
         ))}
       </ScrollView>
 
       {/* Section header — fixed, outside scroll */}
       <View style={s.sectionHeader}>
-        <Text style={s.sectionIcon}>{express && sectionIndex === 0 ? '👋' : section.icon}</Text>
+        <View style={s.sectionIcon}><GlassIcon icon={express && sectionIndex === 0 ? HandWaving : section.icon} size={52} /></View>
         <Text style={s.sectionTitle}>
           {express && sectionIndex === 0 ? t('aiCoachExtendedSetup.expressStartTitle') : section.title}
         </Text>
@@ -275,39 +279,39 @@ export const AICoachExtendedSetupScreen: React.FC<Props> = ({ navigation, route 
                     accessibilityRole="button"
                     accessibilityLabel={t('a11y.dismiss', { defaultValue: 'Dismiss' })}
                   >
-                    <Text style={s.suggestionDismiss}>✕</Text>
+                    <InlineIcon icon={X} style={s.suggestionDismiss} />
                   </TouchableOpacity>
                 </View>
                 <View style={s.suggestionRows}>
                   {suggestions.trainingDays && (
-                    <Text style={s.suggestionItem}>
-                      📅  Days: {suggestions.trainingDays.map((d) => d.slice(0, 3).charAt(0).toUpperCase() + d.slice(1, 3)).join(', ')}
-                    </Text>
+                    <IconText icon={CalendarBlank} style={s.suggestionItem} weight="bold">
+                      Days: {suggestions.trainingDays.map((d) => d.slice(0, 3).charAt(0).toUpperCase() + d.slice(1, 3)).join(', ')}
+                    </IconText>
                   )}
                   {!!suggestions.sessionsPerWeek && (
-                    <Text style={s.suggestionItem}>
-                      🔁  Frequency: ~{suggestions.sessionsPerWeek}x / week
-                    </Text>
+                    <IconText icon={Repeat} style={s.suggestionItem} weight="bold">
+                      Frequency: ~{suggestions.sessionsPerWeek}x / week
+                    </IconText>
                   )}
                   {!!suggestions.avgSessionMinutes && (
-                    <Text style={s.suggestionItem}>
-                      ⏱  Avg session: {suggestions.avgSessionMinutes} min
-                    </Text>
+                    <IconText icon={Timer} style={s.suggestionItem} weight="bold">
+                      Avg session: {suggestions.avgSessionMinutes} min
+                    </IconText>
                   )}
                   {!!suggestions.squatFrequencyPerWeek && (
-                    <Text style={s.suggestionItem}>
-                      🦵  Squat: ~{suggestions.squatFrequencyPerWeek}x / week
-                    </Text>
+                    <IconText icon={Barbell} style={s.suggestionItem} weight="bold">
+                      Squat: ~{suggestions.squatFrequencyPerWeek}x / week
+                    </IconText>
                   )}
                   {!!suggestions.benchFrequencyPerWeek && (
-                    <Text style={s.suggestionItem}>
-                      💪  Bench: ~{suggestions.benchFrequencyPerWeek}x / week
-                    </Text>
+                    <IconText icon={Barbell} style={s.suggestionItem} weight="bold">
+                      Bench: ~{suggestions.benchFrequencyPerWeek}x / week
+                    </IconText>
                   )}
                   {!!suggestions.deadliftFrequencyPerWeek && (
-                    <Text style={s.suggestionItem}>
-                      🏋️  Deadlift: ~{suggestions.deadliftFrequencyPerWeek}x / week
-                    </Text>
+                    <IconText icon={Barbell} style={s.suggestionItem} weight="bold">
+                      Deadlift: ~{suggestions.deadliftFrequencyPerWeek}x / week
+                    </IconText>
                   )}
                 </View>
                 <TouchableOpacity accessibilityRole="button" style={s.suggestionApplyBtn} onPress={applyConstraintSuggestions}>
@@ -324,7 +328,7 @@ export const AICoachExtendedSetupScreen: React.FC<Props> = ({ navigation, route 
                   {question.optional
                     ? <Text style={s.optional}>{t('aiCoachExtendedSetup.optional')}</Text>
                     : isAnswered(answers[question.id])
-                      ? <Text style={s.answeredCheck}>✓</Text>
+                      ? <InlineIcon icon={Check} style={s.answeredCheck} />
                       : <View style={s.requiredDot} />
                   }
                 </View>
@@ -367,11 +371,10 @@ const s = StyleSheet.create({
   tabs: { paddingHorizontal: 16, gap: 8, paddingBottom: 8 },
   tab: { width: 36, height: 36, borderRadius: 10, backgroundColor: palette.gray[900], alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: palette.gray[800] },
   tabActive: { borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.1) },
-  tabIcon: { fontSize: 16 },
 
   scrollContent: { paddingHorizontal: 20, paddingTop: 12 },
   sectionHeader: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12 },
-  sectionIcon: { fontSize: 32, marginBottom: 6 },
+  sectionIcon: { marginBottom: 10 },
   sectionTitle: { fontSize: 28, fontWeight: '900', color: palette.white, letterSpacing: -0.5, marginBottom: 6 },
   sectionSubtitle: { fontSize: 13, color: palette.gray[500], lineHeight: 18, fontStyle: 'italic' },
 

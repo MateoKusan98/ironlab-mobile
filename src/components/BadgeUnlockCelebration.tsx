@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { theme, palette, alpha } from '../theme';
 import { BADGE_CATALOG, BadgeKey } from '../services/badges.service';
+import { InlineIcon } from './ui/InlineIcon';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = width * 0.85;
@@ -24,6 +25,9 @@ interface Props {
   newBadgeKeys: BadgeKey[];
   onDismiss: () => void;
 }
+
+/** Same visual weight the emoji had at its 56pt font size. */
+const BADGE_ICON_SIZE = 56;
 
 export const BadgeUnlockCelebration: React.FC<Props> = ({ newBadgeKeys, onDismiss }) => {
   const { t } = useTranslation();
@@ -189,7 +193,7 @@ export const BadgeUnlockCelebration: React.FC<Props> = ({ newBadgeKeys, onDismis
                 { transform: [{ scale: glowScale }], opacity: glowOpacity },
               ]}
             />
-            <Text style={styles.badgeIcon}>{badge.icon}</Text>
+            <InlineIcon icon={badge.icon} size={BADGE_ICON_SIZE} weight="duotone" color={palette.brand[400]} />
           </View>
 
           {/* Text */}
@@ -284,9 +288,6 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     borderWidth: 2,
     borderColor: palette.brand[400],
-  },
-  badgeIcon: {
-    fontSize: 56,
   },
   unlockedLabel: {
     fontSize: 11,

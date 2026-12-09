@@ -32,7 +32,7 @@ export function lockScreenCard(input: LockScreenCardInput): LockScreenCard {
   const ex = exercises.find((e) => e.sets.some((s) => !s.isCompleted));
   if (!ex) {
     return {
-      title: t('activeWorkout.lockAllDoneTitle', { defaultValue: 'All sets done 💪' }),
+      title: t('activeWorkout.lockAllDoneTitle', { defaultValue: 'All sets done' }),
       body: t('activeWorkout.lockAllDoneBody', { defaultValue: 'Open IronLab and tap Finish to save the session.' }),
     };
   }

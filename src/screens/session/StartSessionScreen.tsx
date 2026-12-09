@@ -273,7 +273,6 @@ export const StartSessionScreen: React.FC = () => {
     setGenerating(true);
 
     try {
-      // Check if a plan was already generated today
       let result = await aiCoachService.getPlan();
       const makeUp = route.params?.makeUp === true;
       const skipNext = route.params?.skipNext === true;

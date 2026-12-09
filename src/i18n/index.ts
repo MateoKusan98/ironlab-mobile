@@ -27,14 +27,14 @@ export const safeLocaleDateString = (
 };
 
 export const LANGUAGES = [
-  { code: 'en',  label: 'English',       flag: '🇬🇧', aiName: 'English' },
-  { code: 'bs',  label: 'Bosanski',      flag: '🇧🇦', aiName: 'Bosnian' },
-  { code: 'sr',  label: 'Srpski',        flag: '🇷🇸', aiName: 'Serbian' },
-  { code: 'hr',  label: 'Hrvatski',      flag: '🇭🇷', aiName: 'Croatian' },
-  { code: 'cnr', label: 'Crnogorski',    flag: '🇲🇪', aiName: 'Montenegrin' },
-  { code: 'sl',  label: 'Slovenščina',   flag: '🇸🇮', aiName: 'Slovenian' },
-  { code: 'mk',  label: 'Македонски',    flag: '🇲🇰', aiName: 'Macedonian' },
-  { code: 'sq',  label: 'Shqip',         flag: '🇦🇱', aiName: 'Albanian' },
+  { code: 'en',  label: 'English', aiName: 'English' },
+  { code: 'bs',  label: 'Bosanski', aiName: 'Bosnian' },
+  { code: 'sr',  label: 'Srpski', aiName: 'Serbian' },
+  { code: 'hr',  label: 'Hrvatski', aiName: 'Croatian' },
+  { code: 'cnr', label: 'Crnogorski', aiName: 'Montenegrin' },
+  { code: 'sl',  label: 'Slovenščina', aiName: 'Slovenian' },
+  { code: 'mk',  label: 'Македонски', aiName: 'Macedonian' },
+  { code: 'sq',  label: 'Shqip', aiName: 'Albanian' },
 ] as const;
 
 export type LanguageCode = typeof LANGUAGES[number]['code'];

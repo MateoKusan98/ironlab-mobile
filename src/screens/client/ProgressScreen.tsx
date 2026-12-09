@@ -21,10 +21,11 @@ import { theme, palette, alpha } from '../../theme';
 import { ProgressPhotoResponse , ApiResponse } from '@shared';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { RootStackParamList } from '../../navigation/AppNavigator';
-import { Camera, Trash, ScanSmiley } from 'phosphor-react-native';
+import { Camera, Trash, ScanSmiley, TrendDown, TrendUp } from 'phosphor-react-native';
 
 import { Card } from '../../components/ui';
 import { appendFile } from '../../utils/upload';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 48) / 2;
 
@@ -173,7 +174,7 @@ export const ProgressScreen: React.FC = () => {
         {/* ── Trend Banner (if ≥2 body scans) ── */}
         {trend && (
           <View style={[styles.trendBanner, { borderColor: trend.down ? palette.success[600] : palette.error[600] }]}>
-            <Text style={styles.trendEmoji}>{trend.down ? '📉' : '📈'}</Text>
+            <InlineIcon icon={trend.down ? TrendDown : TrendUp} style={styles.trendIcon} color={trend.down ? palette.success[400] : palette.error[400]} />
             <Text style={styles.trendText}>
               {t('progress.bodyFatPrefix')}{' '}
               <Text style={{ color: trend.down ? palette.success[400] : palette.error[400], fontWeight: '700' }}>
@@ -199,7 +200,7 @@ export const ProgressScreen: React.FC = () => {
           <ActivityIndicator color={palette.brand[500]} style={{ marginTop: 60 }} />
         ) : photos.length === 0 ? (
           <View style={styles.empty}>
-            <Text style={styles.emptyEmoji}>📸</Text>
+            <InlineIcon icon={Camera} style={styles.emptyEmoji} />
             <Text style={styles.emptyTitle}>{t('progress.noPhotos')}</Text>
             <Text style={styles.emptySub}>{t('progress.noPhotosSub')}</Text>
             <TouchableOpacity accessibilityRole="button" style={styles.emptyBtn} onPress={() => navigation.navigate('BodyScan')}>
@@ -351,7 +352,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     marginBottom: 16,
   },
-  trendEmoji: { fontSize: 18 },
+  trendIcon: { fontSize: 18 },
   trendText: { fontSize: 14, color: palette.zinc[400] },
 
   statsRow: {

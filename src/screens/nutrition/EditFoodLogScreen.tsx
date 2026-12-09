@@ -11,6 +11,8 @@ import { Button } from '../../components/ui/Button';
 import { useDeleteFoodLog, useUpdateFoodLog } from '../../hooks/useNutrition';
 import { MealType } from '@shared';
 import { MealTypePicker } from './MealTypePicker';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 type MacroField = 'calories' | 'protein' | 'carbs' | 'fat';
 const MACRO_FIELDS: { key: MacroField; labelKey: string }[] = [
@@ -101,7 +103,7 @@ export const EditFoodLogScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
         >
-          <Text style={styles.closeText}>✕</Text>
+          <InlineIcon icon={X} style={styles.closeText} />
         </TouchableOpacity>
       </View>
 

@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { optionLabel } from '@shared';
 import { DraftIngredient } from './draftIngredients';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 interface Props {
   ingredients: DraftIngredient[];
@@ -32,7 +34,7 @@ export const IngredientList: React.FC<Props> = ({ ingredients, onRemove }) => {
             accessibilityRole="button"
             accessibilityLabel={t('manualFood.removeIngredient')}
           >
-            <Text style={styles.removeIcon}>✕</Text>
+            <InlineIcon icon={X} style={styles.removeIcon} />
           </TouchableOpacity>
         </View>
       ))}

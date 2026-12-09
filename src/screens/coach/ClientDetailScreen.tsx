@@ -15,9 +15,10 @@ import { CoachStackParamList } from '../../navigation/CoachTabs';
 import { useClientFoodLogs } from '../../hooks/useNutrition';
 import { useClientWorkoutLogs } from '../../hooks/useWorkout';
 import { useClientNotes } from '../../hooks/useNotes';
-import { theme } from '../../theme';
+import { theme, palette } from '../../theme';
 
 import { Card } from '../../components/ui';
+import { Star } from 'phosphor-react-native';
 type Route = RouteProp<CoachStackParamList, 'ClientDetail'>;
 type Nav = NativeStackNavigationProp<CoachStackParamList, 'ClientDetail'>;
 
@@ -92,7 +93,12 @@ export const ClientDetailScreen: React.FC = () => {
                   Weight: {log.actualWeight ?? 'N/A'}kg • Reps: {log.repsCompleted ?? 'N/A'}
                 </Text>
                 {!!log.techniqueRating && (
-                  <Text style={styles.cardDetail}>Technique: {'⭐'.repeat(log.techniqueRating)}</Text>
+                  <View style={styles.techniqueRow}>
+                    <Text style={styles.cardDetail}>Technique:</Text>
+                    {Array.from({ length: log.techniqueRating }, (_, i) => (
+                      <Star key={i} size={12} weight="fill" color={palette.yellow[500]} />
+                    ))}
+                  </View>
                 )}
                 {log.notes && <Text style={styles.cardNotes}>{log.notes}</Text>}
                 <Text style={styles.cardDate}>{new Date(log.submittedAt).toLocaleDateString()}</Text>
@@ -170,6 +176,7 @@ const styles = StyleSheet.create({
   cardSpacing: { marginBottom: theme.spacing.sm },
   cardTitle: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.semibold, color: theme.colors.text },
   cardDetail: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary, marginTop: 4 },
+  techniqueRow: { flexDirection: 'row', alignItems: 'center', gap: 2, marginTop: 4 },
   cardNotes: { fontSize: theme.fontSize.sm, color: theme.colors.text, marginTop: theme.spacing.sm },
   cardDate: { fontSize: theme.fontSize.xs, color: theme.colors.textTertiary, marginTop: theme.spacing.sm },
   empty: { color: theme.colors.textTertiary, textAlign: 'center', paddingVertical: theme.spacing.xl },

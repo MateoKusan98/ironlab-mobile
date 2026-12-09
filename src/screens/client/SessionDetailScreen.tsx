@@ -14,11 +14,12 @@ import { useExerciseName } from '../../hooks/useExerciseName';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { theme, palette } from '../../theme';
 import { sessionService, WorkoutSession, SessionSet } from '../../services/session.service';
-import { Moon, Minus, ThumbsUp, Fire, Lightning, Trophy } from 'phosphor-react-native';
+import { Moon, Minus, ThumbsUp, Fire, Lightning, Trophy, ChatCircleText } from 'phosphor-react-native';
 import { SessionDebriefCard } from '../../components/ui';
 import { formatWeight, loggedInUnit } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { useOpenExerciseHistory } from './exercise-history/useOpenExerciseHistory';
+import { IconText } from '../../components/ui/InlineIcon';
 
 const MOOD_ICON: Record<string, React.ReactElement> = {
   tired:   <Moon size={20} weight="fill" color={palette.coolGray[500]} />,
@@ -99,7 +100,7 @@ export const SessionDetailScreen: React.FC = () => {
         </View>
         {hasPR && (
           <View style={styles.prBadge}>
-            <Text style={styles.prBadgeText}>{t('sessionDetail.prDay')}</Text>
+            <IconText icon={Trophy} style={styles.prBadgeText}>{t('sessionDetail.prDay')}</IconText>
           </View>
         )}
       </View>
@@ -199,9 +200,9 @@ export const SessionDetailScreen: React.FC = () => {
 
               {/* Technique notes per exercise */}
               {sets.filter((s) => s.techniqueNotes?.trim()).slice(0, 1).map((s) => (
-                <Text key={s.id} style={styles.techniqueNote}>
-                  💬 {s.techniqueNotes}
-                </Text>
+                <IconText key={s.id} icon={ChatCircleText} style={styles.techniqueNote}>
+                  {s.techniqueNotes}
+                </IconText>
               ))}
             </View>
           );

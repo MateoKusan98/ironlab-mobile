@@ -8,8 +8,11 @@ import { useTranslation } from 'react-i18next';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { theme, palette, alpha } from '../../theme';
 import {
-  aiCoachService, PathTree, PathNodeState, PathMilestone, PathBranch,
+  aiCoachService, PathTree, PathNodeState, PathMilestone, PathBranch, PathBranchId,
 } from '../../services/ai-coach.service';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
+import { Check, Plant, X, LockSimple, Medal, Barbell, PersonArmsSpread, Scales } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'PathTree'>;
@@ -30,13 +33,13 @@ const ProgressBar = ({ value }: { value: number }) => (
 
 const MilestoneRow = ({ m }: { m: PathMilestone }) => (
   <View style={[s.msRow, m.achieved && s.msRowDone]}>
-    <Text style={[s.msIcon, !m.achieved && s.msIconLocked]}>{m.achieved ? m.icon : '🔒'}</Text>
+    <InlineIcon icon={m.achieved ? Medal : LockSimple} style={[s.msIcon, !m.achieved && s.msIconLocked]} weight="duotone" />
     <View style={{ flex: 1 }}>
       <View style={s.msTop}>
         <Text style={[s.msLabel, m.achieved && s.msLabelDone]}>{m.label}</Text>
-        <Text style={s.msMeta}>
-          {m.achieved ? '✓' : `${m.current}/${m.target} ${m.unit}`}
-        </Text>
+        {m.achieved
+          ? <InlineIcon icon={Check} size={14} color={palette.success[400]} />
+          : <Text style={s.msMeta}>{`${m.current}/${m.target} ${m.unit}`}</Text>}
       </View>
       {!m.achieved && <ProgressBar value={m.progress} />}
     </View>
@@ -48,17 +51,25 @@ const TierPill = ({ label, state }: { label: string; state: PathNodeState }) => 
   return (
     <View style={[s.pill, { backgroundColor: c.bg, borderColor: c.border }]}>
       {state === 'current' && <View style={s.pillDot} />}
-      <Text style={[s.pillText, { color: c.text }]} numberOfLines={1}>
-        {state === 'completed' ? '✓ ' : state === 'locked' ? '🔒 ' : ''}{label}
-      </Text>
+      {state === 'completed' && <InlineIcon icon={Check} size={12} color={c.text} />}
+      {state === 'locked' && <InlineIcon icon={LockSimple} size={12} color={c.text} />}
+      <Text style={[s.pillText, { color: c.text }]} numberOfLines={1}>{label}</Text>
     </View>
   );
+};
+
+// The server still sends an emoji per branch; the app draws its own glyphs (2026-12
+// glass redesign dropped emoji), keyed on the stable branch id.
+const BRANCH_ICONS: Record<PathBranchId, Icon> = {
+  muscle: PersonArmsSpread,
+  powerbuilding: Scales,
+  strength: Barbell,
 };
 
 const BranchCard = ({ branch }: { branch: PathBranch }) => (
   <View style={[s.branch, branch.isCurrent && s.branchCurrent]}>
     <View style={s.branchHead}>
-      <Text style={s.branchIcon}>{branch.icon}</Text>
+      <InlineIcon icon={BRANCH_ICONS[branch.id]} style={s.branchIcon} weight="duotone" />
       <Text style={[s.branchLabel, branch.isCurrent && s.branchLabelCurrent]}>{branch.label}</Text>
       {branch.isCurrent && (
         <View style={s.youBadge}><Text style={s.youBadgeText}>YOU</Text></View>
@@ -104,7 +115,7 @@ export const PathTreeScreen: React.FC<Props> = ({ navigation }) => {
           accessibilityRole="button"
           accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
         >
-          <Text style={s.close}>✕</Text>
+          <InlineIcon icon={X} style={s.close} />
         </TouchableOpacity>
       </View>
 
@@ -117,9 +128,13 @@ export const PathTreeScreen: React.FC<Props> = ({ navigation }) => {
           {/* You are here */}
           <View style={s.hereCard}>
             <Text style={s.hereLabel}>{t('pathTree.youAreHere')}</Text>
-            <Text style={s.hereValue}>
-              {currentBranch?.icon} {currentBranch?.label} · {currentTierLabel}
-            </Text>
+            {currentBranch ? (
+              <IconText icon={BRANCH_ICONS[currentBranch.id]} weight="duotone" style={s.hereValue}>
+                {currentBranch.label} · {currentTierLabel}
+              </IconText>
+            ) : (
+              <Text style={s.hereValue}>{currentTierLabel}</Text>
+            )}
           </View>
 
           {/* Next up */}
@@ -133,12 +148,12 @@ export const PathTreeScreen: React.FC<Props> = ({ navigation }) => {
           {/* The tree */}
           <Text style={s.sectionTitle}>{t('pathTree.yourJourney')}</Text>
           <View style={[s.foundation, tree.foundation === 'current' && s.foundationCurrent]}>
-            <Text style={s.foundationIcon}>🌱</Text>
+            <InlineIcon icon={Plant} style={s.foundationIcon} />
             <View style={{ flex: 1 }}>
               <Text style={s.foundationLabel}>{t('pathTree.foundation')}</Text>
               <Text style={s.foundationSub}>{t('pathTree.foundationSub')}</Text>
             </View>
-            {tree.foundation === 'completed' && <Text style={s.foundationCheck}>✓</Text>}
+            {tree.foundation === 'completed' && <InlineIcon icon={Check} style={s.foundationCheck} />}
           </View>
           <Text style={s.branchStem}>┃</Text>
           {tree.branches.map((b) => <BranchCard key={b.id} branch={b} />)}
@@ -193,7 +208,7 @@ const s = StyleSheet.create({
   },
   branchCurrent: { opacity: 1, borderColor: palette.brand[500], backgroundColor: alpha(palette.brand[600], 0.06) },
   branchHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
-  branchIcon: { fontSize: 20 },
+  branchIcon: { fontSize: 20, color: palette.brand[400] },
   branchLabel: { color: palette.gray[300], fontSize: 16, fontWeight: '800', flex: 1 },
   branchLabelCurrent: { color: palette.white },
   youBadge: { backgroundColor: palette.brand[500], borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
@@ -212,7 +227,7 @@ const s = StyleSheet.create({
     borderRadius: 12, padding: 12, marginBottom: 8,
   },
   msRowDone: { borderColor: palette.brand[600], backgroundColor: alpha(palette.brand[600], 0.06) },
-  msIcon: { fontSize: 22 },
+  msIcon: { fontSize: 22, color: palette.brand[400] },
   msIconLocked: { opacity: 0.6 },
   msTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
   msLabel: { color: palette.gray[300], fontSize: 14, fontWeight: '700', flex: 1 },

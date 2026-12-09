@@ -6,6 +6,7 @@ import { TextInput, Button } from '../../../components/ui';
 import { IngredientSearchResult } from '@shared';
 import { useIngredientSearch } from '../../../hooks/useNutrition';
 import { DraftIngredient, fromUsda } from './draftIngredients';
+import { MagnifyingGlass } from 'phosphor-react-native';
 
 /** Wait for a pause in typing before hitting the USDA search. */
 const SEARCH_DEBOUNCE_MS = 800;
@@ -68,7 +69,7 @@ export const IngredientSearchPanel: React.FC<Props> = ({ onAdd }) => {
         value={query}
         onChangeText={setQuery}
         placeholder={t('manualFood.searchPlaceholder')}
-        leftIcon={<Text>🔍</Text>}
+        leftIcon={<MagnifyingGlass size={18} color={palette.gray[500]} />}
       />
       {isFetching ? (
         <ActivityIndicator color={palette.brand[500]} style={styles.loader} />

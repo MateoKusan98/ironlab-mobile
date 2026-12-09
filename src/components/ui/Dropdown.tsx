@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import { theme, palette, alpha } from '../../theme';
 import { TextInput } from './TextInput';
+import { InlineIcon } from './InlineIcon';
+import { Check } from 'phosphor-react-native';
 
 // A UI shell representing the Dropdown from Figma Specs
 export interface DropdownItem {
@@ -119,7 +121,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                         )}
                       </View>
                       {item.value === value && (
-                        <Text style={styles.checkIcon}>✓</Text>
+                        <InlineIcon icon={Check} style={styles.checkIcon} />
                       )}
                     </TouchableOpacity>
                   )}

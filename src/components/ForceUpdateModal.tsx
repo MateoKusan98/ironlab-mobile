@@ -12,6 +12,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme } from '../theme';
 import { CURRENT_APP_VERSION, AppVersionRequirement } from '../services/appVersion.service';
+import { InlineIcon } from './ui/InlineIcon';
+import { RocketLaunch } from 'phosphor-react-native';
 
 interface Props {
   requirement: AppVersionRequirement;
@@ -44,7 +46,7 @@ export const ForceUpdateModal: React.FC<Props> = ({ requirement }) => {
         ]}
       >
         <View style={styles.iconWrap}>
-          <Text style={styles.icon}>🚀</Text>
+          <InlineIcon icon={RocketLaunch} style={styles.icon} />
         </View>
 
         <Text style={styles.title}>{t('forceUpdate.title')}</Text>

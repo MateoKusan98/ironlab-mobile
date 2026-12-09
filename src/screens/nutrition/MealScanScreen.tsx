@@ -18,6 +18,8 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { api } from '../../services/api';
 
 import { appendFile } from '../../utils/upload';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
+import { X, Camera as CameraIcon } from 'phosphor-react-native';
 const { width } = Dimensions.get('window');
 const FRAME_SIZE = width * 0.78;
 
@@ -100,9 +102,9 @@ export const MealScanScreen: React.FC = () => {
             accessibilityRole="button"
             accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
           >
-            <Text style={styles.closeText}>✕</Text>
+            <InlineIcon icon={X} style={styles.closeText} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>📸 AI Meal Scan</Text>
+          <Text style={styles.headerTitle}>AI Meal Scan</Text>
           <View style={{ width: 40 }} />
         </View>
 
@@ -133,7 +135,7 @@ export const MealScanScreen: React.FC = () => {
                 <Text style={styles.captureBtnText}>Analysing...</Text>
               </View>
             ) : (
-              <Text style={styles.captureBtnText}>📷  Scan Meal</Text>
+              <IconText icon={CameraIcon} style={styles.captureBtnText}>Scan Meal</IconText>
             )}
           </TouchableOpacity>
           <TouchableOpacity accessibilityRole="button" onPress={() => navigation.replace('ManualFoodLog', {})} style={styles.manualLink}>

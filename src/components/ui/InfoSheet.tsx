@@ -3,6 +3,8 @@ import { View, Text, Modal, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { palette, alpha } from '../../theme';
 import { Card } from './Card';
+import { InlineIcon } from './InlineIcon';
+import { X } from 'phosphor-react-native';
 
 export interface InfoSheetProps {
   visible: boolean;
@@ -15,7 +17,7 @@ export interface InfoSheetProps {
 }
 
 /**
- * A centred, tap-outside-to-dismiss explanatory sheet: title, close ✕, body and
+ * A centred, tap-outside-to-dismiss explanatory sheet: title, close (X), body and
  * a single dismiss button.
  *
  * Both in-workout modals (the RPE guide and the saved-cue reminder) were the
@@ -48,7 +50,7 @@ export const InfoSheet: React.FC<InfoSheetProps> = ({
               accessibilityRole="button"
               accessibilityLabel={t('common.close', { defaultValue: 'Close' })}
             >
-              <Text style={styles.close}>✕</Text>
+              <InlineIcon icon={X} style={styles.close} />
             </TouchableOpacity>
           </View>
 

@@ -31,6 +31,8 @@ import { useFatigueStatus } from './plan/useFatigueStatus';
 import { useRecoveryWeek } from './plan/useRecoveryWeek';
 import { useCoachNotes } from './plan/useCoachNotes';
 import { useCoachPlanLoad } from './plan/useCoachPlanLoad';
+import { IconText } from '../../components/ui/InlineIcon';
+import { ChatCircleDots, Lightning } from 'phosphor-react-native';
 type NavProp = NativeStackNavigationProp<RootStackParamList, 'AICoachPlan'>;
 
 /**
@@ -182,7 +184,7 @@ export const AICoachPlanScreen: React.FC = () => {
       {/* Coach memory — free-form notes the athlete wants the coach to remember */}
       <TouchableOpacity accessibilityRole="button" style={styles.setCompRow} onPress={() => setNotesModalVisible(true)}>
         <Text style={styles.setCompText}>
-          🧠 Coach memory{notes.length > 0 ? ` (${notes.length})` : ' — tell me what to remember'}
+          Coach memory{notes.length > 0 ? ` (${notes.length})` : ' — tell me what to remember'}
         </Text>
         <Text style={styles.setCompArrow}>›</Text>
       </TouchableOpacity>
@@ -215,14 +217,14 @@ export const AICoachPlanScreen: React.FC = () => {
           style={styles.startBtn}
           onPress={() => navigation.navigate('StartSession', { plan: plan ?? undefined })}
         >
-          <Text style={styles.startBtnText}>{t('aiCoach.startWorkout')}</Text>
+          <IconText icon={Lightning} style={styles.startBtnText}>{t('aiCoach.startWorkout')}</IconText>
         </TouchableOpacity>
         <TouchableOpacity
           accessibilityRole="button"
           style={styles.chatBtn}
           onPress={() => navigation.navigate('AICoachChat', {})}
         >
-          <Text style={styles.chatBtnText}>{t('aiCoach.askMrEO')}</Text>
+          <IconText icon={ChatCircleDots} style={styles.chatBtnText}>{t('aiCoach.askMrEO')}</IconText>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

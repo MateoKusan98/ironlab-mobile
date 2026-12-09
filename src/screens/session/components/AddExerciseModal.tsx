@@ -11,6 +11,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 export interface AddExerciseModalProps {
   visible: boolean;
@@ -69,7 +71,7 @@ export const AddExerciseModal: React.FC<AddExerciseModalProps> = ({
             accessibilityRole="button"
             accessibilityLabel={t('common.close', { defaultValue: 'Close' })}
           >
-            <Text style={styles.close}>✕</Text>
+            <InlineIcon icon={X} style={styles.close} />
           </TouchableOpacity>
         </View>
 

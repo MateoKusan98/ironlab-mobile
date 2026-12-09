@@ -4,14 +4,17 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { TextInput } from '../../../components/ui';
 import { MealMacros } from '@shared';
+import { Avocado, Bread, Cow, Fire } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
 
 export type MacroInputs = Record<keyof MealMacros, string>;
 
-const FIELDS: { key: keyof MealMacros; labelKey: string; icon: string }[] = [
-  { key: 'calories', labelKey: 'nutrition.calories', icon: '🔥' },
-  { key: 'protein', labelKey: 'nutrition.protein', icon: '🥩' },
-  { key: 'carbs', labelKey: 'nutrition.carbs', icon: '🥯' },
-  { key: 'fat', labelKey: 'nutrition.fat', icon: '🥑' },
+const FIELDS: { key: keyof MealMacros; labelKey: string; icon: Icon }[] = [
+  { key: 'calories', labelKey: 'nutrition.calories', icon: Fire },
+  { key: 'protein', labelKey: 'nutrition.protein', icon: Cow },
+  { key: 'carbs', labelKey: 'nutrition.carbs', icon: Bread },
+  { key: 'fat', labelKey: 'nutrition.fat', icon: Avocado },
 ];
 
 interface Props {
@@ -42,7 +45,7 @@ export const MacroTotalsFields: React.FC<Props> = ({ derived, inputs, onChange }
               onChangeText={(text) => onChange({ ...inputs, [key]: text })}
               keyboardType="decimal-pad"
               editable={!derived}
-              leftIcon={<Text>{icon}</Text>}
+              leftIcon={<InlineIcon icon={icon} size={16} weight="duotone" color={palette.brand[400]} />}
               style={derived ? styles.readOnly : undefined}
             />
           </View>

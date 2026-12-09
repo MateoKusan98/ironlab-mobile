@@ -4,6 +4,8 @@ import { theme } from '../theme';
 import { logService } from '../services/log.service';
 import { captureSentryException } from '../services/sentry';
 import i18n from '../i18n';
+import { InlineIcon } from './ui/InlineIcon';
+import { Barbell } from 'phosphor-react-native';
 
 interface Props {
   children: React.ReactNode;
@@ -50,7 +52,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
     const t = i18n.t.bind(i18n);
     return (
       <View style={styles.container}>
-        <Text style={styles.emoji}>💪</Text>
+        <InlineIcon icon={Barbell} style={styles.emoji} />
         <Text style={styles.title}>
           {t('errors.boundaryTitle', { defaultValue: 'Something went wrong' })}
         </Text>

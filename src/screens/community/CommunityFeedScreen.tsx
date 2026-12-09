@@ -35,6 +35,10 @@ import { Card } from '../../components/ui';
 import { PostMetadata } from '@shared';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import { useRelativeTime } from '../../i18n/dateFormat';
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
+import { ScreenHeader } from '../../components/ui/ScreenHeader';
+import { GlassIconButton } from '../../components/ui/GlassIconButton';
+import { IconText } from '../../components/ui/InlineIcon';
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 const PostTypeIcon = ({ type }: { type: FeedPost['type'] }) => {
@@ -81,7 +85,7 @@ const WorkoutMeta = ({ metadata }: { metadata: PostMetadata }) => {
     {metadata.prs && metadata.prs > 0 && (
       <View style={styles.metaRow}>
         <Text style={styles.metaLabel}>{t('community.prs')}</Text>
-        <Text style={[styles.metaValue, { color: palette.warning[400] }]}>🏆 {metadata.prs}</Text>
+        <IconText icon={Trophy} style={[styles.metaValue, { color: palette.warning[400] }]}>{metadata.prs}</IconText>
       </View>
     )}
   </View>
@@ -317,9 +321,7 @@ export const CommunityFeedScreen: React.FC = () => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>{t('community.title')}</Text>
-        </View>
+        <ScreenHeader title={t('community.title')} />
         <View style={styles.centered}>
           <ActivityIndicator color={theme.colors.primary} size="large" />
         </View>
@@ -329,18 +331,11 @@ export const CommunityFeedScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{t('community.title')}</Text>
-        <TouchableOpacity
-          style={styles.createBtn}
-          onPress={() => navigation.navigate('CreatePost')}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          accessibilityRole="button"
-          accessibilityLabel={t('a11y.newPost', { defaultValue: 'New post' })}
-        >
-          <Plus size={22} color={theme.colors.primary} weight="bold" />
-        </TouchableOpacity>
-      </View>
+      <AmbientGlow />
+      <ScreenHeader
+        title={t('community.title')}
+        right={<GlassIconButton icon={Plus} primary onPress={() => navigation.navigate('CreatePost')} accessibilityLabel={t('a11y.newPost', { defaultValue: 'New post' })} />}
+      />
 
       <FlatList
         data={posts}
@@ -392,26 +387,6 @@ export const CommunityFeedScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.border,
-  },
-  headerTitle: { fontSize: 22, fontWeight: '700', color: theme.colors.text },
-  createBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: theme.colors.card,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-  },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   cardSpacing: { marginHorizontal: 12, marginTop: 10 },
   cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },

@@ -12,6 +12,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
+import { Camera, Check, GearSix, Barcode } from 'phosphor-react-native';
 
 const ChecklistItem: React.FC<{ label: string; value: string; isComplete: boolean }> = ({ 
   label, 
@@ -23,7 +25,7 @@ const ChecklistItem: React.FC<{ label: string; value: string; isComplete: boolea
     <View style={styles.checkRight}>
       <Text style={styles.checkValue}>{value}</Text>
       <View style={[styles.checkDot, isComplete && styles.checkDotComplete]}>
-        {isComplete && <Text style={styles.checkIcon}>✓</Text>}
+        {isComplete && <InlineIcon icon={Check} style={styles.checkIcon} />}
       </View>
     </View>
   </View>
@@ -45,7 +47,7 @@ export const FoodScanOnboardingScreen: React.FC = () => {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.iconContainer}>
             <View style={styles.iconBack}>
-                <Text style={styles.brainIcon}>⚙️</Text>
+                <InlineIcon icon={GearSix} style={styles.brainIcon} />
             </View>
         </View>
 
@@ -66,7 +68,7 @@ export const FoodScanOnboardingScreen: React.FC = () => {
                 disabled={!isReady}
             >
                 <Text style={styles.scanBtnText}>{t('foodScan.title')}</Text>
-                <Text style={styles.uploadIcon}>📷</Text>
+                <InlineIcon icon={Camera} style={styles.uploadIcon} />
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -75,7 +77,7 @@ export const FoodScanOnboardingScreen: React.FC = () => {
                 onPress={() => navigation.navigate('BarcodeScanner')}
                 disabled={!isReady}
             >
-                <Text style={styles.barcodeBtnText}>{t('foodScan.scanBarcode')}</Text>
+                <IconText icon={Barcode} style={styles.barcodeBtnText}>{t('foodScan.scanBarcode')}</IconText>
             </TouchableOpacity>
 
             <TouchableOpacity

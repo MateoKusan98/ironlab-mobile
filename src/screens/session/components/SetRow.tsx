@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, TextInput } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { CloudSlash, Trophy } from 'phosphor-react-native';
+import { CloudSlash, Trophy, Check, X, TrendUp } from 'phosphor-react-native';
 import { palette } from '../../../theme';
 import { PlateStack } from '../../../components/ui/PlateStack';
 import type { PlateSet } from '../../../utils/plateMath';
@@ -10,6 +10,7 @@ import { LiftingUnit, formatGain, formatWeight } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
 import { LocalSet } from '../workoutState';
 import { styles } from '../ActiveWorkoutScreen.styles';
+import { InlineIcon, IconText } from '../../../components/ui/InlineIcon';
 
 export interface SetRowProps {
   set: LocalSet;
@@ -84,7 +85,7 @@ export const SetRow: React.FC<SetRowProps> = ({
             accessibilityRole="button"
             accessibilityLabel={t('activeWorkout.removeSet', { defaultValue: 'Remove set' })}
           >
-            <Text style={styles.removeSetBtnText}>✕</Text>
+            <InlineIcon icon={X} style={styles.removeSetBtnText} />
           </TouchableOpacity>
           {/* No spinner: a set is ticked the moment it is tapped and saved behind the
               tick (setSync.ts). A save in the air only blocks a second tap. */}
@@ -97,7 +98,7 @@ export const SetRow: React.FC<SetRowProps> = ({
               accessibilityLabel={t('activeWorkout.uncompleteSet', { defaultValue: 'Mark set not done' })}
               accessibilityState={{ checked: true }}
             >
-              <Text style={styles.doneCheckText}>✓</Text>
+              <InlineIcon icon={Check} style={styles.doneCheckText} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity
@@ -108,7 +109,7 @@ export const SetRow: React.FC<SetRowProps> = ({
               accessibilityLabel={t('a11y.completeSet', { defaultValue: 'Mark set complete' })}
               accessibilityState={{ checked: false }}
             >
-              <Text style={styles.logBtnText}>✓</Text>
+              <InlineIcon icon={Check} style={styles.logBtnText} />
             </TouchableOpacity>
           )}
         </View>
@@ -143,9 +144,9 @@ export const SetRow: React.FC<SetRowProps> = ({
         <View style={[styles.prBadgeRow, !hasTruePR && styles.prBadgeRowMini]}>
           {set.prs.map((pr) => (
             <View key={pr.type} style={[styles.prBadge, pr.tier === 'mini' && styles.prBadgeMini]}>
-              <Text style={[styles.prBadgeText, pr.tier === 'mini' && styles.prBadgeMiniText]}>
+              <IconText icon={pr.tier === 'mini' ? TrendUp : Trophy} style={[styles.prBadgeText, pr.tier === 'mini' && styles.prBadgeMiniText]}>
                 {prBadgeText(pr, unit)}
-              </Text>
+              </IconText>
             </View>
           ))}
         </View>
@@ -154,12 +155,12 @@ export const SetRow: React.FC<SetRowProps> = ({
   );
 };
 
-/** "🏆 PR · 180kg 1RM (+2.5)" — every number in the athlete's unit, the gain included. */
+/** "PR · 180kg 1RM (+2.5)" — every number in the athlete's unit, the gain included. */
 export function prBadgeText(pr: PRResult, unit: LiftingUnit): string {
   const gain = (now: number, before: number) => formatGain(now, before, unit);
   if (pr.tier === 'pr') {
     const best = pr.e1rm ?? pr.value;
-    return `🏆 PR · ${formatWeight(best, unit)} 1RM${pr.prevE1rm ? ` (+${gain(best, pr.prevE1rm)})` : ' · First ever!'}`;
+    return `PR · ${formatWeight(best, unit)} 1RM${pr.prevE1rm ? ` (+${gain(best, pr.prevE1rm)})` : ' · First ever!'}`;
   }
   return `mini PR · ${pr.label}: ${formatWeight(pr.value, unit)}${pr.previous ? ` (+${gain(pr.value, pr.previous)})` : ''}`;
 }

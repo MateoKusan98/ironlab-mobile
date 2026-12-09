@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   filterContainer: {
     marginTop: 20,
     marginBottom: 30,
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 12,
     padding: 4,
   },
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   filterTabActive: {
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
   },
   filterTabText: { color: palette.zinc[500], fontSize: 12 },
   filterTabTextActive: { color: palette.white, fontWeight: 'bold' },
@@ -91,12 +91,13 @@ const styles = StyleSheet.create({
   statCard: {
     flex: 1,
     minWidth: '44%',
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 16,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   statValue: {
     fontSize: 26,

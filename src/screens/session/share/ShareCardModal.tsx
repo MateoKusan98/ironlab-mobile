@@ -8,6 +8,8 @@ import { buildShareCard } from './shareCard';
 import { captureToFile } from './viewShot';
 import { formatVolume, formatWeight } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
+import { IconText } from '../../../components/ui/InlineIcon';
+import { Star } from 'phosphor-react-native';
 
 /** A story is 9:16; anything else gets cropped by Instagram. */
 const STORY_RATIO = 16 / 9;
@@ -68,7 +70,7 @@ export const ShareCardModal: React.FC<{
 
           <Text style={styles.headline}>
             {prs.length
-              ? t('shareCard.prHeadline', { count: prs.length, defaultValue: '🏆 {{count}} new PR' })
+              ? t('shareCard.prHeadline', { count: prs.length, defaultValue: '{{count}} new PR' })
               : t('shareCard.headline', { defaultValue: 'Session complete' })}
           </Text>
 
@@ -90,9 +92,9 @@ export const ShareCardModal: React.FC<{
           {prs.length > 0 && (
             <View style={styles.prs}>
               {prs.slice(0, 3).map((pr) => (
-                <Text key={`${pr.exerciseName}-${pr.label}`} style={styles.prText} numberOfLines={1}>
-                  ★ {exName(pr.exerciseName)} · {pr.label} {formatWeight(pr.value, unit)}
-                </Text>
+                <IconText key={`${pr.exerciseName}-${pr.label}`} icon={Star} style={styles.prText} numberOfLines={1}>
+                  {exName(pr.exerciseName)} · {pr.label} {formatWeight(pr.value, unit)}
+                </IconText>
               ))}
             </View>
           )}

@@ -10,6 +10,8 @@ import { TextInput } from '../../../components/ui/TextInput';
 import { useDeleteMyMeal, useMyMeals } from '../../../hooks/useMealLibrary';
 import { MyMeal } from '@shared';
 import { MealCard } from './MealCard';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { ForkKnife, X } from 'phosphor-react-native';
 
 /**
  * The athlete's saved meals. Replaces both the old Browse Meals screen (which
@@ -53,7 +55,7 @@ export const MealLibraryScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
         >
-          <Text style={styles.closeText}>✕</Text>
+          <InlineIcon icon={X} style={styles.closeText} />
         </TouchableOpacity>
       </View>
 
@@ -63,7 +65,7 @@ export const MealLibraryScreen: React.FC = () => {
         <Text style={styles.message}>{t('myMeals.loadError')}</Text>
       ) : (meals ?? []).length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyEmoji}>🍽️</Text>
+          <InlineIcon icon={ForkKnife} style={styles.emptyEmoji} />
           <Text style={styles.emptyTitle}>{t('myMeals.noMeals')}</Text>
           <Text style={styles.emptySub}>{t('myMeals.noMealsSub')}</Text>
         </View>

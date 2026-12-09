@@ -220,11 +220,43 @@ export const theme = {
    * instead of buried in a private StyleSheet.
    */
   card: {
-    background: '#18181B',      // = colors.card (zinc 900)
-    border: '#171717',          // = colors.border (gray 800)
-    radius: 16,
+    background: alpha(palette.white, 0.045),
+    border: alpha(palette.white, 0.07),
+    /** Light catches the top edge first — the one detail that makes a flat fill read as glass. */
+    borderTop: alpha(palette.white, 0.14),
+    radius: 20,
     padding: 18,
     gap: 12,
+  },
+
+  /**
+   * The glass language (2026-12 refresh). Surfaces are white at a low opacity,
+   * not an opaque grey, so the ambient glow painted behind each main screen
+   * (`<AmbientGlow />`) reads through them; edges are hairline-light with a
+   * brighter top. No native blur: everything here ships over the air.
+   *
+   * Keep these for things that sit ON the screen (cards, chips, header
+   * buttons). Sheets and modals stay opaque — a translucent sheet shows the
+   * screen behind it through the text.
+   */
+  glass: {
+    fill: alpha(palette.white, 0.045),
+    fillStrong: alpha(palette.white, 0.08),
+    border: alpha(palette.white, 0.07),
+    borderTop: alpha(palette.white, 0.14),
+    /** Brand-tinted glass for the one surface that should pull the eye (today's session). */
+    brandFill: alpha(palette.brand[500], 0.1),
+    brandBorder: alpha(palette.brand[400], 0.28),
+    /** Tab bar: near-opaque, because without blur scrolling content would show through the labels. */
+    bar: alpha(palette.zinc[950], 0.94),
+  },
+
+  /** Small uppercase label above a title — the app's "kicker", same idea as ironlab-web's mono eyebrows. */
+  kicker: {
+    fontSize: 11,
+    fontWeight: '700' as const,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase' as const,
   },
 
   /**

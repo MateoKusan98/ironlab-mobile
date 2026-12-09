@@ -15,6 +15,8 @@ import { MealTypePicker, mealTypeForHour } from '../MealTypePicker';
 import { ComponentPicker } from './ComponentPicker';
 import { BreakDownPanel } from './BreakDownPanel';
 import { addOption, removeOption } from './componentEdits';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 /**
  * Log a saved meal — as saved, or with any part swapped ("this, but potatoes").
@@ -87,7 +89,7 @@ export const MealLogScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
         >
-          <Text style={styles.closeText}>✕</Text>
+          <InlineIcon icon={X} style={styles.closeText} />
         </TouchableOpacity>
       </View>
 

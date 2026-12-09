@@ -17,6 +17,8 @@ import { LoadAdjustCard } from './LoadAdjustCard';
 import { LastTimeLine } from './LastTimeLine';
 import { WarmupStrip } from './WarmupStrip';
 import { QuickRpeChips } from './QuickRpeChips';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 /** The handlers an exercise card needs, all addressed by this card's exercise index. */
 export interface ExerciseCardActions {
@@ -115,7 +117,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           accessibilityRole="button"
           accessibilityLabel={t('activeWorkout.removeExercise', { defaultValue: 'Remove exercise' })}
         >
-          <Text style={styles.removeBtnText}>✕</Text>
+          <InlineIcon icon={X} style={styles.removeBtnText} />
         </TouchableOpacity>
         <Text style={styles.chevron}>{ex.isExpanded ? '▲' : '▼'}</Text>
       </TouchableOpacity>

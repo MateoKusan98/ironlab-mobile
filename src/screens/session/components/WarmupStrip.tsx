@@ -7,6 +7,8 @@ import { prescribedInUnit } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
 import { Exercise } from '../workoutState';
 import { warmupRamp } from '../warmup';
+import { IconText } from '../../../components/ui/InlineIcon';
+import { Check } from 'phosphor-react-native';
 
 /**
  * The warm-up jumps to this exercise's first working set, as tappable chips:
@@ -51,9 +53,13 @@ export const WarmupStrip: React.FC<{
               accessibilityLabel={`${weightLabel} × ${set.reps}`}
               hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }}
             >
-              <Text style={[styles.chipText, isDone && styles.chipTextDone]}>
-                {isDone ? '✓ ' : ''}{weightLabel}×{set.reps}
-              </Text>
+              {isDone ? (
+                <IconText icon={Check} weight="bold" style={[styles.chipText, styles.chipTextDone]}>
+                  {weightLabel}×{set.reps}
+                </IconText>
+              ) : (
+                <Text style={styles.chipText}>{weightLabel}×{set.reps}</Text>
+              )}
             </TouchableOpacity>
           );
         })}

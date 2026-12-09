@@ -42,6 +42,6 @@ export const UserAvatar: React.FC<Props> = ({ user, size = 40 }) => {
 };
 
 const styles = StyleSheet.create({
-  circle: { alignItems: 'center', justifyContent: 'center' },
+  circle: { alignItems: 'center', justifyContent: 'center', backgroundColor: palette.brand[600] },
   text: { color: palette.white, fontWeight: '700', letterSpacing: 0.5 },
 });

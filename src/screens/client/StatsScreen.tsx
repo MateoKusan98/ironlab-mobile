@@ -18,8 +18,7 @@ import { ScreenHeader } from '../../components/ui/ScreenHeader';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import {
   Moon, Minus, ThumbsUp, Fire, Lightning, Barbell,
-  Trophy, Medal, Timer, Heart, Pulse, Scales, Gauge, ChartLineUp,
-} from 'phosphor-react-native';
+  Trophy, Medal, Timer, Heart, Pulse, Scales, Gauge, ChartLineUp, ChartBar } from 'phosphor-react-native';
 
 import { Card } from '../../components/ui';
 import { formatNumber, formatVolume, formatWeight, loggedInUnit, unitLabel } from '../../units/weight';
@@ -29,6 +28,8 @@ import { RpeCalculatorButton } from './rpe-calculator/RpeCalculatorButton';
 import { localDateStr } from '../../utils/localDate';
 import { formatDate } from '../../i18n/dateFormat';
 import { useDateLocale } from '../../i18n/useDateLocale';
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
+import { GlassIcon } from '../../components/ui/GlassIcon';
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 
@@ -466,7 +467,7 @@ export const StatsScreen: React.FC = () => {
       <SafeAreaView style={styles.container}>
         <ScreenHeader left={<UserAvatar user={user} size={36} />} title={t('stats.title')} />
         <View style={styles.centerFill}>
-          <Text style={{ fontSize: 48 }}>📊</Text>
+          <GlassIcon icon={ChartBar} size={64} />
           <Text style={styles.emptyTitle}>{t('stats.noDataYet')}</Text>
           <Text style={styles.emptyText}>{t('stats.noDataSub')}</Text>
         </View>
@@ -486,6 +487,7 @@ export const StatsScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AmbientGlow />
       <ScreenHeader
         left={<UserAvatar user={user} size={36} />}
         title={t('stats.title')}
@@ -498,7 +500,7 @@ export const StatsScreen: React.FC = () => {
         <View style={styles.heroGrid}>
           <HeroStat label={t('stats.sessions')} value={overview.totalSessions} />
           <HeroStat label={t('stats.allTimeVolume')} value={formatVolume(overview.totalVolumeKg, unit)} accent />
-          <HeroStat label={t('stats.weekStreak')} value={`${overview.currentWeekStreak}w`} sub={overview.currentWeekStreak > 0 ? '🔥' : undefined} />
+          <HeroStat label={t('stats.weekStreak')} value={`${overview.currentWeekStreak}w`} sub={overview.currentWeekStreak > 0 ? t('stats.onStreak', { defaultValue: 'on a streak' }) : undefined} />
           <HeroStat label={t('stats.prsThisMonth')} value={overview.truePrsThisMonth} />
         </View>
 

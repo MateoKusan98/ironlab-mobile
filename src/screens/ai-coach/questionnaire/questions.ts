@@ -7,10 +7,14 @@
 import { AICoachProfileData } from '../../../services/ai-coach.service';
 import { FormValue, FormValues, asNumber, asStringList, asText } from '@shared';
 import { LiftingUnit, loggedInUnit, prescribedInUnit, toKg, unitLabel } from '../../../units/weight';
+import { ArrowRight, Barbell, Basketball, Bed, Bicycle, BookOpen, BookOpenText, Books, BoxingGlove, Brain, CalendarBlank, ChartBar, CircleIcon, Cow, Fire, HandFist, Hourglass, House, Lightning, Microscope, PersonSimpleRun, PersonSimpleTaiChi, PersonSimpleWalk, Plant, Scales, Smiley, SmileyMeh, SmileySad, SmileyXEyes, SoccerBall, SwimmingPool, Target, TennisBall, TrendDown, TrendUp, Trophy, Volleyball } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
+import { palette } from '../../../theme';
 
 export type QuestionType = 'single' | 'multi' | 'number' | 'text' | 'slider' | 'bool' | 'longtext' | 'focus_slider' | 'comp_date';
 
-export interface Option { value: string; label: string; icon?: string }
+/** `iconColor` is for options whose colour IS the meaning (competition plate colours). */
+export interface Option { value: string; label: string; icon?: Icon; iconColor?: string }
 export interface Question {
   // Mostly profile fields, plus the pseudo-questions whose answers are owned by
   // dedicated endpoints rather than the profile DTO: the comp date
@@ -29,7 +33,7 @@ export interface Question {
   showIf?: (answers: FormValues) => boolean;
 }
 
-export interface Section { id: string; title: string; icon: string; subtitle: string; questions: Question[] }
+export interface Section { id: string; title: string; icon: Icon; subtitle: string; questions: Question[] }
 
 export type TFunction = (key: string) => string;
 
@@ -68,7 +72,7 @@ export const liftAnswerToKg = (key: string, value: number | undefined, unit: Lif
 
 export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] => [
   {
-    id: 'goal', title: t('aiCoachExtendedSetup.sectionGoalTitle'), icon: '🎯',
+    id: 'goal', title: t('aiCoachExtendedSetup.sectionGoalTitle'), icon: Target,
     subtitle: t('aiCoachExtendedSetup.sectionGoalSubtitle'),
     questions: [
       {
@@ -107,17 +111,17 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
     ],
   },
   {
-    id: 'history', title: t('aiCoachExtendedSetup.sectionHistoryTitle'), icon: '📚',
+    id: 'history', title: t('aiCoachExtendedSetup.sectionHistoryTitle'), icon: Books,
     subtitle: t('aiCoachExtendedSetup.sectionHistorySubtitle'),
     questions: [
       {
         id: 'experienceLevel', label: t('aiCoachExtendedSetup.questionExperienceLevel'),
         subtitle: t('aiCoachExtendedSetup.questionExperienceLevelSubtitle'), type: 'single',
         options: [
-          { value: 'novice', label: t('aiCoachExtendedSetup.optionExperienceNovice'), icon: '🌱' },
-          { value: 'beginner', label: t('aiCoachExtendedSetup.optionExperienceBeginner'), icon: '📗' },
-          { value: 'intermediate', label: t('aiCoachExtendedSetup.optionExperienceIntermediate'), icon: '📘' },
-          { value: 'advanced', label: t('aiCoachExtendedSetup.optionExperienceAdvanced'), icon: '🏆' },
+          { value: 'novice', label: t('aiCoachExtendedSetup.optionExperienceNovice'), icon: Plant },
+          { value: 'beginner', label: t('aiCoachExtendedSetup.optionExperienceBeginner'), icon: BookOpen },
+          { value: 'intermediate', label: t('aiCoachExtendedSetup.optionExperienceIntermediate'), icon: BookOpenText },
+          { value: 'advanced', label: t('aiCoachExtendedSetup.optionExperienceAdvanced'), icon: Trophy },
         ],
       },
       {
@@ -128,9 +132,9 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
         id: 'adaptationSpeed', label: t('aiCoachExtendedSetup.questionAdaptationSpeed'), type: 'single',
         allowDontKnow: true,
         options: [
-          { value: 'slow', label: t('aiCoachExtendedSetup.optionSlow'), icon: '🐢' },
-          { value: 'moderate', label: t('aiCoachExtendedSetup.optionModerate'), icon: '🚶' },
-          { value: 'fast', label: t('aiCoachExtendedSetup.optionFast'), icon: '⚡' },
+          { value: 'slow', label: t('aiCoachExtendedSetup.optionSlow'), icon: Hourglass },
+          { value: 'moderate', label: t('aiCoachExtendedSetup.optionModerate'), icon: PersonSimpleWalk },
+          { value: 'fast', label: t('aiCoachExtendedSetup.optionFast'), icon: Lightning },
         ],
       },
       {
@@ -153,7 +157,7 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
     ],
   },
   {
-    id: 'maxes', title: t('aiCoachExtendedSetup.sectionMaxesTitle'), icon: '⚖️',
+    id: 'maxes', title: t('aiCoachExtendedSetup.sectionMaxesTitle'), icon: Scales,
     subtitle: t('aiCoachExtendedSetup.sectionMaxesSubtitle'),
     questions: [
       maxQuestion('squatMax', t('aiCoachExtendedSetup.questionSquatMax'), 500, 140, unit),
@@ -162,7 +166,7 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
     ],
   },
   {
-    id: 'technical', title: t('aiCoachExtendedSetup.sectionTechnicalTitle'), icon: '🔬',
+    id: 'technical', title: t('aiCoachExtendedSetup.sectionTechnicalTitle'), icon: Microscope,
     subtitle: t('aiCoachExtendedSetup.sectionTechnicalSubtitle'),
     questions: [
       {
@@ -218,16 +222,16 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
     ],
   },
   {
-    id: 'recovery', title: t('aiCoachExtendedSetup.sectionRecoveryTitle'), icon: '😴',
+    id: 'recovery', title: t('aiCoachExtendedSetup.sectionRecoveryTitle'), icon: Bed,
     subtitle: t('aiCoachExtendedSetup.sectionRecoverySubtitle'),
     questions: [
       { id: 'avgSleepHours', label: t('aiCoachExtendedSetup.questionAvgSleepHours'), type: 'number', min: 3, max: 12, unit: 'hours', placeholder: '7' },
       {
         id: 'sleepQuality', label: t('aiCoachExtendedSetup.questionSleepQuality'), type: 'single',
         options: [
-          { value: 'poor', label: t('aiCoachExtendedSetup.optionPoorSleep'), icon: '😫' },
-          { value: 'average', label: t('aiCoachExtendedSetup.optionAverageSleep'), icon: '😐' },
-          { value: 'good', label: t('aiCoachExtendedSetup.optionGoodSleep'), icon: '😊' },
+          { value: 'poor', label: t('aiCoachExtendedSetup.optionPoorSleep'), icon: SmileyXEyes },
+          { value: 'average', label: t('aiCoachExtendedSetup.optionAverageSleep'), icon: SmileyMeh },
+          { value: 'good', label: t('aiCoachExtendedSetup.optionGoodSleep'), icon: Smiley },
         ],
       },
       {
@@ -247,15 +251,15 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
         type: 'multi',
         optional: true,
         options: [
-          { value: 'boxing', label: t('aiCoachExtendedSetup.optionBoxing'), icon: '🥊' },
-          { value: 'football', label: t('aiCoachExtendedSetup.optionFootball'), icon: '⚽' },
-          { value: 'basketball', label: t('aiCoachExtendedSetup.optionBasketball'), icon: '🏀' },
-          { value: 'tennis', label: t('aiCoachExtendedSetup.optionTennis'), icon: '🎾' },
-          { value: 'cycling', label: t('aiCoachExtendedSetup.optionCycling'), icon: '🚴' },
-          { value: 'swimming', label: t('aiCoachExtendedSetup.optionSwimming'), icon: '🏊' },
-          { value: 'martial_arts', label: t('aiCoachExtendedSetup.optionMartialArts'), icon: '🥋' },
-          { value: 'volleyball', label: t('aiCoachExtendedSetup.optionVolleyball'), icon: '🏐' },
-          { value: 'other', label: t('aiCoachExtendedSetup.optionOther'), icon: '🏃' },
+          { value: 'boxing', label: t('aiCoachExtendedSetup.optionBoxing'), icon: BoxingGlove },
+          { value: 'football', label: t('aiCoachExtendedSetup.optionFootball'), icon: SoccerBall },
+          { value: 'basketball', label: t('aiCoachExtendedSetup.optionBasketball'), icon: Basketball },
+          { value: 'tennis', label: t('aiCoachExtendedSetup.optionTennis'), icon: TennisBall },
+          { value: 'cycling', label: t('aiCoachExtendedSetup.optionCycling'), icon: Bicycle },
+          { value: 'swimming', label: t('aiCoachExtendedSetup.optionSwimming'), icon: SwimmingPool },
+          { value: 'martial_arts', label: t('aiCoachExtendedSetup.optionMartialArts'), icon: PersonSimpleTaiChi },
+          { value: 'volleyball', label: t('aiCoachExtendedSetup.optionVolleyball'), icon: Volleyball },
+          { value: 'other', label: t('aiCoachExtendedSetup.optionOther'), icon: PersonSimpleRun },
         ],
       },
       {
@@ -286,7 +290,7 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
     ],
   },
   {
-    id: 'constraints', title: t('aiCoachExtendedSetup.sectionConstraintsTitle'), icon: '📅',
+    id: 'constraints', title: t('aiCoachExtendedSetup.sectionConstraintsTitle'), icon: CalendarBlank,
     subtitle: t('aiCoachExtendedSetup.sectionConstraintsSubtitle'),
     questions: [
       {
@@ -305,21 +309,21 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
       {
         id: 'equipmentAccess', label: t('aiCoachExtendedSetup.questionEquipmentAccess'), type: 'single',
         options: [
-          { value: 'home_basic', label: t('aiCoachExtendedSetup.optionHomeBasic'), icon: '🏠' },
-          { value: 'home_full', label: t('aiCoachExtendedSetup.optionHomeFull'), icon: '🏠' },
-          { value: 'commercial_gym', label: t('aiCoachExtendedSetup.optionCommercialGym'), icon: '🏋️' },
-          { value: 'powerlifting_gym', label: t('aiCoachExtendedSetup.optionPowerliftingGym'), icon: '🏆' },
+          { value: 'home_basic', label: t('aiCoachExtendedSetup.optionHomeBasic'), icon: House },
+          { value: 'home_full', label: t('aiCoachExtendedSetup.optionHomeFull'), icon: House },
+          { value: 'commercial_gym', label: t('aiCoachExtendedSetup.optionCommercialGym'), icon: Barbell },
+          { value: 'powerlifting_gym', label: t('aiCoachExtendedSetup.optionPowerliftingGym'), icon: Trophy },
         ],
       },
       {
         id: 'minPlateKg', label: t('aiCoachExtendedSetup.questionMinPlate'),
         subtitle: t('aiCoachExtendedSetup.questionMinPlateSubtitle'), type: 'single',
         options: [
-          { value: '0.25', label: t('aiCoachExtendedSetup.optionPlate025'), icon: '🟢' },
-          { value: '0.5',  label: t('aiCoachExtendedSetup.optionPlate05'),  icon: '🔵' },
-          { value: '1',    label: t('aiCoachExtendedSetup.optionPlate1'),   icon: '🟡' },
-          { value: '1.25', label: t('aiCoachExtendedSetup.optionPlate125'), icon: '🟠' },
-          { value: '2.5',  label: t('aiCoachExtendedSetup.optionPlate25'),  icon: '🔴' },
+          { value: '0.25', label: t('aiCoachExtendedSetup.optionPlate025'), icon: CircleIcon, iconColor: palette.success[500] },
+          { value: '0.5',  label: t('aiCoachExtendedSetup.optionPlate05'),  icon: CircleIcon, iconColor: palette.info[500] },
+          { value: '1',    label: t('aiCoachExtendedSetup.optionPlate1'),   icon: CircleIcon, iconColor: palette.yellow[500] },
+          { value: '1.25', label: t('aiCoachExtendedSetup.optionPlate125'), icon: CircleIcon, iconColor: palette.brand[500] },
+          { value: '2.5',  label: t('aiCoachExtendedSetup.optionPlate25'),  icon: CircleIcon, iconColor: palette.error[500] },
         ],
       },
       {
@@ -346,7 +350,7 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
     ],
   },
   {
-    id: 'response', title: t('aiCoachExtendedSetup.sectionResponseTitle'), icon: '💪',
+    id: 'response', title: t('aiCoachExtendedSetup.sectionResponseTitle'), icon: HandFist,
     subtitle: t('aiCoachExtendedSetup.sectionResponseSubtitle'),
     questions: [
       {
@@ -380,7 +384,7 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
     ],
   },
   {
-    id: 'nutrition', title: t('aiCoachExtendedSetup.sectionNutritionTitle'), icon: '🥩',
+    id: 'nutrition', title: t('aiCoachExtendedSetup.sectionNutritionTitle'), icon: Cow,
     subtitle: t('aiCoachExtendedSetup.sectionNutritionSubtitle'),
     questions: [
       {
@@ -394,15 +398,15 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
       {
         id: 'currentPhase', label: t('aiCoachExtendedSetup.questionCurrentPhase'), type: 'single',
         options: [
-          { value: 'cut', label: t('aiCoachExtendedSetup.optionCut'), icon: '📉' },
-          { value: 'maintain', label: t('aiCoachExtendedSetup.optionMaintain'), icon: '➡️' },
-          { value: 'bulk', label: t('aiCoachExtendedSetup.optionBulk'), icon: '📈' },
+          { value: 'cut', label: t('aiCoachExtendedSetup.optionCut'), icon: TrendDown },
+          { value: 'maintain', label: t('aiCoachExtendedSetup.optionMaintain'), icon: ArrowRight },
+          { value: 'bulk', label: t('aiCoachExtendedSetup.optionBulk'), icon: TrendUp },
         ],
       },
     ],
   },
   {
-    id: 'psychology', title: t('aiCoachExtendedSetup.sectionPsychologyTitle'), icon: '🧠',
+    id: 'psychology', title: t('aiCoachExtendedSetup.sectionPsychologyTitle'), icon: Brain,
     subtitle: t('aiCoachExtendedSetup.sectionPsychologySubtitle'),
     questions: [
       {
@@ -425,15 +429,15 @@ export const getSections = (t: TFunction, unit: LiftingUnit = 'kg'): Section[] =
       {
         id: 'motivationConsistency', label: t('aiCoachExtendedSetup.questionMotivationConsistency'), type: 'single',
         options: [
-          { value: 'low', label: t('aiCoachExtendedSetup.optionLowMotivation'), icon: '😔' },
-          { value: 'medium', label: t('aiCoachExtendedSetup.optionMediumMotivation'), icon: '😐' },
-          { value: 'high', label: t('aiCoachExtendedSetup.optionHighMotivation'), icon: '🔥' },
+          { value: 'low', label: t('aiCoachExtendedSetup.optionLowMotivation'), icon: SmileySad },
+          { value: 'medium', label: t('aiCoachExtendedSetup.optionMediumMotivation'), icon: SmileyMeh },
+          { value: 'high', label: t('aiCoachExtendedSetup.optionHighMotivation'), icon: Fire },
         ],
       },
     ],
   },
   {
-    id: 'tracking', title: t('aiCoachExtendedSetup.sectionTrackingTitle'), icon: '📊',
+    id: 'tracking', title: t('aiCoachExtendedSetup.sectionTrackingTitle'), icon: ChartBar,
     subtitle: t('aiCoachExtendedSetup.sectionTrackingSubtitle'),
     questions: [
       {

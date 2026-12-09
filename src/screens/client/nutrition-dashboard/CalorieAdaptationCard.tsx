@@ -40,10 +40,11 @@ export const CalorieAdaptationCard: React.FC = () => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
-    borderRadius: 16,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
+    borderRadius: theme.card.radius,
     padding: 16,
     marginHorizontal: 4,
     marginBottom: 24,

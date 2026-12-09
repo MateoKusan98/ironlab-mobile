@@ -22,9 +22,11 @@ import { aiCoachService } from '../../services/ai-coach.service';
 import { useAuthStore } from '../../stores/auth.store';
 import { ScreenHeader } from '../../components/ui/ScreenHeader';
 import { UserAvatar } from '../../components/ui/UserAvatar';
-import { Trophy, PersonSimpleRun } from 'phosphor-react-native';
+import { Trophy, PersonSimpleRun, Tray } from 'phosphor-react-native';
 import { formatWeight, loggedInUnit, unitLabel } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
 
 const DAYS_KEYS = ['history.monday', 'history.tuesday', 'history.wednesday', 'history.thursday', 'history.friday', 'history.saturday', 'history.sunday'] as const;
 
@@ -143,6 +145,7 @@ export const WorkoutHistoryScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AmbientGlow />
       <ScreenHeader left={headerLeft} title={t('history.title')} />
 
       {/* Week Navigator */}
@@ -227,7 +230,7 @@ export const WorkoutHistoryScreen: React.FC = () => {
       >
         {totalSessionCount === 0 ? (
           <View style={styles.empty}>
-            <Text style={styles.emptyIcon}>📭</Text>
+            <InlineIcon icon={Tray} style={styles.emptyIcon} />
             <Text style={styles.emptyText}>{t('history.noWorkouts')}</Text>
             {weekOffset < 0 && (
               <Text style={styles.emptySubtext}>Navigate forward to see more recent weeks</Text>
@@ -299,7 +302,7 @@ export const WorkoutHistoryScreen: React.FC = () => {
                       </View>
                       {stats.hasPR && (
                         <View style={styles.prBadge}>
-                          <Text style={styles.prBadgeText}>{t('history.prDay')}</Text>
+                          <IconText icon={Trophy} style={styles.prBadgeText}>{t('history.prDay')}</IconText>
                         </View>
                       )}
                     </View>

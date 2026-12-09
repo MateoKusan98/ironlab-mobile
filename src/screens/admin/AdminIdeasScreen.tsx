@@ -16,6 +16,8 @@ import { Card } from '../../components/ui';
 import { apiErrorMessage } from '../../utils/apiError';
 import { formatDate } from '../../i18n/dateFormat';
 import { useDateLocale } from '../../i18n/useDateLocale';
+import { IconText } from '../../components/ui/InlineIcon';
+import { ThumbsUp } from 'phosphor-react-native';
 type FilterStatus = 'PENDING' | 'THANKED' | 'REJECTED' | 'ALL';
 
 const STATUS_COLORS: Record<string, string> = {
@@ -60,7 +62,7 @@ export const AdminIdeasScreen: React.FC = () => {
       [
         { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Thanks 👍',
+          text: 'Thanks',
           onPress: async () => {
             setProcessingId(idea.id);
             try {
@@ -155,7 +157,7 @@ export const AdminIdeasScreen: React.FC = () => {
               {isProcessing ? (
                 <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={styles.thanksBtnText}>Thanks 👍</Text>
+                <IconText icon={ThumbsUp} style={styles.thanksBtnText}>Thanks</IconText>
               )}
             </TouchableOpacity>
           </View>

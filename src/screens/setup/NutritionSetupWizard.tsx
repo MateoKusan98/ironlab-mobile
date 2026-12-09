@@ -18,28 +18,32 @@ import { usersService } from '../../services/users.service';
 import { nutritionService } from '../../services/nutrition.service';
 import { Button } from '../../components/ui/Button';
 import { FitnessGoal } from '@shared';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { ForkKnife, BowlFood, Bread, Cow, Drop, Egg, Fire, Fish, GearSix, Grains, HandFist, Plant, Scales, Shrimp, X, Lightning } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
+import { GlassIcon } from '../../components/ui/GlassIcon';
 
 
 type Step = 'Intro' | 'Preferences' | 'Allergies' | 'Snacking' | 'Goal' | 'Training' | 'Calories';
 
 const PREFERENCE_OPTIONS = [
-  { id: 'None', labelKey: 'nutritionSetup.prefNone', icon: '✕' },
-  { id: 'Pescatarian', labelKey: 'nutritionSetup.prefPescatarian', icon: '🐟' },
-  { id: 'Vegetarian', labelKey: 'nutritionSetup.prefVegetarian', icon: '🌱' },
-  { id: 'Vegan', labelKey: 'nutritionSetup.prefVegan', icon: '🥗' },
-  { id: 'Meat', labelKey: 'nutritionSetup.prefMeat', icon: '🥩' },
-  { id: 'Wheat', labelKey: 'nutritionSetup.prefWheat', icon: '🌾' },
+  { id: 'None', labelKey: 'nutritionSetup.prefNone', icon: X },
+  { id: 'Pescatarian', labelKey: 'nutritionSetup.prefPescatarian', icon: Fish },
+  { id: 'Vegetarian', labelKey: 'nutritionSetup.prefVegetarian', icon: Plant },
+  { id: 'Vegan', labelKey: 'nutritionSetup.prefVegan', icon: BowlFood },
+  { id: 'Meat', labelKey: 'nutritionSetup.prefMeat', icon: Cow },
+  { id: 'Wheat', labelKey: 'nutritionSetup.prefWheat', icon: Grains },
 ];
 
 const ALLERGY_OPTIONS = [
-  { id: 'Gluten', labelKey: 'nutritionSetup.allergyGluten', icon: '🍞' },
-  { id: 'Wheat', labelKey: 'nutritionSetup.allergyWheat', icon: '🌾' },
-  { id: 'Lactose', labelKey: 'nutritionSetup.allergyLactose', icon: '💧' },
-  { id: 'Milk', labelKey: 'nutritionSetup.allergyMilk', icon: '🥛' },
-  { id: 'Egg', labelKey: 'nutritionSetup.allergyEgg', icon: '🥚' },
-  { id: 'Shellfish', labelKey: 'nutritionSetup.allergyShellfish', icon: '🍤' },
-  { id: 'Other', labelKey: 'nutritionSetup.allergyOther', icon: '⚙️' },
-  { id: 'None', labelKey: 'nutritionSetup.allergyNone', icon: '✕' },
+  { id: 'Gluten', labelKey: 'nutritionSetup.allergyGluten', icon: Bread },
+  { id: 'Wheat', labelKey: 'nutritionSetup.allergyWheat', icon: Grains },
+  { id: 'Lactose', labelKey: 'nutritionSetup.allergyLactose', icon: Drop },
+  { id: 'Milk', labelKey: 'nutritionSetup.allergyMilk', icon: Drop },
+  { id: 'Egg', labelKey: 'nutritionSetup.allergyEgg', icon: Egg },
+  { id: 'Shellfish', labelKey: 'nutritionSetup.allergyShellfish', icon: Shrimp },
+  { id: 'Other', labelKey: 'nutritionSetup.allergyOther', icon: GearSix },
+  { id: 'None', labelKey: 'nutritionSetup.allergyNone', icon: X },
 ];
 
 const SNACK_FREQUENCY_KEYS = [
@@ -50,10 +54,10 @@ const SNACK_FREQUENCY_KEYS = [
   'nutritionSetup.snackFive',
 ];
 
-const GOAL_OPTIONS: { id: FitnessGoal; labelKey: string; descKey: string; icon: string }[] = [
-  { id: FitnessGoal.CUT, labelKey: 'nutritionSetup.goalCut', descKey: 'nutritionSetup.goalCutDesc', icon: '🔥' },
-  { id: FitnessGoal.MAINGAIN, labelKey: 'nutritionSetup.goalMaintain', descKey: 'nutritionSetup.goalMaintainDesc', icon: '⚖️' },
-  { id: FitnessGoal.BULK, labelKey: 'nutritionSetup.goalBulk', descKey: 'nutritionSetup.goalBulkDesc', icon: '💪' },
+const GOAL_OPTIONS: { id: FitnessGoal; labelKey: string; descKey: string; icon: Icon }[] = [
+  { id: FitnessGoal.CUT, labelKey: 'nutritionSetup.goalCut', descKey: 'nutritionSetup.goalCutDesc', icon: Fire },
+  { id: FitnessGoal.MAINGAIN, labelKey: 'nutritionSetup.goalMaintain', descKey: 'nutritionSetup.goalMaintainDesc', icon: Scales },
+  { id: FitnessGoal.BULK, labelKey: 'nutritionSetup.goalBulk', descKey: 'nutritionSetup.goalBulkDesc', icon: HandFist },
 ];
 
 export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
@@ -153,7 +157,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
     <View style={styles.introStep}>
       <View style={styles.introHero}>
         <View style={styles.introGlowRing} />
-        <Text style={styles.introHeroEmoji}>🍽️</Text>
+        <InlineIcon icon={ForkKnife} style={styles.introHeroEmoji} />
       </View>
       <Animated.View
         style={[styles.introBottom, { opacity: introFade, transform: [{ translateY: introSlide }] }]}
@@ -187,7 +191,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
               onPress={() => setDietaryPreference(opt.id)}
             >
               <View style={styles.optionLeft}>
-                <Text style={styles.optionIcon}>{opt.icon}</Text>
+                <InlineIcon icon={opt.icon} style={styles.optionIcon} weight="duotone" color={palette.brand[400]} />
                 <Text style={styles.optionLabel}>{t(opt.labelKey)}</Text>
               </View>
               <View style={[styles.radio, dietaryPreference === opt.id && styles.radioActive]}>
@@ -221,7 +225,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
                 ]}
                 onPress={() => toggleAllergy(opt.id)}
               >
-                <Text style={styles.chipIcon}>{opt.icon}</Text>
+                <InlineIcon icon={opt.icon} style={styles.chipIcon} weight="duotone" color={palette.brand[400]} />
                 <Text style={[styles.chipLabel, isSelected && { color: opt.id === 'None' ? palette.brand[500] : palette.info[400] }]}>
                   {t(opt.labelKey)}
                 </Text>
@@ -282,7 +286,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
                 style={[styles.goalItem, isSelected && styles.optionItemActive]}
                 onPress={() => setGoal(opt.id)}
               >
-                <Text style={styles.goalIcon}>{opt.icon}</Text>
+                <GlassIcon icon={opt.icon} size={44} />
                 <View style={styles.goalText}>
                   <Text style={styles.optionLabel}>{t(opt.labelKey)}</Text>
                   <Text style={styles.goalDesc}>{t(opt.descKey)}</Text>
@@ -412,7 +416,7 @@ export const NutritionSetupWizard: React.FC<{ onComplete: () => void }> = ({ onC
                 <ActivityIndicator color={palette.black} />
               ) : (
                 <>
-                  <Text style={styles.calculateBtnIcon}>⚡</Text>
+                  <InlineIcon icon={Lightning} weight="fill" style={styles.calculateBtnIcon} />
                   <Text style={styles.calculateBtnText}>{t('nutritionSetup.calculateForMe')}</Text>
                 </>
               )}
@@ -840,9 +844,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: palette.mono[33],
-  },
-  goalIcon: {
-    fontSize: 26,
   },
   goalText: {
     flex: 1,

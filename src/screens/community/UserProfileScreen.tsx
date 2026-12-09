@@ -19,6 +19,7 @@ import { useAuthStore } from '../../stores/auth.store';
 import { ChatCircleDots, Heart, ChatCircle, Barbell, Trophy } from 'phosphor-react-native';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import { useRelativeTime } from '../../i18n/dateFormat';
+import { IconText } from '../../components/ui/InlineIcon';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'UserProfile'>;
@@ -132,9 +133,9 @@ export const UserProfileScreen: React.FC<Props> = ({ navigation, route }) => {
                   </Text>
                 ) : null}
                 {post.type === 'PR_SHARE' && post.metadata && (
-                  <Text style={styles.metaText}>
-                    🏆 {post.metadata.exerciseName} · {post.metadata.weight}kg
-                  </Text>
+                  <IconText icon={Trophy} style={styles.metaText} color={palette.warning[400]}>
+                    {post.metadata.exerciseName} · {post.metadata.weight}kg
+                  </IconText>
                 )}
                 {post.type === 'WORKOUT_SHARE' && post.metadata && (
                   <Text style={styles.metaText}>

@@ -19,6 +19,9 @@ import {
 } from './questionnaire/questions';
 import { QuestionField } from './questionnaire/QuestionField';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { Check, Compass, MagnifyingGlass, X } from 'phosphor-react-native';
+import { GlassIcon } from '../../components/ui/GlassIcon';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'AICoachSettings'>;
@@ -244,7 +247,7 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
           accessibilityState={{ expanded: isOpen }}
           accessibilityLabel={`${section.title}, ${t('aiCoachSettings.answeredOf', { answered: answeredCount, total: questions.length })}`}
         >
-          <Text style={s.cardIcon}>{section.icon}</Text>
+          <GlassIcon icon={section.icon} size={36} />
           <View style={{ flex: 1 }}>
             <Text style={s.cardTitle}>{section.title}</Text>
             <Text style={s.cardMeta}>
@@ -281,7 +284,7 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
                     : question.optional
                       ? <Text style={s.optional}>{t('aiCoachExtendedSetup.optional')}</Text>
                       : isAnswered(answers[question.id])
-                        ? <Text style={s.answeredCheck}>✓</Text>
+                        ? <InlineIcon icon={Check} style={s.answeredCheck} />
                         : <View style={s.requiredDot} />}
                 </View>
                 {question.subtitle && <Text style={s.questionSubtitle}>{question.subtitle}</Text>}
@@ -307,12 +310,12 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
         >
-          <Text style={s.close}>✕</Text>
+          <InlineIcon icon={X} style={s.close} />
         </TouchableOpacity>
       </View>
 
       <View style={s.searchWrap}>
-        <Text style={s.searchIcon}>🔍</Text>
+        <InlineIcon icon={MagnifyingGlass} style={s.searchIcon} />
         <TextInput
           style={s.searchInput}
           value={query}
@@ -331,7 +334,7 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
             accessibilityRole="button"
             accessibilityLabel={t('common.close')}
           >
-            <Text style={s.searchClear}>✕</Text>
+            <InlineIcon icon={X} style={s.searchClear} />
           </TouchableOpacity>
         )}
       </View>
@@ -359,7 +362,7 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
               onPress={() => navigation.navigate('AICoachExtendedSetup', { editMode: true })}
               accessibilityRole="button"
             >
-              <Text style={s.fullSetupIcon}>🧭</Text>
+              <InlineIcon icon={Compass} style={s.fullSetupIcon} />
               <View style={{ flex: 1 }}>
                 <Text style={s.fullSetupTitle}>{t('aiCoachSettings.fullSetupTitle')}</Text>
                 <Text style={s.fullSetupSub}>{t('aiCoachSettings.fullSetupSub')}</Text>
@@ -429,7 +432,6 @@ const s = StyleSheet.create({
   },
   cardDirty: { borderColor: palette.brand[700] },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16 },
-  cardIcon: { fontSize: 20 },
   cardTitle: { fontSize: 15, fontWeight: '800', color: palette.white },
   cardMeta: { fontSize: 11, color: palette.gray[500], marginTop: 2 },
   dirtyDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: palette.brand[500] },

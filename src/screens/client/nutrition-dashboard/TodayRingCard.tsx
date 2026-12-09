@@ -91,11 +91,12 @@ export const TodayRingCard: React.FC<Props> = ({ todayTotals, targets, cardioCal
 
 const styles = StyleSheet.create({
   insightCard: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 32,
     padding: 24,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
     marginBottom: 40,
   },
   insightRow: {
@@ -127,7 +128,7 @@ const styles = StyleSheet.create({
   },
   macroInsightItem: { flex: 1, alignItems: 'center' },
   macroInsightLabel: { fontSize: 10, color: palette.zinc[500], marginBottom: 8 },
-  macroBack: { height: 4, backgroundColor: theme.colors.cardElevated, width: '80%', borderRadius: 2, marginBottom: 8 },
+  macroBack: { height: 4, backgroundColor: theme.glass.fillStrong, width: '80%', borderRadius: 2, marginBottom: 8 },
   macroFill: { height: '100%', borderRadius: 2 },
   macroInsightValue: { fontSize: 12, color: palette.white, fontWeight: 'bold' },
   cardioBurnRow: {

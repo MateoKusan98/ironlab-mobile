@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { ArrowsClockwise, Bandaids, Check, Prohibit, TrendDown, Warning, X } from 'phosphor-react-native';
 
 /**
  * Active injuries: the banner on the plan screen and the sheet that sets how the coach handles them.
@@ -70,7 +72,7 @@ export const InjuryModal: React.FC<{
             accessibilityRole="button"
             accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
           >
-            <Text style={inj.closeText}>✕</Text>
+            <InlineIcon icon={X} style={inj.closeText} />
           </TouchableOpacity>
         </View>
 
@@ -82,7 +84,7 @@ export const InjuryModal: React.FC<{
           <Text style={inj.sectionLabel}>Active injuries</Text>
           {injuries.map((inj_) => (
             <View key={inj_.id} style={inj.injuryRow}>
-              <Text style={inj.injuryDot}>⚠</Text>
+              <InlineIcon icon={Warning} style={inj.injuryDot} />
               <View style={{ flex: 1 }}>
                 {inj_.exerciseName && (
                   <Text style={inj.injuryExercise}>{inj_.exerciseName}</Text>
@@ -101,12 +103,12 @@ export const InjuryModal: React.FC<{
               >
                 {clearingId === inj_.id
                   ? <ActivityIndicator size="small" color={palette.gray[500]} />
-                  : <Text style={inj.injuryClearText}>✕</Text>}
+                  : <InlineIcon icon={X} style={inj.injuryClearText} />}
               </TouchableOpacity>
             </View>
           ))}
           <Text style={inj.injuryHint}>
-            Wrong flag? Tap ✕ to remove it — M-7EO detects injuries from your notes and can get one wrong.
+            Wrong flag? Tap the X to remove it — M-7EO detects injuries from your notes and can get one wrong.
           </Text>
 
           <Text style={[inj.sectionLabel, { marginTop: 24 }]}>How should M-7EO handle these?</Text>
@@ -117,11 +119,11 @@ export const InjuryModal: React.FC<{
             onPress={() => setChoice('replace')}
           >
             <View style={inj.optionTop}>
-              <Text style={inj.optionEmoji}>🔄</Text>
+              <InlineIcon icon={ArrowsClockwise} style={inj.optionEmoji} />
               <Text style={[inj.optionTitle, choice === 'replace' && inj.optionTitleActive]}>
                 {t('aiCoach.findAlternatives')}
               </Text>
-              {choice === 'replace' && <Text style={inj.optionCheck}>✓</Text>}
+              {choice === 'replace' && <InlineIcon icon={Check} style={inj.optionCheck} />}
             </View>
             <Text style={inj.optionDesc}>
               Replace affected exercises with structurally different movements that avoid the injured area. Keep training hard, just differently.
@@ -134,11 +136,11 @@ export const InjuryModal: React.FC<{
             onPress={() => setChoice('reduce')}
           >
             <View style={inj.optionTop}>
-              <Text style={inj.optionEmoji}>📉</Text>
+              <InlineIcon icon={TrendDown} style={inj.optionEmoji} />
               <Text style={[inj.optionTitle, choice === 'reduce' && inj.optionTitleActive]}>
                 {t('aiCoach.reduceVolume')}
               </Text>
-              {choice === 'reduce' && <Text style={inj.optionCheck}>✓</Text>}
+              {choice === 'reduce' && <InlineIcon icon={Check} style={inj.optionCheck} />}
             </View>
             <Text style={inj.optionDesc}>
               Keep the movements but drop weight and volume significantly. Train through the injury at a level that doesn't aggravate it.
@@ -151,11 +153,11 @@ export const InjuryModal: React.FC<{
             onPress={() => setChoice('remove')}
           >
             <View style={inj.optionTop}>
-              <Text style={inj.optionEmoji}>🚫</Text>
+              <InlineIcon icon={Prohibit} style={inj.optionEmoji} />
               <Text style={[inj.optionTitle, choice === 'remove' && inj.optionTitleActive]}>
                 {t('aiCoach.skipCompletely')}
               </Text>
-              {choice === 'remove' && <Text style={inj.optionCheck}>✓</Text>}
+              {choice === 'remove' && <InlineIcon icon={Check} style={inj.optionCheck} />}
             </View>
             <Text style={inj.optionDesc}>
               Remove all exercises that touch the injured area. Train only what is completely safe. Volume may be lower.
@@ -196,7 +198,7 @@ export const InjuryBanner: React.FC<{
   return (
     <TouchableOpacity accessibilityRole="button" style={inj.banner} onPress={onPress}>
       <View style={inj.bannerLeft}>
-        <Text style={inj.bannerEmoji}>🩹</Text>
+        <InlineIcon icon={Bandaids} style={inj.bannerEmoji} />
         <View>
           <Text style={inj.bannerTitle}>
             {injuries.length} active {injuries.length === 1 ? 'injury' : 'injuries'}

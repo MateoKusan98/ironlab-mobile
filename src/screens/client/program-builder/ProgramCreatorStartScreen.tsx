@@ -16,6 +16,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useProgramBuilderStore } from '../../../store/useProgramBuilderStore';
 
 import { RootStackParamList } from '../../../navigation/AppNavigator';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 export const ProgramCreatorStartScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { draft, setOverview } = useProgramBuilderStore();
@@ -44,7 +46,7 @@ export const ProgramCreatorStartScreen: React.FC = () => {
                     accessibilityRole="button"
                     accessibilityLabel={t('a11y.close')}
                 >
-                    <Text style={styles.backIcon}>✕</Text>
+                    <InlineIcon icon={X} style={styles.backIcon} />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>{t('programBuilder.newProgram')}</Text>
                 <View style={{ width: 40 }} />

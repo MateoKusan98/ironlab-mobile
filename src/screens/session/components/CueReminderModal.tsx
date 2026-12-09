@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { InfoSheet } from '../../../components/ui/InfoSheet';
 import { CueReminder } from '../../../hooks/useExerciseCues';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { Lightbulb, VideoCamera } from 'phosphor-react-native';
 
 export interface CueReminderModalProps {
   /** The pending reminder, or null when nothing is showing. */
@@ -33,13 +35,13 @@ export const CueReminderModal: React.FC<CueReminderModalProps> = ({
     <InfoSheet
       visible={reminder !== null}
       onClose={onDismiss}
-      title={`💡 ${t('activeWorkout.cueReminderTitle', { defaultValue: 'Remember for' })} ${reminder ? exName(reminder.name) : ''}`}
+      title={`${t('activeWorkout.cueReminderTitle', { defaultValue: 'Remember for' })} ${reminder ? exName(reminder.name) : ''}`}
       subtitle={t('activeWorkout.cueReminderSubtitle', { defaultValue: 'What to remember this time:' })}
       confirmLabel={t('activeWorkout.cueReminderGotIt', { defaultValue: "Got it — let's go" })}
     >
       {(reminder?.cues ?? []).map((c) => (
         <View key={c.id} style={styles.row}>
-          <Text style={styles.bullet}>{c.source === 'form-check' ? '🎥' : '•'}</Text>
+          <InlineIcon icon={c.source === 'form-check' ? VideoCamera : Lightbulb} style={styles.bullet} />
           <View style={styles.body}>
             <Text style={styles.text}>{c.text}</Text>
             {c.source === 'form-check' ? (

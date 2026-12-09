@@ -24,6 +24,8 @@ import { Card } from '../../components/ui';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import { formatDate } from '../../i18n/dateFormat';
 import { useDateLocale } from '../../i18n/useDateLocale';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
+import { X, Check, CircleIcon } from 'phosphor-react-native';
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 const ROLE_COLORS: Record<string, string> = {
@@ -219,7 +221,7 @@ export const AdminUsersScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
         >
-          <Text style={styles.closeIcon}>✕</Text>
+          <InlineIcon icon={X} style={styles.closeIcon} />
         </TouchableOpacity>
         <Text style={styles.title}>{t('admin.userManagement')}</Text>
         <Text style={styles.count}>{users.length}</Text>
@@ -305,9 +307,9 @@ function TotalStat({ label, value }: { label: string; value: string }) {
 function SetupBadge({ label, done }: { label: string; done: boolean }) {
   return (
     <View style={[styles.setupBadge, done ? styles.setupBadgeDone : styles.setupBadgePending]}>
-      <Text style={[styles.setupBadgeText, done ? styles.setupBadgeTextDone : styles.setupBadgeTextPending]}>
-        {done ? '✓' : '○'} {label}
-      </Text>
+      <IconText icon={done ? Check : CircleIcon} weight="bold" style={[styles.setupBadgeText, done ? styles.setupBadgeTextDone : styles.setupBadgeTextPending]}>
+        {label}
+      </IconText>
     </View>
   );
 }

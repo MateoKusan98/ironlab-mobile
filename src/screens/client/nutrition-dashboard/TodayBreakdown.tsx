@@ -84,12 +84,13 @@ export const TodayBreakdown: React.FC<Props> = ({ summary }) => {
 
 const styles = StyleSheet.create({
   macroSplitCard: {
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   macroSplitTitle: {
     fontSize: 14,
@@ -133,12 +134,13 @@ const styles = StyleSheet.create({
   },
   consistencyCard: {
     flex: 1,
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 14,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   consistencyBig: {
     fontSize: 20,
@@ -153,12 +155,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   mealBreakdownCard: {
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 16,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   mealBreakdownTitle: {
     fontSize: 14,
@@ -181,7 +184,7 @@ const styles = StyleSheet.create({
   mealBreakdownBarWrap: {
     flex: 1,
     height: 6,
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     borderRadius: 3,
     overflow: 'hidden',
   },

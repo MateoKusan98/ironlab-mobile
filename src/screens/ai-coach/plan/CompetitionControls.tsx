@@ -3,13 +3,14 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
-import { Trophy, ChartBar, Barbell } from 'phosphor-react-native';
+import { Trophy, ChartBar, Barbell, Check, X } from 'phosphor-react-native';
 import { localDateStr, parseLocalDate } from '../../../utils/localDate';
 import { safeLocaleDateString } from '../../../i18n';
 import { useDateLocale } from '../../../i18n/useDateLocale';
 import {
   COMPETITION_QUICK_WEEKS, CompetitionType, isQuickPickMatch, isSameMonth, upcomingMonths, weeksFromNow, weeksUntil,
 } from './competitionDate';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
 
 /**
  * The competition date: the sheet that sets it, the countdown banner, and the offseason banner shown instead.
@@ -60,7 +61,7 @@ export const CompDateModal: React.FC<{
             accessibilityRole="button"
             accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
           >
-            <Text style={comp.closeText}>✕</Text>
+            <InlineIcon icon={X} style={comp.closeText} />
           </TouchableOpacity>
         </View>
 
@@ -119,7 +120,7 @@ export const CompDateModal: React.FC<{
                 <Text style={[comp.monthLabel, active && comp.monthLabelActive]}>
                   {safeLocaleDateString(month, locale, { month: 'short', year: 'numeric' })}
                 </Text>
-                {active && <Text style={comp.monthCheck}>✓</Text>}
+                {active && <InlineIcon icon={Check} style={comp.monthCheck} />}
               </TouchableOpacity>
             );
           })}

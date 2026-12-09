@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { X, Brain, Barbell, ForkKnife } from 'phosphor-react-native';
+import { X, Brain, Barbell, ForkKnife, Lightning } from 'phosphor-react-native';
 import { ScreenHeader } from '../../components/ui/ScreenHeader';
 import { FitnessQuiz } from '../../components/ui/FitnessQuiz';
 import { Button } from '../../components/ui/Button';
@@ -16,6 +16,7 @@ import {
   DEFAULT_QUIZ_RATING,
   QUIZ_RATING_STORAGE_KEY,
 } from '../../data/fitnessQuiz';
+import { IconText } from '../../components/ui/InlineIcon';
 
 const LENGTHS = [
   { labelKey: 'quiz.lengthQuick', value: 5 },
@@ -61,7 +62,7 @@ export const QuizScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScreenHeader left={<View />} title={t('quiz.title')} right={close} />
+      <ScreenHeader title={t('quiz.title')} right={close} />
 
       {limit === null ? (
         <ScrollView contentContainerStyle={styles.intro} showsVerticalScrollIndicator={false}>
@@ -75,7 +76,7 @@ export const QuizScreen: React.FC = () => {
 
           {rating !== null && (
             <View style={styles.ratingCard}>
-              <Text style={styles.ratingValue}>⚡ {rating}</Text>
+              <IconText icon={Lightning} style={styles.ratingValue}>{rating}</IconText>
               <Text style={styles.ratingLabel}>{t('quiz.yourRating', { title: ratingTitle(rating) })}</Text>
             </View>
           )}

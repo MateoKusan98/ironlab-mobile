@@ -55,6 +55,8 @@ import { Card } from '../../components/ui';
 import { formatNumber, formatVolume, formatWeight, loggedInUnit } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { localDateStr } from '../../utils/localDate';
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
+import { GlassIconButton } from '../../components/ui/GlassIconButton';
 const CREATINE_ENABLED_KEY = '@ironlab_creatine_enabled';
 const CREATINE_DATE_KEY = '@ironlab_creatine_date';
 const STEPS_DATE_KEY = '@ironlab_steps_date';
@@ -141,6 +143,8 @@ export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const user = useAuthStore((s) => s.user);
   const today = localDateStr();
+  const firstName = user?.name?.split(' ')[0];
+  const greeting = firstName ? t('home.hey', { name: firstName }) : t('home.heyThere');
   const todayDayName = DAY_NAMES[new Date().getDay()];
 
   const { steps, available: stepsAvailable } = useStepCounter();
@@ -449,30 +453,15 @@ export const HomeScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AmbientGlow />
       <ScreenHeader
         left={<UserAvatar user={user} size={36} />}
-        title={isTrainingDay ? t('home.trainingDay') : `Hey, ${user?.name?.split(' ')[0] || 'there'} 👋`}
+        title={isTrainingDay ? t('home.trainingDay') : greeting}
         subtitle={safeLocaleDateString(new Date(), locale, { weekday: 'long', month: 'long', day: 'numeric' })}
         right={
           <View style={styles.headerBtnRow}>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('WorkoutHistory')}
-              style={styles.headerBtn}
-              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-              accessibilityRole="button"
-              accessibilityLabel={t('nav.history')}
-            >
-              <CalendarBlank size={20} weight="bold" color={palette.gray[300]} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('SupportChat')}
-              style={styles.headerBtn}
-              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-              accessibilityRole="button"
-              accessibilityLabel={t('support.title', { defaultValue: 'Support' })}
-            >
-              <Question size={20} weight="bold" color={palette.gray[300]} />
-            </TouchableOpacity>
+            <GlassIconButton icon={CalendarBlank} onPress={() => navigation.navigate('WorkoutHistory')} accessibilityLabel={t('nav.history')} />
+            <GlassIconButton icon={Question} onPress={() => navigation.navigate('SupportChat')} accessibilityLabel={t('support.title', { defaultValue: 'Support' })} />
           </View>
         }
       />
@@ -577,9 +566,6 @@ export const HomeScreen: React.FC = () => {
               : <Barbell size={22} weight="bold" color={palette.brand[400]} />
             }
             <Text style={styles.cardTitle}>{activeSessionId ? t('session.workoutInProgress') : t('home.todaysWorkout')}</Text>
-            {!activeSessionId && isTrainingDay && (
-              <View style={styles.trainingDayBadge}><Text style={styles.trainingDayBadgeText}>{t('home.trainingBadge')}</Text></View>
-            )}
           </View>
 
           {activeSessionId ? (
@@ -797,10 +783,6 @@ export const HomeScreen: React.FC = () => {
 
         {/* Quick nav */}
         <View style={styles.quickRow}>
-          <TouchableOpacity accessibilityRole="button" style={styles.quickCard} onPress={() => navigation.navigate('WorkoutHistory')}>
-            <CalendarBlank size={26} weight="bold" color={palette.brand[400]} />
-            <Text style={styles.quickLabel}>{t('nav.history')}</Text>
-          </TouchableOpacity>
           <TouchableOpacity accessibilityRole="button" style={styles.quickCard} onPress={openAICoach}>
             <Robot size={26} weight="bold" color={palette.brand[400]} />
             <Text style={styles.quickLabel}>{t('home.aiCoach')}</Text>
@@ -909,20 +891,12 @@ const styles = StyleSheet.create({
   },
 
   headerBtnRow: { flexDirection: 'row', gap: 8 },
-  headerBtn: {
-    width: 36,
-    height: 36,
-    backgroundColor: palette.gray[800],
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 
   // Spacing only — the surface itself comes from <Card>.
   cardSpacing: { marginBottom: 12 },
   cardHighlight: {
-    borderColor: palette.brand[600],
-    backgroundColor: palette.brand[900] + '20',
+    borderColor: theme.glass.brandBorder,
+    backgroundColor: theme.glass.brandFill,
   },
   cardActive: {
     borderColor: palette.error[500],
@@ -955,13 +929,6 @@ const styles = StyleSheet.create({
     gap: 8,
   },
 cardTitle: { fontSize: 16, fontWeight: '700', color: theme.colors.text, flex: 1 },
-  trainingDayBadge: {
-    backgroundColor: palette.brand[600],
-    borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-  },
-  trainingDayBadgeText: { fontSize: 10, fontWeight: '800', color: palette.white, letterSpacing: 0.5 },
 
   setupPrompt: { alignItems: 'center', paddingVertical: 12 },
   setupPromptText: { fontSize: 14, color: palette.gray[300], textAlign: 'center', fontWeight: '600', marginBottom: 4 },
@@ -976,20 +943,20 @@ restDayText: { fontSize: 18, fontWeight: '700', color: palette.gray[300], margin
   regenText: { fontSize: 13, color: palette.gray[400], textAlign: 'center' },
 
   previewCard: {
-    backgroundColor: palette.gray[800],
-    borderRadius: 12,
+    backgroundColor: theme.glass.fill,
+    borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 4,
     alignSelf: 'stretch',
-    borderLeftWidth: 3,
-    borderLeftColor: palette.brand[500],
+    borderWidth: 1,
+    borderColor: theme.glass.border,
   },
   previewCardSpaced: { marginTop: 12 },
-  previewRow: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: palette.gray[700] },
+  previewRow: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: theme.glass.border },
   previewRowLast: { borderBottomWidth: 0 },
   previewExName: { fontSize: 14, fontWeight: '700', color: theme.colors.text },
   previewExDetail: { fontSize: 12, color: palette.brand[400], fontWeight: '600', marginTop: 2 },
-  previewCoachsCall: { paddingVertical: 10, borderTopWidth: 1, borderTopColor: palette.gray[700] },
+  previewCoachsCall: { paddingVertical: 10, borderTopWidth: 1, borderTopColor: theme.glass.border },
   previewCoachsCallLabel: { fontSize: 10, fontWeight: '700', color: palette.brand[400], letterSpacing: 1, textTransform: 'uppercase', marginBottom: 5 },
   previewCoachsCallText: { fontSize: 12, lineHeight: 18, color: palette.gray[300] },
 
@@ -1028,17 +995,18 @@ restDayText: { fontSize: 18, fontWeight: '700', color: palette.gray[300], margin
   stepRow: { flexDirection: 'row', alignItems: 'baseline', marginBottom: 10 },
   stepCount: { fontSize: 32, fontWeight: '900', color: theme.colors.text },
   stepGoal: { fontSize: 14, color: theme.colors.textSecondary, marginLeft: 4 },
-  stepBarBg: { height: 6, borderRadius: 3, backgroundColor: palette.gray[700], overflow: 'hidden', marginBottom: 6 },
+  stepBarBg: { height: 6, borderRadius: 3, backgroundColor: theme.glass.fillStrong, overflow: 'hidden', marginBottom: 6 },
   stepBarFill: { height: '100%', borderRadius: 3, backgroundColor: palette.brand[500] },
   stepPercent: { fontSize: 12, color: theme.colors.textSecondary },
 
   proposalCard: {
-    backgroundColor: palette.indigo[950],
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: palette.brand[700],
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   proposalHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 10 },
 proposalHeaderText: { flex: 1 },
@@ -1047,19 +1015,19 @@ proposalHeaderText: { flex: 1 },
   proposalReasoning: { fontSize: 13, color: palette.gray[300], lineHeight: 19, marginBottom: 14 },
   proposalActions: { flexDirection: 'row', gap: 10 },
   proposalBtn: { flex: 1, borderRadius: 10, paddingVertical: 12, alignItems: 'center' },
-  proposalBtnDecline: { backgroundColor: palette.gray[700] },
+  proposalBtnDecline: { backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border },
   proposalBtnAccept: { backgroundColor: palette.brand[600] },
   proposalBtnDeclineText: { fontSize: 13, fontWeight: '700', color: palette.gray[300] },
   proposalBtnAcceptText: { fontSize: 13, fontWeight: '700', color: palette.white },
 
   // Missed-session catch-up card
   catchUpCard: {
-    backgroundColor: theme.surfaceTint.warningDeep,
-    borderRadius: 16,
+    backgroundColor: alpha(palette.warning[500], 0.08),
+    borderRadius: theme.card.radius,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: palette.warning[700],
+    borderColor: alpha(palette.warning[400], 0.3),
   },
   catchUpLabel: { fontSize: 10, fontWeight: '800', color: palette.warning[400], letterSpacing: 1, marginBottom: 4 },
   catchUpTitle: { fontSize: 15, fontWeight: '700', color: palette.white, marginBottom: 4 },
@@ -1068,7 +1036,7 @@ proposalHeaderText: { flex: 1 },
   catchUpBtn: { flex: 1, borderRadius: 10, paddingVertical: 12, alignItems: 'center' },
   catchUpBtnPrimary: { backgroundColor: palette.brand[600] },
   catchUpBtnPrimaryText: { fontSize: 13, fontWeight: '700', color: palette.white },
-  catchUpBtnGhost: { backgroundColor: palette.gray[700] },
+  catchUpBtnGhost: { backgroundColor: theme.glass.fillStrong, borderWidth: 1, borderColor: theme.glass.border },
   catchUpBtnGhostText: { fontSize: 13, fontWeight: '700', color: palette.gray[300] },
 
   // Today's Recap card
@@ -1126,8 +1094,11 @@ proposalHeaderText: { flex: 1 },
   quickRow: { flexDirection: 'row', gap: 10, marginBottom: 32 },
   quickCard: {
     flex: 1,
-    backgroundColor: palette.gray[800],
-    borderRadius: 14,
+    backgroundColor: theme.glass.fill,
+    borderWidth: 1,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
+    borderRadius: theme.card.radius,
     paddingVertical: 16,
     alignItems: 'center',
     gap: 6,

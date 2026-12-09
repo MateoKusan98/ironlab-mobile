@@ -69,7 +69,7 @@ export async function scheduleRestTimerAlert(seconds: number): Promise<string | 
     const channelId = await ensureRestChannel();
     return await Notifications.scheduleNotificationAsync({
       content: {
-        title: 'Rest complete 💪',
+        title: 'Rest complete',
         body: 'Time for your next set.',
         sound: 'default',
         data: { type: REST_TIMER_TYPE },

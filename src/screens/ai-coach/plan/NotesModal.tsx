@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { palette } from '../../../theme';
 import { CoachNote } from '../../../services/ai-coach.service';
 import { fat } from './planSheet.styles';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 /**
  * Coach memory: notes the athlete asks the coach to remember.
@@ -36,7 +38,7 @@ export const NotesModal: React.FC<{
         <View style={fat.header}>
           <Text style={fat.title}>{t('coachMemory.title')}</Text>
           <TouchableOpacity style={fat.closeBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel={t('a11y.close')}>
-            <Text style={fat.closeText}>✕</Text>
+            <InlineIcon icon={X} style={fat.closeText} />
           </TouchableOpacity>
         </View>
         <ScrollView style={fat.scroll} contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
@@ -68,7 +70,7 @@ export const NotesModal: React.FC<{
                 <Text style={fat.noteDesc}>{n.description}</Text>
               </View>
               <TouchableOpacity style={fat.noteDelBtn} onPress={() => onDelete(n.id)} accessibilityRole="button" accessibilityLabel={t('coachMemory.deleteA11y', { note: n.description })}>
-                <Text style={fat.noteDelText}>✕</Text>
+                <InlineIcon icon={X} style={fat.noteDelText} />
               </TouchableOpacity>
             </View>
           ))}

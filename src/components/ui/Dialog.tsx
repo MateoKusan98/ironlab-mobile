@@ -12,6 +12,8 @@ import {
 import { theme, palette, alpha } from '../../theme';
 import i18n from '../../i18n';
 import { Button } from './Button';
+import { InlineIcon } from './InlineIcon';
+import { X } from 'phosphor-react-native';
 
 export interface DialogProps {
   visible: boolean;
@@ -61,7 +63,7 @@ export const Dialog: React.FC<DialogProps> = ({
                   accessibilityRole="button"
                   accessibilityLabel={i18n.t('common.close', { defaultValue: 'Close' })}
                 >
-                  <Text style={styles.closeIcon}>✕</Text>
+                  <InlineIcon icon={X} style={styles.closeIcon} />
                 </TouchableOpacity>
               </View>
 

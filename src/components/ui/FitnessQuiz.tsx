@@ -10,7 +10,7 @@ import {
   StyleProp,
   ViewStyle,
 } from 'react-native';
-import { CheckCircle, XCircle, Brain, Sparkle } from 'phosphor-react-native';
+import { CheckCircle, XCircle, Brain, Sparkle, Lightning } from 'phosphor-react-native';
 import { theme, palette } from '../../theme';
 import { Button } from './Button';
 import {
@@ -23,6 +23,7 @@ import {
 import { badgesService } from '../../services/badges.service';
 import { useRatedQuiz } from '../../hooks/useRatedQuiz';
 import { useQueryClient } from '@tanstack/react-query';
+import { IconText } from './InlineIcon';
 
 export interface FitnessQuizProps {
   /**
@@ -177,10 +178,10 @@ export const FitnessQuiz: React.FC<FitnessQuizProps> = ({
     const pct = Math.round((score / total) * 100);
     const { headline, color } =
       pct >= 80
-        ? { headline: 'Strong work! 💪', color: theme.colors.success }
+        ? { headline: 'Strong work!', color: theme.colors.success }
         : pct >= 50
-          ? { headline: 'Solid effort 👍', color: palette.brand[400] }
-          : { headline: 'Keep learning 📚', color: palette.brand[400] };
+          ? { headline: 'Solid effort', color: palette.brand[400] }
+          : { headline: 'Keep learning', color: palette.brand[400] };
 
     return (
       <View style={styles.resultsWrap}>
@@ -191,14 +192,14 @@ export const FitnessQuiz: React.FC<FitnessQuizProps> = ({
         </Text>
         <Text style={styles.resultsPct}>{pct}% correct</Text>
         {rated && (
-          <Text style={styles.resultsRating}>
-            ⚡ {rating} · {ratingTitle(rating)}
+          <IconText icon={Lightning} style={styles.resultsRating}>
+            {rating} · {ratingTitle(rating)}
             {runDelta.current !== 0 && (
               <Text style={{ color: runDelta.current > 0 ? theme.colors.success : theme.colors.error }}>
                 {'  '}({runDelta.current > 0 ? '+' : ''}{runDelta.current} this run)
               </Text>
             )}
-          </Text>
+          </IconText>
         )}
         <View style={styles.resultsButtons}>
           <Button label="Try again" variant="outline" color="brand" onPress={restart} isFullWidth />
@@ -226,7 +227,7 @@ export const FitnessQuiz: React.FC<FitnessQuizProps> = ({
         </View>
         {rated && (
           <View style={styles.ratingBadge}>
-            <Text style={styles.ratingValue}>⚡ {rating}</Text>
+            <IconText icon={Lightning} style={styles.ratingValue}>{rating}</IconText>
             <Text style={styles.ratingTitleText}>{ratingTitle(rating)}</Text>
           </View>
         )}
@@ -326,7 +327,7 @@ export const FitnessQuiz: React.FC<FitnessQuizProps> = ({
           {answered && (
             <View style={styles.explainBox}>
               <Text style={styles.explainLabel}>
-                {selected === question.correct ? 'Correct ✓' : 'Not quite'}
+                {selected === question.correct ? 'Correct' : 'Not quite'}
               </Text>
               <Text style={styles.explainText}>{question.explanation}</Text>
               {!!ratingNote && (

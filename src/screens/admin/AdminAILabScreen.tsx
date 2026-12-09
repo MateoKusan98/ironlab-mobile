@@ -21,6 +21,8 @@ import { palette, theme } from '../../theme';
 
 import { apiErrorMessage } from '../../utils/apiError';
 import { FormValue, FormValues, asStringList, asText } from '@shared';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 type RouteProps = RouteProp<RootStackParamList, 'AdminAILab'>;
 
 const PHASES = ['accumulation', 'intensification', 'peaking', 'deload'] as const;
@@ -154,7 +156,7 @@ function DebugModal({
         <View style={debug.header}>
           <Text style={debug.title}>Debug Prompt</Text>
           <TouchableOpacity onPress={onClose} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Close">
-            <Text style={debug.close}>✕</Text>
+            <InlineIcon icon={X} style={debug.close} />
           </TouchableOpacity>
         </View>
         <View style={debug.tabs}>
@@ -376,7 +378,7 @@ function ProfileEditModal({
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top', 'bottom']}>
         <View style={edit.header}>
           <TouchableOpacity onPress={onClose} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Close">
-            <Text style={edit.close}>✕</Text>
+            <InlineIcon icon={X} style={edit.close} />
           </TouchableOpacity>
           <Text style={edit.title}>Edit AI Profile</Text>
           <TouchableOpacity accessibilityRole="button" onPress={save} disabled={saving || loading}>
@@ -632,7 +634,7 @@ export const AdminAILabScreen: React.FC = () => {
           <View style={picker.header}>
             <Text style={picker.title}>Select User</Text>
             <TouchableOpacity onPress={() => setShowUserPicker(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Close">
-              <Text style={picker.close}>✕</Text>
+              <InlineIcon icon={X} style={picker.close} />
             </TouchableOpacity>
           </View>
           <View style={{ padding: 12 }}>

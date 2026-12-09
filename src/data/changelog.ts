@@ -7,8 +7,8 @@
  * user has seen, the first time they open a freshly-updated build.
  *
  * To ship release notes: bump `version` in app.json, then add an entry here
- * with the matching version string. Keep highlights short and benefit-focused;
- * lead each with an emoji for a bit of personality. Newest entry goes first.
+ * with the matching version string. Keep highlights short and benefit-focused,
+ * plain text (the app uses Phosphor icons, not emoji). Newest entry goes first.
  */
 export interface ChangelogEntry {
   /** Must match an app.json `expo.version` (e.g. "1.1.0"). */
@@ -27,16 +27,16 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: 'June 2026',
     title: 'Welcome to IronLab',
     highlights: [
-      '🏋️ Your AI coach builds and adapts a training plan around every session you log.',
-      '🍎 Track nutrition by scanning meals, barcodes, or logging manually.',
-      '🏅 Earn PRs and badges as you hit new milestones.',
+      'Your AI coach builds and adapts a training plan around every session you log.',
+      'Track nutrition by scanning meals, barcodes, or logging manually.',
+      'Earn PRs and badges as you hit new milestones.',
     ],
   },
   // Add the next release above this line, e.g.:
   // {
   //   version: '1.1.0',
   //   date: 'July 2026',
-  //   highlights: ['✨ ...'],
+  //   highlights: ['...'],
   // },
 ];
 

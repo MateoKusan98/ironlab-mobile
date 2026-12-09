@@ -7,6 +7,8 @@ import { RootStackParamList } from '../../../navigation/AppNavigator';
 import { theme, palette, alpha } from '../../../theme';
 import { aiCoachService, StrengthBlock, StrengthLift } from '../../../services/ai-coach.service';
 import { BlockSessionCard } from './BlockSessionCard';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 type Props = { navigation: NativeStackNavigationProp<RootStackParamList, 'StrengthBlock'> };
 
@@ -41,7 +43,7 @@ export const StrengthBlockScreen: React.FC<Props> = ({ navigation }) => {
           accessibilityRole="button"
           accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
         >
-          <Text style={s.close}>✕</Text>
+          <InlineIcon icon={X} style={s.close} />
         </TouchableOpacity>
       </View>
       {loading ? (

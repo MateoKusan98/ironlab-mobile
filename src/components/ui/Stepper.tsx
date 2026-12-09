@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { theme, palette } from '../../theme';
+import { InlineIcon } from './InlineIcon';
+import { Check } from 'phosphor-react-native';
 
 export interface StepItem {
   id: string;
@@ -51,7 +53,7 @@ export const Stepper: React.FC<StepperProps> = ({
                 ]}
               >
                 {isCompleted ? (
-                  <Text style={styles.checkIcon}>✓</Text>
+                  <InlineIcon icon={Check} style={styles.checkIcon} />
                 ) : (
                   <Text style={[styles.stepNumber, { color: isActive ? palette.white : palette.gray[400] }]}>
                     {index + 1}

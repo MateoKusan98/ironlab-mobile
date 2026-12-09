@@ -4,6 +4,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { theme, palette } from '../../../theme';
 import { FatigueStatus, FatigueLevel } from '../../../services/ai-coach.service';
 import { fat } from './planSheet.styles';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X, CircleIcon } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
 
 /**
  * The recovery status: the fatigue banner and the sheet behind it.
@@ -13,11 +16,11 @@ import { fat } from './planSheet.styles';
 
 // ─── Fatigue status (recovery) ────────────────────────────────────────────────
 
-const FATIGUE_META: Record<FatigueLevel, { color: string; bg: string; border: string; emoji: string; label: string }> = {
-  none:     { color: palette.success[400], bg: theme.surfaceTint.success, border: palette.success[800], emoji: '🟢', label: 'Recovered' },
-  mild:     { color: palette.lime[400], bg: theme.surfaceTint.lime, border: palette.lime[800], emoji: '🟢', label: 'Mostly fresh' },
-  elevated: { color: palette.warning[400], bg: theme.surfaceTint.warning, border: palette.warning[800], emoji: '🟡', label: 'Elevated fatigue' },
-  high:     { color: palette.error[400], bg: theme.surfaceTint.error, border: palette.error[800], emoji: '🔴', label: 'High fatigue' },
+const FATIGUE_META: Record<FatigueLevel, { color: string; bg: string; border: string; icon: Icon; label: string }> = {
+  none:     { color: palette.success[400], bg: theme.surfaceTint.success, border: palette.success[800], icon: CircleIcon, label: 'Recovered' },
+  mild:     { color: palette.lime[400], bg: theme.surfaceTint.lime, border: palette.lime[800], icon: CircleIcon, label: 'Mostly fresh' },
+  elevated: { color: palette.warning[400], bg: theme.surfaceTint.warning, border: palette.warning[800], icon: CircleIcon, label: 'Elevated fatigue' },
+  high:     { color: palette.error[400], bg: theme.surfaceTint.error, border: palette.error[800], icon: CircleIcon, label: 'High fatigue' },
 };
 
 export const FatigueBanner: React.FC<{ status: FatigueStatus; onPress: () => void }> = ({ status, onPress }) => {
@@ -32,7 +35,7 @@ export const FatigueBanner: React.FC<{ status: FatigueStatus; onPress: () => voi
   return (
     <TouchableOpacity accessibilityRole="button" style={[fat.banner, { backgroundColor: m.bg, borderBottomColor: m.border }]} onPress={onPress}>
       <View style={fat.bannerLeft}>
-        <Text style={fat.bannerEmoji}>{m.emoji}</Text>
+        <InlineIcon icon={m.icon} size={14} weight="fill" color={m.color} />
         <View style={{ flex: 1 }}>
           <Text style={[fat.bannerTitle, { color: m.color }]}>Recovery: {m.label}{status.dismissed ? ' (cleared)' : ''}</Text>
           <Text style={fat.bannerSub}>{sub}</Text>
@@ -60,12 +63,12 @@ export const FatigueModal: React.FC<{
         <View style={fat.header}>
           <Text style={fat.title}>Recovery status</Text>
           <TouchableOpacity style={fat.closeBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close">
-            <Text style={fat.closeText}>✕</Text>
+            <InlineIcon icon={X} style={fat.closeText} />
           </TouchableOpacity>
         </View>
         <ScrollView style={fat.scroll} contentContainerStyle={{ padding: 16 }}>
           <View style={[fat.levelCard, { borderColor: m.border, backgroundColor: m.bg }]}>
-            <Text style={fat.levelEmoji}>{m.emoji}</Text>
+            <InlineIcon icon={m.icon} size={18} weight="fill" color={m.color} />
             <Text style={[fat.levelLabel, { color: m.color }]}>{m.label}</Text>
             {status.dismissed && <Text style={fat.clearedTag}>You cleared this alarm — it'll recheck after your next workout.</Text>}
           </View>
@@ -90,7 +93,7 @@ export const FatigueModal: React.FC<{
           {status.recommendation && (
             <View style={[fat.recCard, status.recommendation.action === 'taper' && fat.recCardPeak]}>
               <Text style={fat.recLabel}>
-                {status.recommendation.action === 'taper' ? '🎯 Coach\'s recommendation' : 'Coach\'s recommendation'}
+                Coach's recommendation
               </Text>
               <Text style={fat.recHeadline}>{status.recommendation.headline}</Text>
               <Text style={fat.recDetail}>{status.recommendation.detail}</Text>

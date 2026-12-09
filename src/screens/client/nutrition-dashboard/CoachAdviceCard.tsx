@@ -30,10 +30,11 @@ export const CoachAdviceCard: React.FC = () => {
 
 const styles = StyleSheet.create({
   adviceCard: {
-    backgroundColor: theme.surfaceTint.info,
+    backgroundColor: theme.glass.fill,
     borderWidth: 1,
-    borderColor: palette.brand[700],
-    borderRadius: 16,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
+    borderRadius: theme.card.radius,
     padding: 16,
     marginHorizontal: 4,
     marginBottom: 24,

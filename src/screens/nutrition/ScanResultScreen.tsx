@@ -16,6 +16,10 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useAuthStore } from '../../stores/auth.store';
 
 import { Card } from '../../components/ui';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { X, Bone, Drop, Fire, HandFist, Lightning, Percent } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
+import { GlassIcon } from '../../components/ui/GlassIcon';
 const { width } = Dimensions.get('window');
 
 type LimbLength = 'long' | 'average' | 'short';
@@ -113,7 +117,7 @@ export const ScanResultScreen: React.FC = () => {
             accessibilityRole="button"
             accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
           >
-            <Text style={styles.closeText}>✕</Text>
+            <InlineIcon icon={X} style={styles.closeText} />
           </TouchableOpacity>
           <View style={styles.aiLogo}>
             <Text style={styles.plusIcon}>+</Text>
@@ -177,26 +181,26 @@ export const ScanResultScreen: React.FC = () => {
 
         {/* ── Metrics Grid ── */}
         <View style={styles.grid}>
-          <MetricCard icon="💧" value={`${analysis.bodyWaterPercentage}%`} label={t('scanResult.bodyWater')} accent={palette.info[400]} />
-          <MetricCard icon="💪" value={`${analysis.muscleMassKg} kg`} label={t('scanResult.muscleMass')} accent={palette.success[400]} />
-          <MetricCard icon="🦴" value={`${analysis.boneMassKg} kg`} label={t('scanResult.boneMass')} accent={palette.gray[300]} />
+          <MetricCard icon={Drop} value={`${analysis.bodyWaterPercentage}%`} label={t('scanResult.bodyWater')} accent={palette.info[400]} />
+          <MetricCard icon={HandFist} value={`${analysis.muscleMassKg} kg`} label={t('scanResult.muscleMass')} accent={palette.success[400]} />
+          <MetricCard icon={Bone} value={`${analysis.boneMassKg} kg`} label={t('scanResult.boneMass')} accent={palette.gray[300]} />
           <MetricCard
-            icon="🔶"
+            icon={Percent}
             value={`${analysis.visceralFatLevel}/12`}
             label={t('scanResult.visceralFat')}
             accent={visceralFatColor(analysis.visceralFatLevel)}
           />
-          <MetricCard icon="🔥" value={`${analysis.bmr.toLocaleString()}`} label={t('scanResult.bmr')} sub="kcal/day" accent={palette.brand[400]} />
+          <MetricCard icon={Fire} value={`${analysis.bmr.toLocaleString()}`} label={t('scanResult.bmr')} sub="kcal/day" accent={palette.brand[400]} />
           {analysis.metabolicAge != null ? (
             <MetricCard
-              icon="⚡"
+              icon={Lightning}
               value={`${analysis.metabolicAge}`}
               sub="yrs"
               label={t('scanResult.metabolicAge')}
               accent={analysis.metabolicAge <= (30) ? palette.success[400] : palette.warning[400]}
             />
           ) : (
-            <MetricCard icon="⚡" value="—" label={t('scanResult.metabolicAge')} accent={palette.gray[400]} />
+            <MetricCard icon={Lightning} value="—" label={t('scanResult.metabolicAge')} accent={palette.gray[400]} />
           )}
         </View>
 
@@ -295,14 +299,14 @@ export const ScanResultScreen: React.FC = () => {
 // ── Sub-components ───────────────────────────────────────────────────────────
 
 const MetricCard: React.FC<{
-  icon: string;
+  icon: Icon;
   value: string;
   label: string;
   sub?: string;
   accent: string;
 }> = ({ icon, value, label, sub, accent }) => (
   <Card background={CARD_BG} borderColor={CARD_BORDER} radius={16} padding={16} gap={4} style={metricStyles.cardBox}>
-    <Text style={metricStyles.icon}>{icon}</Text>
+    <View style={metricStyles.icon}><GlassIcon icon={icon} color={accent} size={36} /></View>
     <View style={metricStyles.valueRow}>
       <Text style={[metricStyles.value, { color: accent }]}>{value}</Text>
       {sub && <Text style={metricStyles.sub}>{sub}</Text>}
@@ -492,7 +496,7 @@ const styles = StyleSheet.create({
 
 const metricStyles = StyleSheet.create({
   cardBox: { width: (width - 50) / 2 },
-  icon: { fontSize: 22, marginBottom: 4 },
+  icon: { marginBottom: 8 },
   valueRow: { flexDirection: 'row', alignItems: 'baseline', gap: 3 },
   value: { fontSize: 22, fontWeight: 'bold' },
   sub: { fontSize: 12, color: TEXT_MUTED },

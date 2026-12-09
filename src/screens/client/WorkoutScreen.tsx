@@ -15,18 +15,12 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useAuthStore } from '../../stores/auth.store';
 import { UserAvatar } from '../../components/ui/UserAvatar';
 import { ScreenHeader } from '../../components/ui/ScreenHeader';
-import { Bell, PersonSimpleRun, Lightning, Robot, CalendarBlank, ChartBar, ArrowRight, Camera, Flask, Trophy } from 'phosphor-react-native';
+import { PersonSimpleRun, Lightning, Robot, CalendarBlank, ChartBar, ArrowRight, Camera, Flask, Trophy } from 'phosphor-react-native';
 import { UserRole } from '@shared';
 import { RecoveryWeekCard } from '../../components/ui/RecoveryWeekControl';
 import { MuscleVolumeCard } from '../../components/ui/MuscleVolumeCard';
 import { TechniqueCard } from '../../components/ui/TechniqueCard';
-
-// const CATEGORIES = [
-//   { id: '1', label: 'HIIT', Icon: Fire, color: theme.categoryTint.green, iconColor: palette.brand[500] },
-//   { id: '2', label: 'Strength', Icon: Barbell, color: palette.slate[800], iconColor: palette.info[300] },
-//   { id: '3', label: 'Cardio', Icon: PersonSimpleRun, color: theme.categoryTint.orange, iconColor: palette.brand[400] },
-//   { id: '4', label: 'Mobility', Icon: PersonSimpleBike, color: theme.categoryTint.rose, iconColor: palette.pink[300] },
-// ];
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
 
 export const WorkoutScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -35,10 +29,10 @@ export const WorkoutScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AmbientGlow />
       <ScreenHeader
         left={<UserAvatar user={user} size={36} />}
         title={t('nav.workouts')}
-        right={<TouchableOpacity style={styles.bellBtn} accessible={false}><Bell size={20} weight="bold" color={palette.zinc[400]} /></TouchableOpacity>}
       />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
 
@@ -184,12 +178,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 12,
   },
-  bellBtn: {
-    width: 40,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
@@ -222,35 +210,38 @@ const styles = StyleSheet.create({
   // Action banners
   startSessionBanner: {
     flexDirection: 'row',
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 18,
     alignItems: 'center',
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
     gap: 14,
   },
   cardioBanner: {
     flexDirection: 'row',
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 18,
     alignItems: 'center',
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
     gap: 14,
   },
   formCheckBanner: {
     flexDirection: 'row',
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 18,
     alignItems: 'center',
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
     gap: 14,
   },
   bannerIconWrap: {
@@ -268,12 +259,13 @@ const styles = StyleSheet.create({
   quickRow: { flexDirection: 'row', gap: 12 },
   quickCard: {
     flex: 1,
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     paddingVertical: 20,
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: theme.colors.cardElevated,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
     gap: 6,
   },
   quickIconWrap: {
@@ -290,8 +282,8 @@ const styles = StyleSheet.create({
 
   aiLabBanner: {
     flexDirection: 'row',
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 18,
     alignItems: 'center',
     marginBottom: 10,

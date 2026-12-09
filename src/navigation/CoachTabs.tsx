@@ -12,6 +12,7 @@ import { PlanReviewDetailScreen } from '../screens/coach/PlanReviewDetailScreen'
 import { ProfileScreen } from '../screens/client/ProfileScreen';
 import { theme } from '../theme';
 import { Users, UserCircle, ClipboardText } from 'phosphor-react-native';
+import { glassTabBarOptions } from './glassTabBar';
 
 export type CoachStackParamList = {
   Dashboard: undefined;
@@ -67,32 +68,12 @@ const ReviewStack: React.FC = () => (
   </Stack.Navigator>
 );
 
+const COACH_TAB_ICONS = { ClientsStack: Users, ReviewStack: ClipboardText, Profile: UserCircle };
+
 export const CoachTabs: React.FC = () => {
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarStyle: {
-          backgroundColor: theme.colors.card,
-          borderTopColor: theme.colors.border,
-          borderTopWidth: 1,
-          height: 88,
-          paddingBottom: 24,
-          paddingTop: 8,
-        },
-        tabBarActiveTintColor: theme.colors.primary,
-        tabBarInactiveTintColor: theme.colors.textTertiary,
-        tabBarLabelStyle: {
-          fontSize: theme.fontSize.xs,
-          fontWeight: theme.fontWeight.medium,
-        },
-        tabBarIcon: ({ color, focused }) => {
-          if (route.name === 'ClientsStack') return <Users size={24} color={color} weight={focused ? 'fill' : 'bold'} />;
-          if (route.name === 'ReviewStack') return <ClipboardText size={24} color={color} weight={focused ? 'fill' : 'bold'} />;
-          if (route.name === 'Profile') return <UserCircle size={24} color={color} weight={focused ? 'fill' : 'bold'} />;
-          return null;
-        },
-      })}
+      screenOptions={({ route }) => glassTabBarOptions(route.name, COACH_TAB_ICONS)}
     >
       <Tab.Screen
         name="ClientsStack"

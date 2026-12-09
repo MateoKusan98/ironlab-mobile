@@ -11,6 +11,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette, alpha } from '../../../theme';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { Warning, X } from 'phosphor-react-native';
 
 export interface SubstituteExerciseModalProps {
   /** The exercise being replaced, or null when the sheet is closed. */
@@ -106,7 +108,7 @@ export const SubstituteExerciseModal: React.FC<SubstituteExerciseModalProps> = (
               accessibilityRole="button"
               accessibilityLabel={t('common.close', { defaultValue: 'Close' })}
             >
-              <Text style={styles.close}>✕</Text>
+              <InlineIcon icon={X} style={styles.close} />
             </TouchableOpacity>
           </View>
 
@@ -117,7 +119,7 @@ export const SubstituteExerciseModal: React.FC<SubstituteExerciseModalProps> = (
 
           {isKeyLift && (
             <View style={styles.warning}>
-              <Text style={styles.warningIcon}>⚠️</Text>
+              <InlineIcon icon={Warning} style={styles.warningIcon} />
               <View style={styles.warningBody}>
                 <Text style={styles.warningTitle}>Key lift for today&apos;s program</Text>
                 <Text style={styles.warningText}>

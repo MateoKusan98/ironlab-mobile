@@ -16,6 +16,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { palette, alpha } from '../../theme';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { api } from '../../services/api';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
 const FRAME_W = SCREEN_W * 0.82;
@@ -158,7 +160,7 @@ export const BarcodeScanScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('a11y.close')}
         >
-          <Text style={styles.closeText}>✕</Text>
+          <InlineIcon icon={X} style={styles.closeText} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('barcode.title')}</Text>
         <View style={{ width: 40 }} />

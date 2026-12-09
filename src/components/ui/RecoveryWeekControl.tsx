@@ -12,12 +12,13 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { Lifebuoy, ArrowRight } from 'phosphor-react-native';
+import { Lifebuoy, ArrowRight, Check, Island, Target, X } from 'phosphor-react-native';
 import { theme, palette, alpha } from '../../theme';
 import { aiCoachService, RecoveryWeekStatus } from '../../services/ai-coach.service';
 
 import { Card } from '../../components/ui';
 import { apiErrorMessage } from '../../utils/apiError';
+import { InlineIcon, IconText } from './InlineIcon';
 
 type WindowMode = 'recovery' | 'vacation' | 'taper';
 
@@ -40,7 +41,7 @@ export const RecoveryModal: React.FC<{
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <SafeAreaView style={m.container}>
         <View style={m.header}>
-          <Text style={m.title}>🛟 {t('aiCoach.recovery.title')}</Text>
+          <IconText icon={Lifebuoy} style={m.title}>{t('aiCoach.recovery.title')}</IconText>
           <TouchableOpacity
             onPress={onClose}
             style={m.closeBtn}
@@ -48,7 +49,7 @@ export const RecoveryModal: React.FC<{
             accessibilityRole="button"
             accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
           >
-            <Text style={m.closeText}>✕</Text>
+            <InlineIcon icon={X} style={m.closeText} />
           </TouchableOpacity>
         </View>
 
@@ -61,11 +62,11 @@ export const RecoveryModal: React.FC<{
             onPress={() => setChoice('recovery')}
           >
             <View style={m.optionTop}>
-              <Text style={m.optionEmoji}>🛟</Text>
+              <InlineIcon icon={Lifebuoy} style={m.optionEmoji} />
               <Text style={[m.optionTitle, choice === 'recovery' && m.optionTitleActive]}>
                 {t('aiCoach.recovery.recoveryTitle')}
               </Text>
-              {choice === 'recovery' && <Text style={m.optionCheck}>✓</Text>}
+              {choice === 'recovery' && <InlineIcon icon={Check} style={m.optionCheck} />}
             </View>
             <Text style={m.optionDesc}>{t('aiCoach.recovery.recoveryDesc')}</Text>
           </TouchableOpacity>
@@ -76,11 +77,11 @@ export const RecoveryModal: React.FC<{
             onPress={() => setChoice('vacation')}
           >
             <View style={m.optionTop}>
-              <Text style={m.optionEmoji}>🏖️</Text>
+              <InlineIcon icon={Island} style={m.optionEmoji} />
               <Text style={[m.optionTitle, choice === 'vacation' && m.optionTitleActive]}>
                 {t('aiCoach.recovery.vacationTitle')}
               </Text>
-              {choice === 'vacation' && <Text style={m.optionCheck}>✓</Text>}
+              {choice === 'vacation' && <InlineIcon icon={Check} style={m.optionCheck} />}
             </View>
             <Text style={m.optionDesc}>{t('aiCoach.recovery.vacationDesc')}</Text>
           </TouchableOpacity>
@@ -91,11 +92,11 @@ export const RecoveryModal: React.FC<{
             onPress={() => setChoice('taper')}
           >
             <View style={m.optionTop}>
-              <Text style={m.optionEmoji}>🎯</Text>
+              <InlineIcon icon={Target} style={m.optionEmoji} />
               <Text style={[m.optionTitle, choice === 'taper' && m.optionTitleActive]}>
                 {t('aiCoach.recovery.taperTitle')}
               </Text>
-              {choice === 'taper' && <Text style={m.optionCheck}>✓</Text>}
+              {choice === 'taper' && <InlineIcon icon={Check} style={m.optionCheck} />}
             </View>
             <Text style={m.optionDesc}>{t('aiCoach.recovery.taperDesc')}</Text>
           </TouchableOpacity>
@@ -135,7 +136,7 @@ export const RecoveryBanner: React.FC<{
     ? t('aiCoach.recovery.resumeWeekSuffix', { week: status.resumeWeek })
     : '';
 
-  const emoji = isVacation ? '🏖️' : isTaper ? '🎯' : '🛟';
+  const bannerIcon = isVacation ? Island : isTaper ? Target : Lifebuoy;
   const title = isVacation ? t('aiCoach.recovery.bannerVacation')
     : isTaper ? t('aiCoach.recovery.bannerTaper')
     : t('aiCoach.recovery.bannerRecovery');
@@ -152,7 +153,7 @@ export const RecoveryBanner: React.FC<{
       accessibilityHint={t('aiCoach.recovery.end')}
     >
       <View style={b.left}>
-        <Text style={b.emoji}>{emoji}</Text>
+        <InlineIcon icon={bannerIcon} style={b.icon} weight="duotone" />
         <View style={{ flex: 1 }}>
           <Text style={[b.title, isTaper && b.titleTaper]}>{title}</Text>
           <Text style={b.sub}>{sub}</Text>
@@ -309,7 +310,7 @@ const b = StyleSheet.create({
   bannerTaper: { backgroundColor: palette.brand[950], borderColor: palette.brand[700] },
   titleTaper: { color: palette.brand[300] },
   left: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
-  emoji: { fontSize: 18 },
+  icon: { fontSize: 20, color: palette.brand[400] },
   title: { fontSize: 13, fontWeight: '700', color: palette.teal[300] },
   sub: { fontSize: 11, color: palette.gray[400], marginTop: 1 },
   end: { fontSize: 13, color: palette.gray[500], fontWeight: '600', marginLeft: 8 },

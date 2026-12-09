@@ -43,6 +43,9 @@ import { UserRole } from '@shared';
 import { apiErrorMessage } from '../../utils/apiError';
 import { LiftingUnitSection } from '../../units/LiftingUnitSection';
 import { localDateStr } from '../../utils/localDate';
+import { AmbientGlow } from '../../components/ui/AmbientGlow';
+import { ScreenHeader } from '../../components/ui/ScreenHeader';
+import { InlineIcon } from '../../components/ui/InlineIcon';
 const CREATINE_ENABLED_KEY = '@ironlab_creatine_enabled';
 
 const ROLE_LABELS: Record<string, string> = {
@@ -294,8 +297,9 @@ export const ProfileScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AmbientGlow />
+      <ScreenHeader title={t('profile.title')} />
       <KeyboardAwareScreen style={styles.scroll} contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{t('profile.title')}</Text>
 
         {/* Avatar */}
         <View style={styles.avatarContainer}>
@@ -311,7 +315,7 @@ export const ProfileScreen: React.FC = () => {
               {uploadingAvatar ? (
                 <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={styles.avatarEditIcon}>📷</Text>
+                <InlineIcon icon={Camera} style={styles.avatarEditIcon} />
               )}
             </View>
           </TouchableOpacity>
@@ -352,7 +356,7 @@ export const ProfileScreen: React.FC = () => {
                   </Text>
                 </>
               ) : (
-                <Text style={styles.rankSub}>Top rank reached 🔥</Text>
+                <Text style={styles.rankSub}>Top rank reached</Text>
               )}
             </View>
           </TouchableOpacity>
@@ -539,7 +543,7 @@ export const ProfileScreen: React.FC = () => {
                   style={[styles.langBtn, active && styles.langBtnActive]}
                   onPress={() => handleLanguageChange(lang.code)}
                 >
-                  <Text style={styles.langFlag}>{lang.flag}</Text>
+                  <Text style={[styles.langCode, active && styles.langCodeActive]}>{lang.code.toUpperCase()}</Text>
                   <Text style={[styles.langLabel, active && styles.langLabelActive]}>{lang.label}</Text>
                 </TouchableOpacity>
               );
@@ -869,12 +873,6 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   content: { paddingHorizontal: theme.spacing.md, paddingBottom: 40 },
 
-  title: {
-    fontSize: theme.fontSize.xxl,
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.text,
-    paddingVertical: theme.spacing.lg,
-  },
 
   avatarContainer: { alignItems: 'center', marginBottom: theme.spacing.xl },
   avatarWrapper: { position: 'relative', marginBottom: theme.spacing.md },
@@ -919,7 +917,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 16,
     backgroundColor: palette.gray[900],
-    borderRadius: 16,
+    borderRadius: theme.card.radius,
     borderWidth: 1,
     padding: 16,
     marginBottom: 16,
@@ -941,12 +939,13 @@ const styles = StyleSheet.create({
   rankSub: { fontSize: 11, color: palette.gray[400] },
 
   section: {
-    backgroundColor: theme.colors.card,
-    borderRadius: 16,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     padding: 18,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
   },
   sectionLabel: {
     fontSize: 11,
@@ -1036,10 +1035,11 @@ const styles = StyleSheet.create({
   saveBtnText: { fontSize: 14, fontWeight: '700', color: palette.white },
 
   menu: {
-    backgroundColor: theme.colors.card,
-    borderRadius: theme.borderRadius.lg,
+    backgroundColor: theme.glass.fill,
+    borderRadius: theme.card.radius,
     borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderColor: theme.glass.border,
+    borderTopColor: theme.glass.borderTop,
     overflow: 'hidden',
     marginBottom: 16,
   },
@@ -1110,7 +1110,8 @@ const styles = StyleSheet.create({
     backgroundColor: palette.brand[600],
     borderColor: palette.brand[500],
   },
-  langFlag: { fontSize: 16 },
+  langCode: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: palette.gray[500] },
+  langCodeActive: { color: palette.brand[400] },
   langLabel: { fontSize: 13, fontWeight: '600', color: palette.gray[300] },
   langLabelActive: { color: palette.white },
 

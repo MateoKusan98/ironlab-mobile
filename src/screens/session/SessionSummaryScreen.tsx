@@ -24,7 +24,7 @@ import { sessionService, WorkoutSession } from '../../services/session.service';
 import { projectSessionPoints } from '../../services/badges.service';
 import { aiCoachService, SessionDebrief } from '../../services/ai-coach.service';
 import { useBadgeCelebration } from '../../contexts/BadgeCelebrationContext';
-import { Moon, Minus, ThumbsUp, Fire, Lightning, Trophy, Check, Sparkle, Copy, ShareNetwork } from 'phosphor-react-native';
+import { Moon, Minus, ThumbsUp, Fire, Lightning, Trophy, Check, Sparkle, Copy, ShareNetwork, PencilSimple } from 'phosphor-react-native';
 import { LANGUAGES, LANGUAGE_LOCALES, safeLocaleDateString } from '../../i18n';
 import { ShareCardModal } from './share/ShareCardModal';
 import { isImageShareAvailable } from './share/viewShot';
@@ -32,6 +32,7 @@ import { isImageShareAvailable } from './share/viewShot';
 import { Card, SessionDebriefCard } from '../../components/ui';
 import { formatGain, formatWeight, loggedInUnit, unitLabel } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { IconText } from '../../components/ui/InlineIcon';
 type SummaryRouteProp = RouteProp<RootStackParamList, 'SessionSummary'>;
 
 // ── Post-workout debrief ────────────────────────────────────────────────────
@@ -296,7 +297,7 @@ export const SessionSummaryScreen: React.FC = () => {
             <Text style={styles.statValue}>
               {duration >= 60 ? `${Math.floor(duration / 60)}h ${duration % 60}m` : `${duration}m`}
             </Text>
-            <Text style={styles.statLabel}>{t('sessionSummary.duration').toUpperCase()} ✎</Text>
+            <IconText icon={PencilSimple} weight="bold" style={styles.statLabel}>{t('sessionSummary.duration').toUpperCase()}</IconText>
           </TouchableOpacity>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>{stats.totalSets}</Text>
@@ -363,7 +364,7 @@ export const SessionSummaryScreen: React.FC = () => {
                   <View style={styles.prRowRight}>
                     <Text style={styles.prValue}>{formatWeight(newE1rm, unit)}</Text>
                     <Text style={styles.prDelta}>
-                      {pr.prevE1rm ? `+${formatGain(newE1rm, pr.prevE1rm, unit)} from ${formatWeight(pr.prevE1rm, unit)}` : 'First ever! 🎉'}
+                      {pr.prevE1rm ? `+${formatGain(newE1rm, pr.prevE1rm, unit)} from ${formatWeight(pr.prevE1rm, unit)}` : 'First ever!'}
                     </Text>
                   </View>
                 </View>
@@ -384,7 +385,7 @@ export const SessionSummaryScreen: React.FC = () => {
                 <View style={styles.prRowRight}>
                   <Text style={styles.miniPrValue}>{formatWeight(pr.value, unit)}</Text>
                   <Text style={styles.miniPrDelta}>
-                    {pr.previous ? `+${formatGain(pr.value, pr.previous, unit)} from ${formatWeight(pr.previous, unit)}` : 'First ever! 🎉'}
+                    {pr.previous ? `+${formatGain(pr.value, pr.previous, unit)} from ${formatWeight(pr.previous, unit)}` : 'First ever!'}
                   </Text>
                 </View>
               </View>

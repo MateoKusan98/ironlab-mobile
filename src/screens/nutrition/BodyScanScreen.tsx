@@ -19,6 +19,8 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { api } from '../../services/api';
 
 import { appendFile } from '../../utils/upload';
+import { InlineIcon } from '../../components/ui/InlineIcon';
+import { Camera as CameraIcon, Drop, Heart, ImageSquare, TShirt, X } from 'phosphor-react-native';
 const { width, height } = Dimensions.get('window');
 
 export const BodyScanScreen: React.FC = () => {
@@ -159,7 +161,7 @@ export const BodyScanScreen: React.FC = () => {
               accessibilityRole="button"
               accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
             >
-              <Text style={styles.closeText}>✕</Text>
+              <InlineIcon icon={X} style={styles.closeText} />
             </TouchableOpacity>
             <TouchableOpacity
               accessibilityRole="button"
@@ -168,7 +170,7 @@ export const BodyScanScreen: React.FC = () => {
               disabled={countdown !== null || isAnalyzing}
             >
               <Text style={[styles.timerBtnText, timerDuration > 0 && styles.timerBtnTextActive]}>
-                {timerDuration === 0 ? `⏱ ${t('bodyScan.timerOff')}` : `⏱ ${timerDuration}s`}
+                {timerDuration === 0 ? t('bodyScan.timerOff') : `${timerDuration}s`}
               </Text>
             </TouchableOpacity>
           </View>
@@ -177,7 +179,7 @@ export const BodyScanScreen: React.FC = () => {
           <View style={styles.titleContainer}>
             <Text style={styles.titleText}>{t('bodyScan.scanTitle')}</Text>
             <View style={styles.clothingHint}>
-              <Text style={styles.clothingHintIcon}>👕</Text>
+              <InlineIcon icon={TShirt} style={styles.clothingHintIcon} />
               <Text style={styles.clothingHintText}>{t('bodyScan.clothingHint')}</Text>
             </View>
           </View>
@@ -221,7 +223,7 @@ export const BodyScanScreen: React.FC = () => {
                    <Text style={styles.captureBtnText}>
                      {countdown !== null ? `${countdown}…` : t('bodyScan.scanBody')}
                    </Text>
-                   <Text style={styles.captureIcon}>⚲</Text>
+                   <InlineIcon icon={CameraIcon} style={styles.captureIcon} />
                 </>
               )}
             </TouchableOpacity>
@@ -232,7 +234,7 @@ export const BodyScanScreen: React.FC = () => {
               onPress={pickFromGallery}
               disabled={isAnalyzing || countdown !== null}
             >
-              <Text style={styles.galleryIcon}>🖼️</Text>
+              <InlineIcon icon={ImageSquare} style={styles.galleryIcon} />
               <Text style={styles.galleryBtnText}>{t('bodyScan.uploadPhoto')}</Text>
             </TouchableOpacity>
           </View>
@@ -240,12 +242,12 @@ export const BodyScanScreen: React.FC = () => {
           {/* Vital Mocks (like in screenshot) */}
           <View style={styles.vitalsContainer}>
              <View style={styles.vitalCard}>
-                <Text style={styles.vitalIcon}>🩸</Text>
+                <InlineIcon icon={Drop} style={styles.vitalIcon} />
                 <Text style={styles.vitalValue}>128</Text>
                 <Text style={styles.vitalUnit}>mmHg</Text>
              </View>
              <View style={[styles.vitalCard, { right: 20 }]}>
-                <Text style={[styles.vitalIcon, { color: palette.info[500] }]}>💙</Text>
+                <InlineIcon icon={Heart} style={[styles.vitalIcon, { color: palette.info[500] }]} />
                 <Text style={styles.vitalValue}>72</Text>
                 <Text style={styles.vitalUnit}>bpm</Text>
              </View>

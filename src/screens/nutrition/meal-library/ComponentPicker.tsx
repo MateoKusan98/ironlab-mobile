@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { MealComponent, MealOption, optionLabel } from '@shared';
 import { AddOptionRow } from './AddOptionRow';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 
 interface Props {
   component: MealComponent;
@@ -66,7 +68,7 @@ export const ComponentPicker: React.FC<Props> = ({
                     accessibilityRole="button"
                     accessibilityLabel={t('myMeals.removeOptionA11y', { name: option.name })}
                   >
-                    <Text style={styles.remove}>✕</Text>
+                    <InlineIcon icon={X} style={styles.remove} />
                   </TouchableOpacity>
                 )}
               </View>

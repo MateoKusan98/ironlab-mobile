@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { theme, palette } from '../../theme';
+import { InlineIcon } from './InlineIcon';
+import { Check } from 'phosphor-react-native';
 
 export interface CheckboxProps {
   label?: string;
@@ -31,7 +33,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           checked ? styles.boxChecked : styles.boxUnchecked,
         ]}
       >
-        {checked && <Text style={styles.checkIcon}>✓</Text>}
+        {checked && <InlineIcon icon={Check} style={styles.checkIcon} />}
       </View>
 
       {label && (

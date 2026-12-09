@@ -36,6 +36,6 @@ describe('lock-screen workout card', () => {
   });
 
   it('tells the athlete to finish once every set is done', () => {
-    expect(lockScreenCard({ ...base, exercises: [squat(5)], restEndsAt: null }).title).toBe('All sets done 💪');
+    expect(lockScreenCard({ ...base, exercises: [squat(5)], restEndsAt: null }).title).toBe('All sets done');
   });
 });

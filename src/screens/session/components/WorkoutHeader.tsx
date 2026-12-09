@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { styles } from '../ActiveWorkoutScreen.styles';
+import { IconText } from '../../../components/ui/InlineIcon';
+import { Pause } from 'phosphor-react-native';
 
 export interface WorkoutHeaderProps {
   elapsedSeconds: number;
@@ -78,7 +80,7 @@ export const WorkoutHeader: React.FC<WorkoutHeaderProps> = ({
       {isPaused && (
         <View style={styles.pausedBanner}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.pausedTitle}>⏸ Timer paused</Text>
+            <IconText icon={Pause} weight="fill" style={styles.pausedTitle}>Timer paused</IconText>
             <Text style={styles.pausedText}>
               You were idle for a while, so we stopped the clock. The idle time isn't counted.
             </Text>

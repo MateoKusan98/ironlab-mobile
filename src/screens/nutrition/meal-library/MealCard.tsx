@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { MyMeal } from '@shared';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { ForkKnife, X } from 'phosphor-react-native';
 
 interface Props {
   meal: MyMeal;
@@ -25,7 +27,7 @@ export const MealCard: React.FC<Props> = ({ meal, onOpen, onDelete }) => {
         <Image source={{ uri: meal.image }} style={styles.image} />
       ) : (
         <View style={[styles.image, styles.imagePlaceholder]}>
-          <Text style={styles.imageEmoji}>🍽️</Text>
+          <InlineIcon icon={ForkKnife} style={styles.imageEmoji} />
         </View>
       )}
       <View style={styles.body}>
@@ -45,7 +47,7 @@ export const MealCard: React.FC<Props> = ({ meal, onOpen, onDelete }) => {
         accessibilityRole="button"
         accessibilityLabel={t('a11y.deleteMeal', { defaultValue: 'Delete meal' })}
       >
-        <Text style={styles.deleteText}>✕</Text>
+        <InlineIcon icon={X} style={styles.deleteText} />
       </TouchableOpacity>
     </TouchableOpacity>
   );

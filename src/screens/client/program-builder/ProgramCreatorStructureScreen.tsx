@@ -15,6 +15,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useProgramBuilderStore } from '../../../store/useProgramBuilderStore';
 
 import { RootStackParamList } from '../../../navigation/AppNavigator';
+import { InlineIcon } from '../../../components/ui/InlineIcon';
+import { X } from 'phosphor-react-native';
 export const ProgramCreatorStructureScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { draft, generateBlocks } = useProgramBuilderStore();
@@ -120,7 +122,7 @@ export const ProgramCreatorStructureScreen: React.FC = () => {
                             accessibilityRole="button"
                             accessibilityLabel={t('programBuilder.deleteBlockA11y', { n: index + 1 })}
                         >
-                            <Text style={styles.deleteIcon}>✕</Text>
+                            <InlineIcon icon={X} style={styles.deleteIcon} />
                         </TouchableOpacity>
                     </View>
                     

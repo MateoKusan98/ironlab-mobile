@@ -18,6 +18,10 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useTranslation } from 'react-i18next';
 import { theme, palette, alpha } from '../../theme';
 import { CoachPreferences } from '../../services/ai-coach.service';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
+import { Robot, Plant, Trophy, Star } from 'phosphor-react-native';
+import type { Icon } from 'phosphor-react-native';
+import { GlassIcon } from '../../components/ui/GlassIcon';
 
 const { width } = Dimensions.get('window');
 
@@ -33,9 +37,9 @@ type SetupMode = 'easy' | 'advanced';
 // path (a general get-in-shape program, no hypertrophy-vs-strength choice, no
 // 1RMs); Advanced Mode is the full questionnaire. Easy is recommended for
 // beginners and is the default.
-const MODE_OPTIONS: { value: SetupMode; titleKey: string; subKey: string; badgeKey?: string; icon: string }[] = [
-  { value: 'easy', titleKey: 'aiCoachSetup.easyModeTitle', subKey: 'aiCoachSetup.easyModeSub', badgeKey: 'aiCoachSetup.easyModeBadge', icon: '🌱' },
-  { value: 'advanced', titleKey: 'aiCoachSetup.advancedModeTitle', subKey: 'aiCoachSetup.advancedModeSub', icon: '🏆' },
+const MODE_OPTIONS: { value: SetupMode; titleKey: string; subKey: string; badgeKey?: string; icon: Icon }[] = [
+  { value: 'easy', titleKey: 'aiCoachSetup.easyModeTitle', subKey: 'aiCoachSetup.easyModeSub', badgeKey: 'aiCoachSetup.easyModeBadge', icon: Plant },
+  { value: 'advanced', titleKey: 'aiCoachSetup.advancedModeTitle', subKey: 'aiCoachSetup.advancedModeSub', icon: Trophy },
 ];
 
 const TIME_OPTIONS = [
@@ -328,7 +332,7 @@ export const AICoachSetupScreen: React.FC<Props> = ({ navigation }) => {
       </View>
 
       <View style={styles.logo}>
-        <Text style={styles.logoIcon}>✚</Text>
+        <InlineIcon icon={Robot} style={styles.logoIcon} />
       </View>
 
       {step === 0 && (
@@ -345,7 +349,7 @@ export const AICoachSetupScreen: React.FC<Props> = ({ navigation }) => {
                   onPress={() => setMode(opt.value)}
                 >
                   <View style={styles.modeTopRow}>
-                    <Text style={styles.optionIcon}>{opt.icon}</Text>
+                    <GlassIcon icon={opt.icon} size={44} />
                     <Text style={[styles.modeTitle, selected && styles.optionLabelSelected]}>
                       {t(opt.titleKey)}
                     </Text>
@@ -355,7 +359,7 @@ export const AICoachSetupScreen: React.FC<Props> = ({ navigation }) => {
                   </View>
                   {opt.badgeKey && (
                     <View style={styles.modeBadge}>
-                      <Text style={styles.modeBadgeText}>★ {t(opt.badgeKey)}</Text>
+                      <IconText icon={Star} style={styles.modeBadgeText}>{t(opt.badgeKey)}</IconText>
                     </View>
                   )}
                   <Text style={styles.modeSub}>{t(opt.subKey)}</Text>
@@ -483,7 +487,6 @@ const styles = StyleSheet.create({
     borderColor: palette.brand[600],
     backgroundColor: alpha(palette.brand[600], 0.08),
   },
-  optionIcon: { fontSize: 24 },
   optionLabel: { color: palette.white, fontSize: 15, fontWeight: '700', marginBottom: 4 },
   optionLabelSelected: { color: palette.brand[400] },
   optionSub: { color: palette.gray[500], fontSize: 12 },

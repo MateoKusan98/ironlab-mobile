@@ -79,7 +79,7 @@ export const MealHistory: React.FC<Props> = ({ foodLogs, selectedDate, today }) 
 const styles = StyleSheet.create({
   historyList: { gap: 12, marginBottom: 40 },
   historyItem: {
-    backgroundColor: theme.colors.card,
+    backgroundColor: theme.glass.fill,
     borderRadius: 20,
     padding: 16,
     flexDirection: 'row',
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: theme.colors.cardElevated,
+    backgroundColor: theme.glass.fillStrong,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,

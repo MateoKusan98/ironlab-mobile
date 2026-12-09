@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { palette } from '../../../theme';
 import { ExerciseCue } from '../../../services/exerciseCue.service';
 import { styles } from '../ActiveWorkoutScreen.styles';
+import { InlineIcon, IconText } from '../../../components/ui/InlineIcon';
+import { X, Lightbulb, VideoCamera } from 'phosphor-react-native';
 
 export interface ExerciseCueListProps {
   cues: ExerciseCue[];
@@ -34,9 +36,9 @@ export const ExerciseCueList: React.FC<ExerciseCueListProps> = ({
         return (
           <View key={c.id} style={styles.personalCueRow}>
             <View style={styles.personalCueBody}>
-              <Text style={styles.personalCueText}>
-                {fromFormCheck ? '🎥' : '💡'} {c.text}
-              </Text>
+              <IconText icon={fromFormCheck ? VideoCamera : Lightbulb} style={styles.personalCueText}>
+                {c.text}
+              </IconText>
               {fromFormCheck ? (
                 <Text style={styles.personalCueOrigin}>
                   {t('activeWorkout.cueFromFormCheck', { defaultValue: 'From your form check' })}
@@ -53,7 +55,7 @@ export const ExerciseCueList: React.FC<ExerciseCueListProps> = ({
                 accessibilityRole="button"
                 accessibilityLabel={t('activeWorkout.deleteCue', { defaultValue: 'Delete cue' })}
               >
-                <Text style={styles.personalCueDelete}>✕</Text>
+                <InlineIcon icon={X} style={styles.personalCueDelete} />
               </TouchableOpacity>
             )}
           </View>

@@ -19,6 +19,8 @@ import { IngredientList } from './manual-log/IngredientList';
 import { IngredientSearchPanel } from './manual-log/IngredientSearchPanel';
 import { PasteIngredientsModal } from './manual-log/PasteIngredientsModal';
 import { MacroInputs, MacroTotalsFields } from './manual-log/MacroTotalsFields';
+import { InlineIcon, IconText } from '../../components/ui/InlineIcon';
+import { ForkKnife, X, ClipboardText } from 'phosphor-react-native';
 
 const parseAmount = (text: string): number | null => {
   const n = Number(text.trim().replace(',', '.'));
@@ -129,7 +131,7 @@ export const ManualFoodLogScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('a11y.close', { defaultValue: 'Close' })}
         >
-          <Text style={styles.closeText}>✕</Text>
+          <InlineIcon icon={X} style={styles.closeText} />
         </TouchableOpacity>
       </View>
 
@@ -147,7 +149,7 @@ export const ManualFoodLogScreen: React.FC = () => {
             accessibilityRole="button"
             accessibilityLabel={t('a11y.pickFromGallery', { defaultValue: 'Choose from gallery' })}
           >
-            {mealImage ? <Image source={{ uri: mealImage }} style={styles.pickedImage} /> : <Text style={styles.dishIcon}>🍴</Text>}
+            {mealImage ? <Image source={{ uri: mealImage }} style={styles.pickedImage} /> : <InlineIcon icon={ForkKnife} style={styles.dishIcon} />}
           </TouchableOpacity>
         </View>
 
@@ -177,7 +179,7 @@ export const ManualFoodLogScreen: React.FC = () => {
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionLabel}>{t('manualFood.ingredients')}</Text>
             <TouchableOpacity accessibilityRole="button" style={styles.pasteBtn} onPress={() => setPasteVisible(true)}>
-              <Text style={styles.pasteBtnText}>{t('manualFood.pasteRecipe')}</Text>
+              <IconText icon={ClipboardText} style={styles.pasteBtnText}>{t('manualFood.pasteRecipe')}</IconText>
             </TouchableOpacity>
           </View>
           <IngredientList ingredients={ingredients} onRemove={(key) => setIngredients((prev) => prev.filter((i) => i.key !== key))} />
