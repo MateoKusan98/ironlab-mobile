@@ -5,6 +5,7 @@ import { theme, palette } from '../../../theme';
 import { GlassIcon } from '../../../components/ui/GlassIcon';
 
 interface Props {
+  kicker: string;
   title: string;
   cta: string;
   onPress: () => void;
@@ -15,10 +16,10 @@ interface Props {
  * surface on the screen meant to pull the eye. Replaced a solid orange slab
  * with a robot glyph clipped off its corner.
  */
-export const CoachHeroCard: React.FC<Props> = ({ title, cta, onPress }) => (
+export const CoachHeroCard: React.FC<Props> = ({ kicker, title, cta, onPress }) => (
   <TouchableOpacity accessibilityRole="button" accessibilityLabel={title} style={styles.card} onPress={onPress} activeOpacity={0.8}>
     <View style={styles.body}>
-      <Text style={styles.kicker}>M-7EO · Personal AI Trainer</Text>
+      <Text style={styles.kicker}>{kicker}</Text>
       <Text style={styles.title}>{title}</Text>
       <View style={styles.cta}>
         <Text style={styles.ctaText}>{cta}</Text>

@@ -52,12 +52,13 @@ export const WorkoutScreen: React.FC = () => {
             Jumping straight to StartSession from here hid all of that: no other
             entry point in the Workouts tab reaches AICoachPlan. */}
         <CoachHeroCard
+          kicker={t('workouts.coachKicker')}
           title={user?.isAICoachSetupComplete ? t('workouts.sessionReady') : t('workouts.getAI')}
-          cta={user?.isAICoachSetupComplete ? 'Open coach' : 'Get started'}
+          cta={user?.isAICoachSetupComplete ? t('workouts.openCoach') : t('workouts.getStarted')}
           onPress={() => user?.isAICoachSetupComplete ? navigation.navigate('AICoachPlan') : navigation.navigate('AICoachWelcome')}
         />
 
-        <Text style={styles.sectionTitle}>Start Training</Text>
+        <Text style={styles.sectionTitle}>{t('workouts.startTraining')}</Text>
         <ActionRow
           icon={Lightning}
           title={t('workouts.logSession')}
@@ -66,15 +67,15 @@ export const WorkoutScreen: React.FC = () => {
         />
         <ActionRow
           icon={PersonSimpleRun}
-          title="Log Cardio"
-          subtitle="Running, cycling, HIIT and more"
+          title={t('workouts.logCardio')}
+          subtitle={t('workouts.logCardioSub')}
           onPress={() => navigation.navigate('CardioLog')}
         />
         <ActionRow
           icon={Camera}
           color={palette.violet[400]}
-          title="Assess Form"
-          subtitle="AI analysis or IronLab coach review"
+          title={t('workouts.assessForm')}
+          subtitle={t('workouts.assessFormSub')}
           onPress={() => navigation.navigate('FormCheck')}
         />
 
@@ -82,7 +83,7 @@ export const WorkoutScreen: React.FC = () => {
         {user?.isAICoachSetupComplete && <RecoveryWeekCard />}
 
         {/* Section: Track Progress */}
-        <Text style={styles.sectionTitle}>Track Progress</Text>
+        <Text style={styles.sectionTitle}>{t('workouts.trackProgress')}</Text>
 
         {/* What the coach has actually been programming, per muscle. Renders itself away
             when there is no measured history, so a new athlete never sees an audit of
@@ -94,19 +95,19 @@ export const WorkoutScreen: React.FC = () => {
         {user?.isAICoachSetupComplete && <TechniqueCard />}
 
         <View style={styles.quickRow}>
-          <QuickTile icon={CalendarBlank} label={t('nav.history')} sub="Past sessions" onPress={() => navigation.navigate('WorkoutHistory')} />
-          <QuickTile icon={ChartBar} label={t('nav.stats')} sub="Volume trends" onPress={() => navigation.navigate('Stats')} />
-          <QuickTile icon={Trophy} label={t('nav.prs', { defaultValue: 'Records' })} sub="All-time bests" onPress={() => navigation.navigate('PRs')} />
+          <QuickTile icon={CalendarBlank} label={t('nav.history')} sub={t('workouts.pastSessions')} onPress={() => navigation.navigate('WorkoutHistory')} />
+          <QuickTile icon={ChartBar} label={t('nav.stats')} sub={t('workouts.volumeTrends')} onPress={() => navigation.navigate('Stats')} />
+          <QuickTile icon={Trophy} label={t('nav.prs', { defaultValue: 'Records' })} sub={t('workouts.allTimeBests')} onPress={() => navigation.navigate('PRs')} />
         </View>
 
         {(user?.role === UserRole.ROLE_ADMIN || user?.role === UserRole.ROLE_SUPER_ADMIN) && (
           <>
-            <Text style={styles.sectionTitle}>Admin</Text>
+            <Text style={styles.sectionTitle}>{t('workouts.admin')}</Text>
             <ActionRow
               icon={Flask}
               color={palette.violet[400]}
-              title="AI Coach Lab"
-              subtitle="Test & time-travel coach state for any user"
+              title={t('workouts.aiLab')}
+              subtitle={t('workouts.aiLabSub')}
               onPress={() => navigation.navigate('AdminAILab', {})}
             />
           </>

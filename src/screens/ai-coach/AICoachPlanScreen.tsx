@@ -187,7 +187,7 @@ export const AICoachPlanScreen: React.FC = () => {
       {/* Coach memory — free-form notes the athlete wants the coach to remember */}
       <HubRow
         icon={Brain}
-        label={`Coach memory${notes.length > 0 ? ` (${notes.length})` : ' — tell me what to remember'}`}
+        label={notes.length > 0 ? t('aiCoach.coachMemory', { count: notes.length }) : t('aiCoach.coachMemoryEmpty')}
         onPress={() => setNotesModalVisible(true)}
       />
 
