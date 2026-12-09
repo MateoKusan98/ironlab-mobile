@@ -45,18 +45,6 @@ export const styles = StyleSheet.create({
   cardSpacing: { marginBottom: 16 },
   cardLabel: { fontSize: 11, fontWeight: '700', color: palette.gray[400], letterSpacing: 1, marginBottom: 16 },
 
-  moodRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  moodBtn: {
-    alignItems: 'center',
-    flex: 1,
-    paddingVertical: 10,
-    borderRadius: 12,
-    marginHorizontal: 2,
-  },
-  moodBtnActive: { backgroundColor: palette.brand[600] + '33' },
-  moodEmoji: { fontSize: 26, marginBottom: 4 },
-  moodName: { fontSize: 10, color: palette.gray[400], fontWeight: '600' },
-  moodNameActive: { color: palette.brand[400] },
 
   energyValue: { fontSize: 22, fontWeight: '700', color: theme.colors.text, marginBottom: 14 },
   energyDots: { flexDirection: 'row', gap: 10 },

@@ -1,25 +1,15 @@
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Moon, Minus, ThumbsUp, Fire, Lightning } from 'phosphor-react-native';
 import { Card } from '../../../components/ui';
 import { palette } from '../../../theme';
+import { MoodPicker } from '../components/MoodPicker';
 import { ReadinessForm } from './useReadinessForm';
 import { styles } from './startSession.styles';
-
-const MOOD_VALUES = ['tired', 'neutral', 'good', 'great', 'elite'] as const;
-const MOOD_ICONS: Record<string, React.ReactElement> = {
-  tired:   <Moon size={24} weight="fill" color={palette.coolGray[500]} />,
-  neutral: <Minus size={24} weight="bold" color={palette.coolGray[400]} />,
-  good:    <ThumbsUp size={24} weight="fill" color={palette.brand[500]} />,
-  great:   <Fire size={24} weight="fill" color={palette.error[500]} />,
-  elite:   <Lightning size={24} weight="fill" color={palette.yellow[500]} />,
-};
 
 /** Step 1: how the athlete feels today — the inputs the workout is built from. */
 export const ReadinessStep: React.FC<{ form: ReadinessForm; submitting: boolean; onSubmit: () => void }> = ({ form, submitting, onSubmit }) => {
   const { t } = useTranslation();
-  const moods = MOOD_VALUES.map((v) => ({ icon: MOOD_ICONS[v], value: v, name: t(`session.moods.${v}`) }));
   const energyLabels = ['', t('session.energyLabels.1'), t('session.energyLabels.2'), t('session.energyLabels.3'), t('session.energyLabels.4'), t('session.energyLabels.5')];
 
   return (
@@ -27,19 +17,7 @@ export const ReadinessStep: React.FC<{ form: ReadinessForm; submitting: boolean;
       {/* Mood */}
       <Card padding={20} style={styles.cardSpacing}>
         <Text style={styles.cardLabel}>{t('session.howAreYouFeeling')}</Text>
-        <View style={styles.moodRow}>
-          {moods.map((m) => (
-            <TouchableOpacity
-              accessibilityRole="button"
-              key={m.value}
-              style={[styles.moodBtn, form.mood === m.value && styles.moodBtnActive]}
-              onPress={() => form.setMood(m.value)}
-            >
-              <View style={styles.moodEmoji}>{m.icon}</View>
-              <Text style={[styles.moodName, form.mood === m.value && styles.moodNameActive]}>{m.name}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+        <MoodPicker value={form.mood} onChange={form.setMood} />
       </Card>
 
       {/* Energy Level */}
