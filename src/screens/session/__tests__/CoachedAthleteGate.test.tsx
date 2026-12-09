@@ -49,6 +49,7 @@ jest.mock('../../../services/session.service', () => ({
 }));
 
 /* eslint-disable import/first */
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StartSessionScreen } from '../StartSessionScreen';
 /* eslint-enable import/first */
 
@@ -65,7 +66,13 @@ const approvedPlan = {
   regenerating: false, recoveryWeek: null, barLoading: null,
 };
 
-const open = () => render(<StartSessionScreen />);
+// The screen reads window insets (it is a full-screen modal); App.tsx provides them.
+const METRICS = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 47, left: 0, right: 0, bottom: 34 } };
+const open = () => render(
+  <SafeAreaProvider initialMetrics={METRICS}>
+    <StartSessionScreen />
+  </SafeAreaProvider>,
+);
 
 beforeEach(() => {
   jest.clearAllMocks();

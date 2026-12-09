@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { KeyboardAwareScreen } from '../../components/ui/KeyboardAwareScreen';
 import { FitnessQuiz } from '../../components/ui/FitnessQuiz';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -109,6 +109,12 @@ export const StartSessionScreen: React.FC = () => {
   const { t } = useTranslation();
   const { exName } = useExerciseName();
   const unit = useLiftingUnit();
+  // Insets from the root provider, not the native SafeAreaView: this screen is a
+  // full-screen modal, and SafeAreaView measures its own on-screen position while the
+  // modal is still sliding up. It read a top inset of 0 and drew the title under the
+  // Dynamic Island (seen in the simulator, 2026-12-09). Window insets do not move.
+  const insets = useSafeAreaInsets();
+  const safeRoot = [styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }];
   const locale = LANGUAGE_LOCALES[useSettingsStore((s) => s.language)] ?? 'en-US';
   const MOODS = MOOD_VALUES.map((v) => ({ icon: MOOD_ICONS[v], value: v, name: t(`session.moods.${v}`) }));
   const ENERGY_LABELS = ['', t('session.energyLabels.1'), t('session.energyLabels.2'), t('session.energyLabels.3'), t('session.energyLabels.4'), t('session.energyLabels.5')];
@@ -406,9 +412,9 @@ export const StartSessionScreen: React.FC = () => {
 
   if (initializing) {
     return (
-      <SafeAreaView style={styles.container}>
+      <View style={safeRoot}>
         <ActivityIndicator color={palette.brand[500]} style={{ flex: 1 }} />
-      </SafeAreaView>
+      </View>
     );
   }
 
@@ -416,7 +422,7 @@ export const StartSessionScreen: React.FC = () => {
   // instead of a bare spinner. Continue (revealed once ready) drops them into step 2.
   if (generating) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <View style={[styles.container, { paddingTop: insets.top }]}>
         <FitnessQuiz
           loading={!planReady}
           title={t('aiCoach.generating')}
@@ -427,7 +433,7 @@ export const StartSessionScreen: React.FC = () => {
             setStep(2);
           }}
         />
-      </SafeAreaView>
+      </View>
     );
   }
 
@@ -441,7 +447,7 @@ export const StartSessionScreen: React.FC = () => {
         })
       : null;
     return (
-      <SafeAreaView style={styles.container}>
+      <View style={safeRoot}>
         <View style={styles.header}>
           <Text style={styles.title}>{t('session.awaitingCoach.title')}</Text>
         </View>
@@ -453,7 +459,7 @@ export const StartSessionScreen: React.FC = () => {
             </Text>
           )}
         </View>
-      </SafeAreaView>
+      </View>
     );
   }
 
@@ -461,7 +467,7 @@ export const StartSessionScreen: React.FC = () => {
   const isTaperGate = fatigueGate?.recommendation?.action === 'taper';
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={safeRoot}>
       {/* Fixed header — outside ScrollView so it never scrolls away */}
       <View style={styles.header}>
         <Text style={styles.title}>{step === 1 ? t('session.readinessCheck') : t('session.todaysWorkout')}</Text>
@@ -738,7 +744,7 @@ export const StartSessionScreen: React.FC = () => {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </View>
   );
 };
 
