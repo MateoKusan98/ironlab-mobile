@@ -7,8 +7,7 @@ import { aiCoachService } from '../../../services/ai-coach.service';
 import { palette } from '../../../theme';
 import { cardStyles } from './profileCard.styles';
 import { ToggleRow } from './ToggleRow';
-
-const CREATINE_ENABLED_KEY = '@ironlab_creatine_enabled';
+import { CREATINE_ENABLED_KEY } from '../creatine/creatineStorage';
 
 /** Whether the coach reads food logs; optimistic, rolls back if the server refuses. */
 function useNutritionTracking() {
