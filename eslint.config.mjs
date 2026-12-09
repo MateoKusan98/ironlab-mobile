@@ -26,6 +26,17 @@ export default tseslint.config(
           message:
             'Raw hex colour. Use a token from src/theme (palette.* / theme.colors.* / theme.chart.* …), and add one there if it does not exist yet.',
         },
+        {
+          // `toISOString()` is the UTC date. Cutting a calendar day out of it put
+          // late meals, cardio and "today's" plan on yesterday between local
+          // midnight and 01:00/02:00, and saved a competition picked as "March"
+          // as 28 February (2026-12-09 audit: 14 call sites). A full timestamp is
+          // fine; a day is not.
+          selector:
+            "CallExpression[callee.property.name=/^(split|slice|substring)$/][callee.object.callee.property.name='toISOString']",
+          message:
+            'UTC calendar day. Use localDateStr() / isLocalToday() from src/utils/localDate for a local date.',
+        },
       ],
     },
   },

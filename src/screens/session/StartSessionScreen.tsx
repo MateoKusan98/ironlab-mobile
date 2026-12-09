@@ -31,6 +31,8 @@ import { LoadDerivation } from './components/LoadDerivation';
 import { apiErrorMessage } from '../../utils/apiError';
 import { formatWeight } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { localDateStr } from '../../utils/localDate';
+import { shouldRegeneratePlan } from './planFreshness';
 // Tracks which generated workout a readiness check was already submitted for.
 // Keyed per-user; value pins the plan's `generatedAt` so the readiness step is
 // skipped until a NEW workout is generated (e.g. after completing a session).
@@ -269,31 +271,14 @@ export const StartSessionScreen: React.FC = () => {
     setPlanLoading(false);
     setPlanReady(false);
     setGenerating(true);
-    const today = new Date().toISOString().split('T')[0];
 
     try {
       // Check if a plan was already generated today
       let result = await aiCoachService.getPlan();
-      const planFromToday = result.generatedAt ? result.generatedAt.startsWith(today) : false;
       const makeUp = route.params?.makeUp === true;
       const skipNext = route.params?.skipNext === true;
-      const trainAhead = route.params?.trainAhead === true;
 
-      // Regenerate when there's no plan for today, OR when making up a missed day,
-      // OR when skipping the upcoming slot to do the one after it, OR when training
-      // ahead after already completing today's session. In all three flag cases the
-      // existing plan targets the wrong (already-completed / natural next) day, so it
-      // must be replaced with one for the chosen slot — and the `planFromToday` guard
-      // must NOT suppress that (training twice in one calendar day is the case it
-      // otherwise mishandles: it re-serves the just-finished session).
-      // A coached athlete NEVER generates here. Their session came from the coach, and
-      // the `!planFromToday` branch below would otherwise regenerate over it every
-      // morning — a session approved at 20:00 last night has yesterday's generatedAt,
-      // so the freshness check reads it as stale and would silently replace the exact
-      // thing a human signed off. This is the gate the whole review flow exists for.
-      const coached = reviewStatus?.hasCoach === true;
-
-      if (!coached && (!planFromToday || makeUp || skipNext || trainAhead)) {
+      if (shouldRegeneratePlan({ generatedAt: result.generatedAt, coached: reviewStatus?.hasCoach === true, flags: route.params })) {
         // Generate fresh plan using today's readiness data
         await aiCoachService.generatePlan({
           mood,
@@ -353,13 +338,9 @@ export const StartSessionScreen: React.FC = () => {
     // or "I feel fine" before spending an AI generation.
     try {
       const existing = await aiCoachService.getPlan();
-      const today = new Date().toISOString().split('T')[0];
-      const planFromToday = existing.generatedAt ? existing.generatedAt.startsWith(today) : false;
       // Coached athletes never regenerate, so the fatigue gate has no generation to
       // guard — their coach saw the fatigue signals on the draft instead.
-      const coached = reviewStatus?.hasCoach === true;
-      const willRegenerate = !coached && (!planFromToday || route.params?.makeUp === true || route.params?.skipNext === true || route.params?.trainAhead === true);
-      if (willRegenerate) {
+      if (shouldRegeneratePlan({ generatedAt: existing.generatedAt, coached: reviewStatus?.hasCoach === true, flags: route.params })) {
         const gate = await aiCoachService.fatigueCheck().catch(() => null);
         if (gate?.requiresAck && gate.reasons.length && (gate.level === 'high' || gate.level === 'elevated')) {
           setPlanLoading(false);
@@ -377,7 +358,7 @@ export const StartSessionScreen: React.FC = () => {
   const doCreateSession = async () => {
     setLoading(true);
     try {
-      const today = new Date().toISOString().split('T')[0];
+      const today = localDateStr();
       const session = await sessionService.createSession({
         date: today,
         bodyweight: bodyweight ? parseFloat(bodyweight) : undefined,

@@ -6,6 +6,7 @@ import { RootStackParamList } from '../../../navigation/AppNavigator';
 import { aiCoachService, CoachNote, FatigueStatus, PrForecast, RecoveryWeekStatus } from '../../../services/ai-coach.service';
 import { REGEN_DATE_KEY } from './usePlanGeneration';
 import { ActiveInjury } from './useInjuries';
+import { localDateStr } from '../../../utils/localDate';
 
 /** Where the loaded plan state lands — the setters of the screen's other hooks. */
 export interface CoachPlanLoadTargets {
@@ -41,7 +42,7 @@ export function useCoachPlanLoad(to: CoachPlanLoadTargets): boolean {
       return;
     }
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateStr();
 
     // Check if manual regen was already used today
     AsyncStorage.getItem(REGEN_DATE_KEY).then((d) => {

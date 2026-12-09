@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
 import { aiCoachService } from '../../../services/ai-coach.service';
 import { apiErrorMessage, apiErrorStatus } from '../../../utils/apiError';
+import { localDateStr } from '../../../utils/localDate';
 
 export const REGEN_DATE_KEY = '@ironlab_regen_date';
 
@@ -42,7 +43,7 @@ export function usePlanGeneration() {
   }, [generating]);
 
   const handleGenerate = async (note?: string) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateStr();
     if (regenUsedToday) {
       Alert.alert(t('aiCoach.regenLimitTitle'), t('aiCoach.regenLimitMsg'));
       return;

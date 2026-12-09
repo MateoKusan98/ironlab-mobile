@@ -42,6 +42,7 @@ import { UserRole } from '@shared';
 
 import { apiErrorMessage } from '../../utils/apiError';
 import { LiftingUnitSection } from '../../units/LiftingUnitSection';
+import { localDateStr } from '../../utils/localDate';
 const CREATINE_ENABLED_KEY = '@ironlab_creatine_enabled';
 
 const ROLE_LABELS: Record<string, string> = {
@@ -189,7 +190,7 @@ export const ProfileScreen: React.FC = () => {
     setExporting(true);
     try {
       const text = await usersService.exportData();
-      const date = new Date().toISOString().split('T')[0];
+      const date = localDateStr();
       const name = (user?.name ?? 'user').replace(/\s+/g, '-').toLowerCase();
       const filename = `ironlab-export-${name}-${date}.txt`;
       const path = `${FileSystem.documentDirectory}${filename}`;

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { Trophy, ChartBar, Barbell } from 'phosphor-react-native';
+import { localDateStr, parseLocalDate } from '../../../utils/localDate';
 
 /**
  * The competition date: the sheet that sets it, the countdown banner, and the offseason banner shown instead.
@@ -46,7 +47,7 @@ export const CompDateModal: React.FC<{
   useEffect(() => {
     if (visible) {
       setType((currentType as 'meet' | 'pr_test') ?? 'meet');
-      setSelectedDate(currentDate ? new Date(currentDate) : null);
+      setSelectedDate(currentDate ? parseLocalDate(currentDate) : null);
     }
   }, [visible, currentDate, currentType]);
 
@@ -54,7 +55,7 @@ export const CompDateModal: React.FC<{
 
   const handleConfirm = () => {
     if (!selectedDate) return;
-    onSave(selectedDate.toISOString().split('T')[0], type);
+    onSave(localDateStr(selectedDate), type);
   };
 
   const weeksLeft = selectedDate
@@ -180,7 +181,7 @@ export const CompBanner: React.FC<{
 }> = ({ compDate, compType, onPress }) => {
   const weeksToComp = Math.ceil((new Date(compDate).getTime() - Date.now()) / (7 * 86_400_000));
   const label = compType === 'pr_test' ? 'PR Test' : 'Meet';
-  const dateStr = new Date(compDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const dateStr = parseLocalDate(compDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
   const urgency = weeksToComp <= 2 ? 'critical' : weeksToComp <= 6 ? 'high' : 'normal';
   const bg = urgency === 'critical' ? palette.error[900] : urgency === 'high' ? palette.brand[950] : palette.stone[900];

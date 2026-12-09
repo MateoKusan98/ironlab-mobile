@@ -26,6 +26,7 @@ import { formatNumber, formatVolume, formatWeight, loggedInUnit, unitLabel } fro
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { useOpenExerciseHistory } from './exercise-history/useOpenExerciseHistory';
 import { RpeCalculatorButton } from './rpe-calculator/RpeCalculatorButton';
+import { localDateStr } from '../../utils/localDate';
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 
@@ -332,7 +333,7 @@ const Heatmap: React.FC<{ data: AthleteStats['consistency']['heatmap'] }> = ({ d
   for (let i = 0; i < 364; i++) {
     const d = new Date(start);
     d.setDate(start.getDate() + i);
-    const key = d.toISOString().split('T')[0];
+    const key = localDateStr(d);
     const hit = byDate.get(key);
     days.push({ date: key, vol: hit?.volumeKg ?? 0, sessions: hit?.sessions ?? 0 });
   }

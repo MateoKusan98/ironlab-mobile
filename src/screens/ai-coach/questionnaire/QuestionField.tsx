@@ -6,6 +6,7 @@ import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-nativ
 import { palette, alpha } from '../../../theme';
 import { FormValue, FormValues, asNumber, asOptionalText, asStringList, asText, asTriState } from '@shared';
 import { DONT_KNOW, Option, Question, TFunction } from './questions';
+import { localDateStr, parseLocalDate } from '../../../utils/localDate';
 
 const SingleChoice = ({ options, value, onChange }: { options: Option[]; value: string; onChange: (v: string) => void }) => (
   <View style={q.optionList}>
@@ -146,7 +147,6 @@ const FocusSlider = ({ value, onChange, t }: { value: string; onChange: (v: stri
 const CD_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const CD_QUICK_WEEKS = [4, 8, 12, 16, 20, 24];
 const cdAddWeeks = (n: number): Date => new Date(Date.now() + n * 7 * 86_400_000);
-const cdToISO = (d: Date): string => d.toISOString().split('T')[0];
 
 const CompDateField = ({
   date,
@@ -159,7 +159,7 @@ const CompDateField = ({
   onChange: (date: string | null, type: 'meet' | 'pr_test' | null) => void;
   t: TFunction;
 }) => {
-  const selected = date ? new Date(date) : null;
+  const selected = date ? parseLocalDate(date) : null;
 
   const monthOptions: { label: string; date: Date }[] = [];
   const now = new Date();
@@ -211,7 +211,7 @@ const CompDateField = ({
                   accessibilityRole="button"
                   key={w}
                   style={[cd.quickBtn, active && cd.quickBtnActive]}
-                  onPress={() => onChange(cdToISO(d), type)}
+                  onPress={() => onChange(localDateStr(d), type)}
                 >
                   <Text style={[cd.quickWks, active && cd.quickTextActive]}>{w}wk</Text>
                   <Text style={[cd.quickMonth, active && cd.quickTextActive]}>{CD_MONTHS[d.getMonth()]}</Text>
@@ -231,7 +231,7 @@ const CompDateField = ({
                   accessibilityRole="button"
                   key={label}
                   style={[cd.monthChip, active && cd.monthChipActive]}
-                  onPress={() => onChange(cdToISO(d), type)}
+                  onPress={() => onChange(localDateStr(d), type)}
                 >
                   <Text style={[cd.monthText, active && cd.monthTextActive]}>{label}</Text>
                 </TouchableOpacity>

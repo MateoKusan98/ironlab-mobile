@@ -16,6 +16,7 @@ import {
   PersonSimpleRun, PersonSimpleWalk, Bicycle, ArrowsClockwise, Lightning,
   Stairs, PersonSimpleSwim, CheckCircle,
 } from 'phosphor-react-native';
+import { localDateStr } from '../../utils/localDate';
 
 const ACTIVITY_MET: Record<string, number> = {
   walking:     3.5,
@@ -72,7 +73,7 @@ const CARDIO_TYPE_ICONS = [
 
 export const CardioLogScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateStr();
   const user = useAuthStore((s) => s.user);
   const queryClient = useQueryClient();
 

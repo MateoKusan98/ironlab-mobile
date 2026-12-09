@@ -54,6 +54,7 @@ import {
 import { Card } from '../../components/ui';
 import { formatNumber, formatVolume, formatWeight, loggedInUnit } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { localDateStr } from '../../utils/localDate';
 const CREATINE_ENABLED_KEY = '@ironlab_creatine_enabled';
 const CREATINE_DATE_KEY = '@ironlab_creatine_date';
 const STEPS_DATE_KEY = '@ironlab_steps_date';
@@ -76,7 +77,7 @@ function useStepCounter() {
 
   useEffect(() => {
     let sub: ReturnType<typeof Pedometer.watchStepCount> | null = null;
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateStr();
     const init = async () => {
       try {
         const ok = await Pedometer.isAvailableAsync();
@@ -139,7 +140,7 @@ export const HomeScreen: React.FC = () => {
   const locale = LANGUAGE_LOCALES[useSettingsStore((s) => s.language)] ?? 'en-US';
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const user = useAuthStore((s) => s.user);
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateStr();
   const todayDayName = DAY_NAMES[new Date().getDay()];
 
   const { steps, available: stepsAvailable } = useStepCounter();

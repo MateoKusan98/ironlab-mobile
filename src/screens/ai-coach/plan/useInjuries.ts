@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { aiCoachService } from '../../../services/ai-coach.service';
 import { apiErrorStatus } from '../../../utils/apiError';
 import { PlanGeneration, REGEN_DATE_KEY } from './usePlanGeneration';
+import { localDateStr } from '../../../utils/localDate';
 
 export type ActiveInjury = { id: string; exerciseName: string | null; description: string };
 
@@ -29,14 +30,14 @@ export function useInjuries(gen: PlanGeneration) {
       const newPlan = await aiCoachService.generatePlan();
       setPlan(newPlan);
       setGeneratedAt(new Date().toISOString());
-      const today = new Date().toISOString().split('T')[0];
+      const today = localDateStr();
       await AsyncStorage.setItem(REGEN_DATE_KEY, today).catch(() => {});
       setRegenUsedToday(true);
       setPlanReady(true);
     } catch (err: unknown) {
       const status = apiErrorStatus(err);
       if (status === 429) {
-        const today = new Date().toISOString().split('T')[0];
+        const today = localDateStr();
         await AsyncStorage.setItem(REGEN_DATE_KEY, today).catch(() => {});
         setRegenUsedToday(true);
       }

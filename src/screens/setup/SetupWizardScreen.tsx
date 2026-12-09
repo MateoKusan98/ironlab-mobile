@@ -26,6 +26,7 @@ import { theme, palette, alpha } from '../../theme';
 import { useAuthStore } from '../../stores/auth.store';
 import { usersService } from '../../services/users.service';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
+import { ageOn } from './age';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 
@@ -467,7 +468,7 @@ export const SetupWizardScreen: React.FC = () => {
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginVertical: 20 }}>
             <Text style={{ fontSize: 18, color: palette.gray[400] }}>🎂 </Text>
             <Text style={{ color: palette.gray[400], fontSize: 16, fontWeight: '500' }}>
-              {t('setup.yearsOfAge', { age: 2024 - dob.year })}
+              {t('setup.yearsOfAge', { age: ageOn({ year: dob.year, month: months.indexOf(dob.month) + 1, day: dob.day }) })}
             </Text>
           </View>
           

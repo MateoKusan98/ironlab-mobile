@@ -16,6 +16,7 @@ import { useCreateWorkoutPlan } from '../../hooks/useWorkout';
 import { CreateWorkoutExerciseDto } from '@shared';
 import { theme } from '../../theme';
 import { useTranslation } from 'react-i18next';
+import { localDateStr } from '../../utils/localDate';
 
 type Route = RouteProp<CoachStackParamList, 'CreateWorkout'>;
 
@@ -34,7 +35,7 @@ export const CreateWorkoutScreen: React.FC = () => {
 
   const [title, setTitle] = useState('');
   const [scheduledDate, setScheduledDate] = useState(
-    new Date().toISOString().split('T')[0],
+    localDateStr(),
   );
   const [exercises, setExercises] = useState<ExerciseForm[]>([
     { exerciseName: '', sets: '3', reps: '10', targetWeight: '' },
