@@ -7,6 +7,8 @@ import {
   applySubstitution,
   buildFromPlan,
   clearDraft,
+  endLift,
+  hasSetsLeftOfLift,
   loadDraft,
   pruneOtherDrafts,
   reconcileDraft,
@@ -402,5 +404,60 @@ describe('a pound lifter meets the prescription they were shown (2026-10-07)', (
   it('leaves a kg lifter\'s prescription exactly as the engine computed it', () => {
     const [squat] = buildFromPlan([{ name: 'Back Squat', sets: 1, reps: 5, weight: 102.5, rpe: 8 }], []);
     expect(squat.sets[0]).toMatchObject({ weight: '102.5', targetWeight: 102.5 });
+  });
+});
+
+describe('a ceiling ends the whole lift, not one card of it (2026-12-14)', () => {
+  // Monday's squat: the benchmark is its own card (one set), the working sets the next.
+  const card = (name: string, order: number, done: boolean[], saved = done): Exercise => ({
+    name,
+    order,
+    isExpanded: true,
+    sets: done.map((isCompleted, k) => ({
+      uid: `${name}-${order}-${k}`,
+      setNumber: k + 1,
+      reps: '3',
+      weight: order === 0 ? '185' : '172.5',
+      rpe: isCompleted ? '8' : '',
+      isCompleted,
+      ...(saved[k] ? { id: `srv-${name}-${order}-${k}` } : {}),
+    })),
+  });
+  const monday = (): Exercise[] => [
+    card('Back Squat', 0, [true]),
+    card('Back Squat', 1, [false, false, false, false]),
+    card('Bench Press', 2, [false, false, false]),
+  ];
+
+  it('drops the 172.5 back-downs when the 185 benchmark passes its ceiling', () => {
+    const after = endLift(monday(), 0);
+    expect(after[0].sets).toHaveLength(1);
+    expect(after[1].sets).toHaveLength(0);
+  });
+
+  it('leaves other lifts alone', () => {
+    expect(endLift(monday(), 0)[2].sets).toHaveLength(3);
+  });
+
+  it('keeps sets already done or already on the server, renumbered', () => {
+    const ex = monday();
+    ex[1] = card('Back Squat', 1, [true, false, false], [true, true, false]);
+    const sets = endLift(ex, 1)[1].sets;
+    expect(sets.map((s) => s.setNumber)).toEqual([1, 2]);
+    expect(sets.map((s) => s.isCompleted)).toEqual([true, false]);
+  });
+
+  it('matches the lift by the server\'s name key, not exact spelling', () => {
+    const ex = monday();
+    ex[1] = { ...ex[1], name: 'back  squat ' };
+    expect(endLift(ex, 0)[1].sets).toHaveLength(0);
+  });
+
+  it('sees sets left on the next card after a finished benchmark card', () => {
+    expect(hasSetsLeftOfLift(monday(), 'Back Squat')).toBe(true);
+    const finished = monday().map((ex) => ex.name === 'Back Squat'
+      ? { ...ex, sets: ex.sets.map((s) => ({ ...s, isCompleted: true })) }
+      : ex);
+    expect(hasSetsLeftOfLift(finished, 'Back Squat')).toBe(false);
   });
 });

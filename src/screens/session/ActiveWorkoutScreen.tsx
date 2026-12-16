@@ -30,7 +30,7 @@ import { AddExerciseModal } from './components/AddExerciseModal';
 import { SubstituteExerciseModal } from './components/SubstituteExerciseModal';
 import { WorkoutHeader } from './components/WorkoutHeader';
 import { ExerciseCard } from './components/ExerciseCard';
-import { clearDraft } from './workoutState';
+import { clearDraft, hasSetsLeftOfLift } from './workoutState';
 import { COMMON_EXERCISES, KEY_EXERCISE_PATTERN } from './exerciseCatalog';
 import { getSubstitutes } from './substitutes';
 import { styles } from './ActiveWorkoutScreen.styles';
@@ -96,9 +96,10 @@ export const ActiveWorkoutScreen: React.FC = () => {
     sessionId, exercises, setExercises, removedSetIdsRef, unit,
     enabled: !resumeLoading,
     // A set that sat in the queue still gets its overshoot question — but only while the
-    // exercise has sets left for the answer to change.
+    // lift has sets left for the answer to change, on any of its cards: a benchmark card
+    // is done after its one set while the working sets wait on the next.
     onLateSave: ({ exIdx, ex, set }) => {
-      if (ex.sets.some((s) => !s.isCompleted)) maybeSuggestAdjustment(exIdx, ex, set);
+      if (hasSetsLeftOfLift(exercises, ex.name)) maybeSuggestAdjustment(exIdx, ex, set);
     },
   });
   const setEditing = useSetEditing({
