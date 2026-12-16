@@ -467,6 +467,38 @@ export function applySubstitution(
   };
 }
 
+/** A movement's identity across cards — the same key the backend reads its set log by. */
+const liftKey = (name: string) => name.toLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * One lift is often several cards: a benchmark, the working sets, back-downs — each its own
+ * row in the plan under the same name. Anything that acts on "the rest of this lift" has
+ * to read all of them, never just the card the set was logged on.
+ */
+export function hasSetsLeftOfLift(exercises: Exercise[], name: string): boolean {
+  const key = liftKey(name);
+  return exercises.some((ex) => liftKey(ex.name) === key && ex.sets.some((s) => !s.isCompleted));
+}
+
+/**
+ * The lift passed its RPE ceiling: drop every set of it not yet done, on every card of it.
+ *
+ * 2026-12-14: squat benchmark 185×2 @ RPE 8 against a ceiling of 7. The server answered
+ * end_lift, but accepting it only cleared the benchmark card — one set, already done —
+ * so the 172.5 back-downs on the next card stayed, and were done at RPE 8 and 9.
+ *
+ * Only rows that never reached the server go. One that did (un-completed after saving)
+ * stays rather than being resurrected on resume. The plan still records what was
+ * prescribed; the debrief reads the gap.
+ */
+export function endLift(exercises: Exercise[], exIdx: number): Exercise[] {
+  const key = liftKey(exercises[exIdx]?.name ?? '');
+  return exercises.map((ex) => liftKey(ex.name) !== key ? ex : {
+    ...ex,
+    sets: ex.sets.filter((s) => s.isCompleted || s.id || s.isSaving).map((s, k) => ({ ...s, setNumber: k + 1 })),
+  });
+}
+
 // How far over the prescribed RPE a set has to land before the app asks the coach whether
 // the remaining sets should come down. Mirrors MIN_RPE_OVERSHOOT on the backend.
 export const ADJUST_RPE_OVERSHOOT = 1;
