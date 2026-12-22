@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { EffortFeel, PRResult, SessionSet } from '../../services/session.service';
 import type { SubstituteTarget } from '../../services/ai-coach.service';
 import { LiftingUnit, convertTyped, deliveredPrescriptionKg, loggedInUnit, prescribedInUnit } from '../../units/weight';
+import { LoggedGroup, assignLoggedToPlan, groupLoggedSets, setsOf } from './loggedGroups';
 
 /**
  * The in-progress workout's state model, plus the local persistence that keeps it
@@ -229,17 +230,11 @@ export function buildFromPlan(
   serverSets: SessionSet[],
   unit: LiftingUnit = 'kg',
 ): Exercise[] {
-  const loggedByName = new Map<string, { order: number; sets: SessionSet[] }>();
-  for (const s of serverSets) {
-    const entry = loggedByName.get(s.exerciseName) ?? { order: s.exerciseOrder, sets: [] };
-    entry.sets.push(s);
-    loggedByName.set(s.exerciseName, entry);
-  }
+  const groups = groupLoggedSets(serverSets);
 
   // Renumber to a contiguous 1..N so a set removed earlier doesn't leave a gap
   // that confuses the display or a later add.
-  const mapLogged = (sets: SessionSet[]): LocalSet[] =>
-    [...sets].sort((a, b) => a.setNumber - b.setNumber).map((s, i) => fromServerSet(s, i + 1, unit));
+  const mapLogged = (sets: SessionSet[]): LocalSet[] => sets.map((s, i) => fromServerSet(s, i + 1, unit));
 
   // The technique self-report is stored on the exercise's first logged set that
   // carries one (see saveExerciseReview in the screen), so read it back the same way.
@@ -248,21 +243,17 @@ export function buildFromPlan(
     techniqueRating: sets.find((s) => s.techniqueRating != null)?.techniqueRating ?? undefined,
   });
 
-  if (!planned?.length) {
-    return Array.from(loggedByName.entries())
-      .sort((a, b) => a[1].order - b[1].order)
-      .map(([name, { order, sets }]) => ({
-        name,
-        order,
-        isExpanded: true,
-        sets: mapLogged(sets),
-        ...reviewOf(sets),
-      }));
-  }
+  const loggedCard = (group: LoggedGroup): Exercise => {
+    const sets = setsOf([group]);
+    return { name: group.name, order: group.order, isExpanded: true, sets: mapLogged(sets), ...reviewOf(sets) };
+  };
 
+  if (!planned?.length) return groups.map(loggedCard);
+
+  const { byPlanIndex, offPlan } = assignLoggedToPlan(planned, groups);
   const loaded: Exercise[] = planned.map((pe, order) => {
-    const logged = loggedByName.get(pe.name);
-    const loggedSets = logged ? mapLogged(logged.sets) : [];
+    const logged = setsOf(byPlanIndex[order]);
+    const loggedSets = mapLogged(logged);
     // Top the exercise back up to its prescribed set count with blank rows.
     const remaining: LocalSet[] = Array.from(
       { length: Math.max(0, pe.sets - loggedSets.length) },
@@ -285,16 +276,12 @@ export function buildFromPlan(
       cue: pe.cue,
       barLoaded: pe.barLoaded,
       sets: [...loggedSets, ...remaining],
-      ...(logged ? reviewOf(logged.sets) : {}),
+      ...(logged.length ? reviewOf(logged) : {}),
     };
   });
 
   // Anything logged that the plan doesn't know about was added mid-workout.
-  for (const [name, { order, sets }] of loggedByName) {
-    if (!planned.some((pe) => pe.name === name)) {
-      loaded.push({ name, order, isExpanded: true, sets: mapLogged(sets), ...reviewOf(sets) });
-    }
-  }
+  loaded.push(...offPlan.map(loggedCard));
   loaded.sort((a, b) => a.order - b.order);
   return loaded;
 }
@@ -355,7 +342,11 @@ export function reconcileDraft(draft: WorkoutDraft, serverSets: SessionSet[], un
   // is silently lost.
   const orphans = serverSets.filter((s) => !claimed.has(s.id) && !wasRemoved(s, removed));
   for (const s of orphans) {
-    const target = exercises.find((ex) => ex.name === s.exerciseName);
+    // Same position first: a day with the same lift twice (benchmark + back-offs) must
+    // not pile the back-offs onto the benchmark card.
+    const target =
+      (exercises[s.exerciseOrder]?.name === s.exerciseName ? exercises[s.exerciseOrder] : undefined) ??
+      exercises.find((ex) => ex.name === s.exerciseName);
     if (target) {
       target.sets = [...target.sets, fromServerSet(s, target.sets.length + 1, unit)];
     } else {
