@@ -2,6 +2,9 @@ import { api } from './api';
 import { SessionDebrief } from './ai-coach.service';
 
 import { RepPR } from '@shared';
+
+/** A light set's coarse rating (screens/session/quickRpe.ts); mirrors the backend's set_logs.effortFeel. */
+export type EffortFeel = 'easy' | 'planned';
 export interface PRResult {
   type: string;
   label: string;
@@ -25,6 +28,7 @@ export interface SessionSet {
   repsCompleted: number | null;
   weightUsed: number | null;
   rpe: number | null;
+  effortFeel?: EffortFeel | null;
   isCompleted: boolean;
   isPR: boolean;
   techniqueNotes: string | null;
@@ -93,6 +97,8 @@ export interface AddSetInput {
   repsCompleted?: number;
   weightUsed?: number;
   rpe?: number;
+  /** A light set's coarse rating; the server derives `rpe` from the target. */
+  effortFeel?: EffortFeel;
   isCompleted?: boolean;
   techniqueNotes?: string;
   techniqueRating?: number;

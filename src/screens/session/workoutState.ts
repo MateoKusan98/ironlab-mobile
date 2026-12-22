@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { PRResult, SessionSet } from '../../services/session.service';
+import type { EffortFeel, PRResult, SessionSet } from '../../services/session.service';
 import type { SubstituteTarget } from '../../services/ai-coach.service';
 import { LiftingUnit, convertTyped, deliveredPrescriptionKg, loggedInUnit, prescribedInUnit } from '../../units/weight';
 
@@ -37,6 +37,8 @@ export interface LocalSet {
   /** What the athlete reads and types — in their lifting unit, not necessarily kg. */
   weight: string;
   rpe: string;
+  /** Set when `rpe` came from a coarse light-set rating (quickRpe.ts); the server derives the number. */
+  effortFeel?: EffortFeel;
   // What the plan prescribed for this set — sent to the API so the coach can
   // compare prescribed-vs-actual RPE and drive progression. Undefined for sets
   // added manually mid-workout (no prescription).
@@ -208,6 +210,7 @@ const fromServerSet = (s: SessionSet, setNumber: number, unit: LiftingUnit): Loc
   reps: s.repsCompleted != null ? String(s.repsCompleted) : '',
   weight: s.weightUsed != null ? String(loggedInUnit(s.weightUsed, unit)) : '',
   rpe: s.rpe != null ? String(s.rpe) : '',
+  effortFeel: s.effortFeel ?? undefined,
   targetReps: s.targetReps ?? undefined,
   targetWeight: s.targetWeight ?? undefined,
   targetRpe: s.targetRpe ?? undefined,

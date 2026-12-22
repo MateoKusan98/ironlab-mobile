@@ -17,6 +17,7 @@ import { LoadAdjustCard } from './LoadAdjustCard';
 import { LastTimeLine } from './LastTimeLine';
 import { WarmupStrip } from './WarmupStrip';
 import { QuickRpeChips } from './QuickRpeChips';
+import type { QuickRating } from '../quickRpe';
 
 /** The handlers an exercise card needs, all addressed by this card's exercise index. */
 export interface ExerciseCardActions {
@@ -29,8 +30,8 @@ export interface ExerciseCardActions {
   maybePromptPrefill: (exIdx: number, setIdx: number, field: 'weight' | 'rpe') => void;
   handleRpeFocus: () => void;
   removeSet: (exIdx: number, setIdx: number) => void;
-  /** `rpe` is the one-tap path: rate and tick together (QuickRpeChips). */
-  completeSet: (exIdx: number, setIdx: number, rpe?: string) => void;
+  /** `rating` is the one-tap path: rate and tick together (QuickRpeChips). */
+  completeSet: (exIdx: number, setIdx: number, rating?: QuickRating) => void;
   uncompleteSet: (exIdx: number, setIdx: number) => void;
   addSet: (exIdx: number) => void;
   updateExerciseField: (exIdx: number, field: 'techniqueRating' | 'exerciseNotes', value: number | string) => void;
@@ -189,7 +190,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                   onUncomplete={() => actions.uncompleteSet(exIdx, setIdx)}
                 />
                 {showQuickRpe && setIdx === nextSetIdx && (
-                  <QuickRpeChips targetRpe={set.targetRpe} onLog={(rpe) => actions.completeSet(exIdx, setIdx, rpe)} />
+                  <QuickRpeChips targetRpe={set.targetRpe} onLog={(rating) => actions.completeSet(exIdx, setIdx, rating)} />
                 )}
               </React.Fragment>
             );

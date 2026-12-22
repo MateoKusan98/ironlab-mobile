@@ -1,3 +1,5 @@
+import type { EffortFeel } from '../../services/session.service';
+
 /**
  * The RPE choices offered as one-tap chips under the next set (QuickRpeChips).
  *
@@ -33,4 +35,39 @@ export function quickRpeOptions(targetRpe: number | undefined): number[] {
 /** "8", "8.5" — how the RPE box would show the same number. */
 export function formatRpe(rpe: number): string {
   return Number.isInteger(rpe) ? String(rpe) : rpe.toFixed(1);
+}
+
+/**
+ * Light sets are rated coarsely: "easy" / "as planned" / "hard → a number".
+ *
+ * Nobody can tell RPE 4 from 5 (Mateo, 2026-12-22: "I don't know if I have 5 or 6 more
+ * reps"), and the v2 block review moved the bar on half a point of exactly that guess. So a
+ * set prescribed at or under this RPE asks only what can be answered; "hard" still asks for
+ * a number, because near failure the number is real. Mirrors the backend's
+ * COARSE_RATING_MAX_TARGET_RPE (session/effort-feel.ts).
+ */
+export const COARSE_RATING_MAX_TARGET_RPE = 6;
+/** The numbers "hard" opens: the range where an athlete can tell one from the next. */
+export const HARD_RPE_CHIPS = [6, 7, 8, 9, 10];
+
+export type { EffortFeel };
+
+/** One tap's answer: the RPE to show and send, and the coarse label it came from, if any. */
+export interface QuickRating {
+  rpe: string;
+  effortFeel?: EffortFeel;
+}
+
+export function usesCoarseRating(targetRpe: number | undefined): targetRpe is number {
+  return targetRpe != null && Number.isFinite(targetRpe) && targetRpe <= COARSE_RATING_MAX_TARGET_RPE;
+}
+
+/**
+ * The number a coarse answer stands for — the SAME rule the server applies (it recomputes
+ * from the stored target and ignores this): "as planned" = the target, "easy" = one under.
+ * Shown locally so the set row and the in-session checks have a number to read.
+ */
+export function ratingForFeel(feel: EffortFeel, targetRpe: number): QuickRating {
+  const rpe = feel === 'planned' ? targetRpe : Math.max(1, targetRpe - 1);
+  return { rpe: formatRpe(rpe), effortFeel: feel };
 }

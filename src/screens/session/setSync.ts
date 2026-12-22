@@ -83,6 +83,7 @@ export async function writeSet(
     repsCompleted: num(set.reps, parseInt),
     weightUsed: typed != null && Number.isFinite(typed) ? toKg(typed, unit) : typed,
     rpe: num(set.rpe, parseFloat),
+    ...(set.effortFeel ? { effortFeel: set.effortFeel } : {}),
     isCompleted: set.isCompleted,
   };
   if (set.id) return sessionService.updateSet(set.id, values);
