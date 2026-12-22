@@ -20,8 +20,12 @@ jest.mock('../../../services/ai-coach.service', () => ({
     saveProfile: jest.fn(async () => {}),
     setCompetitionDate: jest.fn(async () => {}),
     clearCompetitionDate: jest.fn(async () => {}),
+    // null = not on strength engine v2.
+    getStrengthBlock: jest.fn(async () => null),
   },
 }));
+// eslint-disable-next-line import/first -- after jest.mock, like the imports above
+import { aiCoachService } from '../../../services/ai-coach.service';
 
 const navigation = {
   navigate: jest.fn(),
@@ -71,5 +75,17 @@ describe('AICoachSettingsScreen', () => {
     await waitFor(() => expect(r.getByText('Constraints')).toBeTruthy());
     fireEvent.changeText(r.getByPlaceholderText(/Search settings/), 'frequency');
     await waitFor(() => expect(r.getByText('Squat frequency preference')).toBeTruthy());
+  });
+
+  // 2026-12-22: v2 ignores these — his settings offered "Squat 2 / Bench 4" while his
+  // block had him squatting 3× and benching 5×, and an edit there changed nothing.
+  it('does not offer the big-3 frequency settings to an athlete on strength engine v2', async () => {
+    (aiCoachService.getStrengthBlock as jest.Mock).mockResolvedValueOnce({ template: 'prep', sessions: [] });
+    const r = await open();
+    await waitFor(() => expect(aiCoachService.getStrengthBlock).toHaveBeenCalled());
+    fireEvent.changeText(r.getByPlaceholderText(/Search settings/), 'frequency');
+    await waitFor(() => expect(r.queryByText('Squat frequency preference')).toBeNull());
+    expect(r.queryByText('Bench frequency preference')).toBeNull();
+    expect(r.queryByText('Deadlift frequency preference')).toBeNull();
   });
 });

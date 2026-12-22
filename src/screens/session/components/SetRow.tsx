@@ -10,9 +10,12 @@ import { LiftingUnit, formatGain, formatWeight } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
 import { LocalSet } from '../workoutState';
 import { styles } from '../ActiveWorkoutScreen.styles';
+import { BODYWEIGHT_LABEL, hasNoLoad } from '../bodyweight';
 
 export interface SetRowProps {
   set: LocalSet;
+  /** A bodyweight movement: an empty weight reads "BW", a number is load added to the body. */
+  bodyweight: boolean;
   /** Draw the plate stack under this row (the first row of each prescribed load). */
   showPlates: boolean;
   /** The prescribed load in the athlete's unit — the number the plate stack must agree with. */
@@ -33,11 +36,14 @@ export interface SetRowProps {
  * Split out of ActiveWorkoutScreen (2026-10-06, a move with no behaviour change).
  */
 export const SetRow: React.FC<SetRowProps> = ({
-  set, showPlates, barWeight, plateSet, onChangeField, onEndEditing, onRpeFocus, onRemove, onComplete, onUncomplete,
+  set, bodyweight, showPlates, barWeight, plateSet, onChangeField, onEndEditing, onRpeFocus, onRemove, onComplete, onUncomplete,
 }) => {
   const { t } = useTranslation();
   const unit = useLiftingUnit();
   const hasTruePR = !!set.prs?.some((p) => p.tier === 'pr');
+  // Only a DONE row swaps 0 for "BW": rewriting the field while it is typed in would
+  // swallow the 0 of "0.5".
+  const weightShown = bodyweight && set.isCompleted && hasNoLoad(set.weight) ? BODYWEIGHT_LABEL : set.weight;
   return (
     <View>
       <View style={[styles.setRow, set.isCompleted && styles.setRowDone, hasTruePR && styles.setRowPR]}>
@@ -47,11 +53,11 @@ export const SetRow: React.FC<SetRowProps> = ({
 
         <TextInput
           style={[styles.setInput, { flex: 1 }, set.isCompleted && styles.setInputDone]}
-          value={set.weight}
+          value={weightShown}
           onChangeText={(v) => onChangeField('weight', v)}
           onEndEditing={() => onEndEditing('weight')}
           keyboardType="decimal-pad"
-          placeholder="—"
+          placeholder={bodyweight ? BODYWEIGHT_LABEL : '—'}
           placeholderTextColor={palette.gray[600]}
           editable={!set.isCompleted}
         />

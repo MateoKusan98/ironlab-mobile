@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { CalendarDots } from 'phosphor-react-native';
 import { palette } from '../../../theme';
-import { aiCoachService } from '../../../services/ai-coach.service';
+import { useOnStrengthV2 } from './useOnStrengthV2';
 
 type Props = {
   onPress: () => void;
@@ -14,15 +14,7 @@ type Props = {
 /** "Your block" in the profile menu — rendered only for an athlete on strength engine v2. */
 export const StrengthBlockMenuItem: React.FC<Props> = ({ onPress, styles }) => {
   const { t } = useTranslation();
-  const [onV2, setOnV2] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    aiCoachService.getStrengthBlock()
-      .then((b) => { if (alive) setOnV2(b != null); })
-      .catch(() => {});
-    return () => { alive = false; };
-  }, []);
+  const onV2 = useOnStrengthV2();
 
   if (!onV2) return null;
   return (

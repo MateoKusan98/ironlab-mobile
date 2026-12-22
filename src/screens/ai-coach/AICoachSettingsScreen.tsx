@@ -19,6 +19,7 @@ import {
 } from './questionnaire/questions';
 import { QuestionField } from './questionnaire/QuestionField';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { useOnStrengthV2, V2_IGNORED_PROFILE_FIELDS } from './strength-block/useOnStrengthV2';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'AICoachSettings'>;
@@ -63,6 +64,7 @@ const sectionHaystack = (section: Section): string => norm(`${section.title} ${s
 export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
   const unit = useLiftingUnit();
+  const onV2 = useOnStrengthV2();
   const SECTIONS = useMemo(() => getSections(t, unit), [t, unit]);
 
   const [savedAnswers, setSavedAnswers] = useState<FormValues>({});
@@ -143,7 +145,9 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
   const results = useMemo(() => {
     const needle = norm(trimmedQuery);
     return SECTIONS.map((section) => {
-      const questions = visibleQuestions(section.questions, answers);
+      // A setting the engine ignores is not offered: editing it would change nothing.
+      const questions = visibleQuestions(section.questions, answers)
+        .filter((q) => !(onV2 && V2_IGNORED_PROFILE_FIELDS.has(String(q.id))));
       if (!searching) return { section, questions };
       const wholeSection = sectionHaystack(section).includes(needle);
       return {
@@ -151,7 +155,7 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
         questions: wholeSection ? questions : questions.filter((q) => questionHaystack(q).includes(needle)),
       };
     }).filter(({ questions }) => questions.length > 0);
-  }, [SECTIONS, answers, searching, trimmedQuery]);
+  }, [SECTIONS, answers, searching, trimmedQuery, onV2]);
 
   const handleSave = async () => {
     // A required answer can be edited, but not emptied — the coach programs off these,

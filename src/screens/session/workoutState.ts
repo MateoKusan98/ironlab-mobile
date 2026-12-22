@@ -106,6 +106,11 @@ export interface Exercise {
    * are never logged as sets — but kept on the exercise so the draft carries them.
    */
   warmupsDone?: number[];
+  /**
+   * The athlete answered "bodyweight" for this movement this session (see bodyweight.ts),
+   * so its sets stop asking about 0 kg. Movements known to be bodyweight never need it.
+   */
+  bodyweight?: boolean;
 }
 
 export interface PlannedExercise {
@@ -261,7 +266,9 @@ export function buildFromPlan(
         uid: nextSetUid(),
         setNumber: loggedSets.length + i + 1,
         reps: String(pe.reps),
-        weight: String(prescribedInUnit(pe.weight, unit)),
+        // No load prescribed ("work up and log it", or bodyweight) is an EMPTY field,
+        // never "0": a prefilled 0 was ticked as-is and logged as 0 kg (bodyweight.ts).
+        weight: pe.weight > 0 ? String(prescribedInUnit(pe.weight, unit)) : '',
         rpe: '',
         targetReps: pe.reps,
         targetWeight: deliveredPrescriptionKg(pe.weight, unit),
