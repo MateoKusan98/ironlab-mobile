@@ -209,6 +209,8 @@
     "workoutInProgress": "Workout In Progress",
     "resumeWorkout": "Resume Current",
     "endAndStart": "End & Start New",
+    "unfinishedWithSets": "Your last workout is still open with {{count}} logged sets. Finish it first so it counts toward your program.",
+    "finishItFirst": "Finish it",
     "couldNotStart": "Could not start session. Try again.",
     "fromYourCoach": "From your coach",
     "awaitingCoach": {

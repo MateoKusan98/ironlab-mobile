@@ -54,6 +54,7 @@ import {
 import { Card } from '../../components/ui';
 import { formatNumber, formatVolume, formatWeight, loggedInUnit } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { localDateStr } from '../../time/localDate';
 const CREATINE_ENABLED_KEY = '@ironlab_creatine_enabled';
 const CREATINE_DATE_KEY = '@ironlab_creatine_date';
 const STEPS_DATE_KEY = '@ironlab_steps_date';
@@ -76,7 +77,7 @@ function useStepCounter() {
 
   useEffect(() => {
     let sub: ReturnType<typeof Pedometer.watchStepCount> | null = null;
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateStr();
     const init = async () => {
       try {
         const ok = await Pedometer.isAvailableAsync();
@@ -139,7 +140,7 @@ export const HomeScreen: React.FC = () => {
   const locale = LANGUAGE_LOCALES[useSettingsStore((s) => s.language)] ?? 'en-US';
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const user = useAuthStore((s) => s.user);
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateStr();
   const todayDayName = DAY_NAMES[new Date().getDay()];
 
   const { steps, available: stepsAvailable } = useStepCounter();
@@ -159,6 +160,7 @@ export const HomeScreen: React.FC = () => {
     // makes it. Carried into the workout screen on the resume path, which never
     // passes through StartSession.
     barLoading: BarLoading | null;
+    generatedAt: string | null;
   } | null>(null);
   const [catchUpDismissed, setCatchUpDismissed] = useState(false);
   // Schedule-shift confirm sheet: 'early' = train on a rest day (pull next session
@@ -196,7 +198,7 @@ export const HomeScreen: React.FC = () => {
         aiCoachService.getCheckIn().catch(() => null),
         aiCoachService.getReviewStatus().catch(() => null),
       ]);
-      setPlanData(plan ? { nextSessionJson: plan.nextSessionJson, trainingDays: plan.trainingDays, planText: plan.plan, missedSession: plan.missedSession, catchUpRecommendation: plan.catchUpRecommendation, nextScheduledDay: plan.nextScheduledDay, skipAheadDay: plan.skipAheadDay, completedToday: plan.completedToday, regenerating: plan.regenerating, barLoading: plan.barLoading } : null);
+      setPlanData(plan ? { nextSessionJson: plan.nextSessionJson, trainingDays: plan.trainingDays, planText: plan.plan, missedSession: plan.missedSession, catchUpRecommendation: plan.catchUpRecommendation, nextScheduledDay: plan.nextScheduledDay, skipAheadDay: plan.skipAheadDay, completedToday: plan.completedToday, regenerating: plan.regenerating, barLoading: plan.barLoading, generatedAt: plan.generatedAt } : null);
       setActiveSessionId(active?.id ?? null);
       setProposal(pending);
       setTodaySummary(summary);
@@ -430,6 +432,7 @@ export const HomeScreen: React.FC = () => {
       navigation.navigate('ActiveWorkout', {
         sessionId: activeSessionId,
         plannedExercises: nextSession?.exercises ?? undefined,
+        planGeneratedAt: planData?.generatedAt ?? null,
         barLoading: planData?.barLoading ?? null,
       });
       return;

@@ -18,6 +18,7 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useCreateFoodLog } from '../../hooks/useNutrition';
 
 import { theme, palette, alpha } from '../../theme';
+import { localDateStr } from '../../time/localDate';
 const { width } = Dimensions.get('window');
 
 export const FoodDetailsScreen: React.FC = () => {
@@ -68,7 +69,7 @@ export const FoodDetailsScreen: React.FC = () => {
       formData.append('mealType', displayData.category.toUpperCase().includes('SNACK') ? 'SNACK' : 
                                   displayData.category.toUpperCase().includes('BREAKFAST') ? 'BREAKFAST' : 
                                   displayData.category.toUpperCase().includes('DINNER') ? 'DINNER' : 'LUNCH');
-      formData.append('date', new Date().toISOString().split('T')[0]);
+      formData.append('date', localDateStr());
       
       createFoodLog.mutate(formData, {
         onSuccess: () => {

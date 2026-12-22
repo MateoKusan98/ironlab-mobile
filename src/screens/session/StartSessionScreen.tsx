@@ -31,6 +31,8 @@ import { LoadDerivation } from './components/LoadDerivation';
 import { apiErrorMessage } from '../../utils/apiError';
 import { formatWeight } from '../../units/weight';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { localDateStr } from '../../time/localDate';
+import { loggedSetCount, minutesToLastSet } from './resumeRules';
 // Tracks which generated workout a readiness check was already submitted for.
 // Keyed per-user; value pins the plan's `generatedAt` so the readiness step is
 // skipped until a NEW workout is generated (e.g. after completing a session).
@@ -158,12 +160,15 @@ export const StartSessionScreen: React.FC = () => {
   // Carried into the workout screen so a prescribed load can be drawn as the stack
   // that makes it. Null/absent simply means no drawing.
   const [barLoading, setBarLoading] = useState<BarLoading | null>(null);
+  // When the loaded plan was generated: a resumed workout older than it is not its workout.
+  const [planGeneratedAt, setPlanGeneratedAt] = useState<string | null>(null);
   // Which plan row has its load derivation open. One at a time — this is a glance before
   // training, not a document.
   const [whyOpen, setWhyOpen] = useState<number | null>(null);
   const [errors, setErrors] = useState<{ sleep?: string; bodyweight?: string }>({});
 
   const applyPlanResult = (result: Awaited<ReturnType<typeof aiCoachService.getPlan>>) => {
+    setPlanGeneratedAt(result.generatedAt);
     if (result.nextSessionJson?.exercises?.length) {
       setPlannedExercises(result.nextSessionJson.exercises);
     } else if (result.plan) {
@@ -269,12 +274,13 @@ export const StartSessionScreen: React.FC = () => {
     setPlanLoading(false);
     setPlanReady(false);
     setGenerating(true);
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateStr();
 
     try {
       // Check if a plan was already generated today
       let result = await aiCoachService.getPlan();
-      const planFromToday = result.generatedAt ? result.generatedAt.startsWith(today) : false;
+      // generatedAt is a UTC instant; read it on the same local calendar as `today`.
+      const planFromToday = result.generatedAt ? localDateStr(new Date(result.generatedAt)) === today : false;
       const makeUp = route.params?.makeUp === true;
       const skipNext = route.params?.skipNext === true;
       const trainAhead = route.params?.trainAhead === true;
@@ -353,8 +359,9 @@ export const StartSessionScreen: React.FC = () => {
     // or "I feel fine" before spending an AI generation.
     try {
       const existing = await aiCoachService.getPlan();
-      const today = new Date().toISOString().split('T')[0];
-      const planFromToday = existing.generatedAt ? existing.generatedAt.startsWith(today) : false;
+      const today = localDateStr();
+      // generatedAt is a UTC instant; read it on the same local calendar as `today`.
+      const planFromToday = existing.generatedAt ? localDateStr(new Date(existing.generatedAt)) === today : false;
       // Coached athletes never regenerate, so the fatigue gate has no generation to
       // guard — their coach saw the fatigue signals on the draft instead.
       const coached = reviewStatus?.hasCoach === true;
@@ -377,7 +384,7 @@ export const StartSessionScreen: React.FC = () => {
   const doCreateSession = async () => {
     setLoading(true);
     try {
-      const today = new Date().toISOString().split('T')[0];
+      const today = localDateStr();
       const session = await sessionService.createSession({
         date: today,
         bodyweight: bodyweight ? parseFloat(bodyweight) : undefined,
@@ -397,31 +404,71 @@ export const StartSessionScreen: React.FC = () => {
     }
   };
 
+  /**
+   * Start, or deal with the workout that is still open first.
+   *
+   * 2026-12-22: the only way past an open workout was "End & Start New", which DELETED it
+   * — sets cascade with the session. Mateo finishes logging a workout a day or more later
+   * most weeks (nine sessions since October), so the natural tap the next day wiped the
+   * previous day's training. A workout with logged sets is now finished, never deleted:
+   * "Finish it" opens its summary, the same path as the Finish button, so the debrief runs
+   * and the next plan is generated from it before the new workout starts.
+   */
   const handleStart = async () => {
+    let active: Awaited<ReturnType<typeof sessionService.getActiveSession>> = null;
     try {
-      const active = await sessionService.getActiveSession();
-      if (active) {
-        Alert.alert(
-          t('session.workoutInProgress'),
-          'You have an unfinished workout. Starting a new one will end it.',
-          [
-            { text: t('session.resumeWorkout'), style: 'cancel', onPress: () => navigation.replace('ActiveWorkout', { sessionId: active.id, plannedExercises: plannedExercises.length ? plannedExercises : undefined, barLoading }) },
-            {
-              text: t('session.endAndStart'),
-              style: 'destructive',
-              onPress: async () => {
-                await sessionService.cancelSession(active.id).catch(() => { });
-                await doCreateSession();
-              },
-            },
-          ],
-        );
-        return;
-      }
+      active = await sessionService.getActiveSession();
     } catch {
       // No active session or network error — proceed normally
     }
-    await doCreateSession();
+    if (!active) {
+      await doCreateSession();
+      return;
+    }
+    const open = active;
+    const resume = {
+      text: t('session.resumeWorkout'),
+      style: 'cancel' as const,
+      onPress: () => navigation.replace('ActiveWorkout', {
+        sessionId: open.id,
+        plannedExercises: plannedExercises.length ? plannedExercises : undefined,
+        planGeneratedAt,
+        barLoading,
+      }),
+    };
+    const logged = loggedSetCount(open);
+    if (logged > 0) {
+      Alert.alert(
+        t('session.workoutInProgress'),
+        t('session.unfinishedWithSets', {
+          count: logged,
+          defaultValue: 'Your last workout is still open with {{count}} logged sets. Finish it first so it counts toward your program.',
+        }),
+        [
+          resume,
+          {
+            text: t('session.finishItFirst', { defaultValue: 'Finish it' }),
+            onPress: () => navigation.replace('SessionSummary', { sessionId: open.id, durationMinutes: minutesToLastSet(open) }),
+          },
+        ],
+      );
+      return;
+    }
+    Alert.alert(
+      t('session.workoutInProgress'),
+      'You have an unfinished workout. Starting a new one will end it.',
+      [
+        resume,
+        {
+          text: t('session.endAndStart'),
+          style: 'destructive',
+          onPress: async () => {
+            await sessionService.cancelSession(open.id).catch(() => { });
+            await doCreateSession();
+          },
+        },
+      ],
+    );
   };
 
   if (initializing) {

@@ -139,6 +139,8 @@
     "workoutInProgress": "Stërvitja në vazhdim",
     "resumeWorkout": "Vazhdo stërvitjen",
     "endAndStart": "Përfundo dhe fillo të re",
+    "unfinishedWithSets": "Stërvitja e fundit është ende e hapur me {{count}} seri të regjistruara. Përfundoje fillimisht që të llogaritet në programin tënd.",
+    "finishItFirst": "Përfundoje",
     "couldNotStart": "Nuk mund të startohej sesioni. Provo sërish."
   },
   "activeWorkout": {

@@ -139,6 +139,8 @@
     "workoutInProgress": "Trening v teku",
     "resumeWorkout": "Nadaljuj trening",
     "endAndStart": "Zaključi in začni novega",
+    "unfinishedWithSets": "Zadnji trening je še odprt z {{count}} vpisanimi serijami. Najprej ga zaključi, da se šteje v tvoj program.",
+    "finishItFirst": "Zaključi ga",
     "couldNotStart": "Treninga ni mogoče zagnati. Poskusi znova."
   },
   "activeWorkout": {
