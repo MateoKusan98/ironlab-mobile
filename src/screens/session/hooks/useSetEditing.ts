@@ -8,6 +8,7 @@ import { LiftingUnit, unitLabel } from '../../../units/weight';
 import * as haptics from '../../../haptics/haptics';
 import { useRestSecsFor } from './useRestSecsFor';
 import type { QuickRating } from '../quickRpe';
+import { asBodyweight, isBodyweight, needsWeightConfirm } from '../bodyweight';
 
 export interface SetEditingDeps {
   exercises: Exercise[];
@@ -148,7 +149,37 @@ export function useSetEditing(deps: SetEditingDeps) {
       Alert.alert('Empty set', 'Enter at least reps or weight before marking complete.');
       return;
     }
+    if (needsWeightConfirm(ex, set)) {
+      confirmNoWeight(exIdx, ex, set);
+      return;
+    }
+    await tick(exIdx, ex, isBodyweight(ex) ? asBodyweight(set) : set);
+  };
 
+  /**
+   * A loaded movement ticked with no weight. Asked rather than refused: the answer may
+   * be "bodyweight" for a movement the app does not know is one (a back extension, a
+   * Nordic curl), and that answer sticks for the rest of the movement's sets.
+   */
+  const confirmNoWeight = (exIdx: number, ex: Exercise, set: LocalSet) => {
+    Alert.alert(
+      `No weight on ${exName(ex.name)}`,
+      'Enter the weight you used, so your next session can be priced from it. Or log it as bodyweight.',
+      [
+        { text: 'Enter weight', style: 'cancel' },
+        {
+          text: 'Bodyweight',
+          onPress: () => {
+            setExercises((prev) => prev.map((e, i) => (i === exIdx ? { ...e, bodyweight: true } : e)));
+            void tick(exIdx, { ...ex, bodyweight: true }, asBodyweight(set));
+          },
+        },
+      ],
+    );
+  };
+
+  /** Tick a set that has passed every check, and save it behind the tick. */
+  const tick = async (exIdx: number, ex: Exercise, set: LocalSet) => {
     haptics.setDone();
     markActivity();
     startRest(restSecsFor(ex.name));

@@ -12,6 +12,7 @@ import { openTutorial } from '../exerciseCatalog';
 import { styles } from '../ActiveWorkoutScreen.styles';
 import { ExerciseCueList } from './ExerciseCueList';
 import { SetRow } from './SetRow';
+import { isBodyweight } from '../bodyweight';
 import { ExerciseReview } from './ExerciseReview';
 import { LoadAdjustCard } from './LoadAdjustCard';
 import { LastTimeLine } from './LastTimeLine';
@@ -179,6 +180,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               <React.Fragment key={set.uid}>
                 <SetRow
                   set={set}
+                  bodyweight={isBodyweight(ex)}
                   showPlates={showPlates}
                   barWeight={barWeight}
                   plateSet={plateSet}
