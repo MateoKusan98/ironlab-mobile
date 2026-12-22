@@ -91,6 +91,71 @@ describe('buildFromPlan', () => {
   });
 });
 
+// 2026-12-22 prod: Monday's v2 day had Back Squat 1×3 @170 (benchmark) then 5×3 @165,
+// and Bench 1×3 @115 then 5×3 @112.5. Resumed without a draft, both squat cards
+// showed all six squat sets under the same server ids; removing the "extra" five
+// from the benchmark card deleted the real back-off sets — ten sets lost.
+describe('buildFromPlan — the same lift twice in one day', () => {
+  const mondayPlan = [
+    { name: 'Back Squat', sets: 1, reps: 3, weight: 170, rpe: 5.5 },
+    { name: 'Back Squat', sets: 5, reps: 3, weight: 165, rpe: 4.5 },
+    { name: 'Bench Press', sets: 1, reps: 3, weight: 115, rpe: 5.5 },
+    { name: 'Bench Press', sets: 5, reps: 3, weight: 112.5, rpe: 4.5 },
+  ];
+  const mondaySets = (): SessionSet[] => [
+    serverSet({ exerciseOrder: 0, setNumber: 1, weightUsed: 170 }),
+    ...[1, 2, 3, 4, 5].map((setNumber) => serverSet({ exerciseOrder: 1, setNumber, weightUsed: 165 })),
+    serverSet({ exerciseName: 'Bench Press', exerciseOrder: 2, setNumber: 1, weightUsed: 115 }),
+    ...[1, 2, 3, 4, 5].map((setNumber) =>
+      serverSet({ exerciseName: 'Bench Press', exerciseOrder: 3, setNumber, weightUsed: 112.5 })),
+  ];
+
+  it('keeps the 170 benchmark and the five 165 back-offs on their own cards', () => {
+    const built = buildFromPlan(mondayPlan, mondaySets());
+    expect(built.map((e) => e.sets.map((s) => s.weight))).toEqual([
+      ['170'],
+      ['165', '165', '165', '165', '165'],
+      ['115'],
+      ['112.5', '112.5', '112.5', '112.5', '112.5'],
+    ]);
+  });
+
+  it('never shows one server set on two cards — a ✕ on one card cannot delete another card\'s set', () => {
+    const ids = buildFromPlan(mondayPlan, mondaySets()).flatMap((e) => e.sets.map((s) => s.id));
+    expect(ids).toHaveLength(12);
+    expect(new Set(ids).size).toBe(12);
+  });
+
+  it('tops the back-off card up when only the benchmark was logged', () => {
+    const built = buildFromPlan(mondayPlan, [serverSet({ exerciseOrder: 0, weightUsed: 170 })]);
+    expect(built[0].sets.map((s) => [s.weight, s.isCompleted])).toEqual([['170', true]]);
+    expect(built[1].sets).toHaveLength(5);
+    expect(built[1].sets.every((s) => !s.id && s.weight === '165')).toBe(true);
+  });
+
+  it('still finds a lift whose position shifted because an exercise was removed before it', () => {
+    const built = buildFromPlan(plan, [serverSet({ exerciseName: 'Bench Press', exerciseOrder: 0, weightUsed: 80 })]);
+    expect(built[0].sets.every((s) => !s.id)).toBe(true);
+    expect(built[1].sets[0]).toMatchObject({ weight: '80', isCompleted: true });
+  });
+
+  it('keeps the two cards apart with no plan to go by', () => {
+    const built = buildFromPlan(undefined, mondaySets());
+    expect(built.map((e) => [e.name, e.sets.length])).toEqual([
+      ['Back Squat', 1], ['Back Squat', 5], ['Bench Press', 1], ['Bench Press', 5],
+    ]);
+  });
+
+  it('re-attaches a back-off set the draft never saw to the back-off card', () => {
+    const exercises = buildFromPlan(mondayPlan, [serverSet({ exerciseOrder: 0, weightUsed: 170 })]);
+    const draft = draftOf(exercises);
+    const lateBackOff = serverSet({ exerciseOrder: 1, setNumber: 1, weightUsed: 165 });
+    const result = reconcileDraft(draft, [...exercises[0].sets.map((s) => serverSet({ id: s.id, exerciseOrder: 0, weightUsed: 170 })), lateBackOff]);
+    expect(result[0].sets.map((s) => s.id)).not.toContain(lateBackOff.id);
+    expect(result[1].sets.map((s) => s.id)).toContain(lateBackOff.id);
+  });
+});
+
 describe('reconcileDraft', () => {
   it('keeps an exercise the athlete removed from the plan', () => {
     const draft = draftOf(buildFromPlan(plan, []).filter((e) => e.name !== 'Bench Press'));
