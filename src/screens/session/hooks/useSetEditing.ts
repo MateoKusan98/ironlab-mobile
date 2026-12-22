@@ -7,6 +7,7 @@ import type { PushResult } from './useSetSync';
 import { LiftingUnit, unitLabel } from '../../../units/weight';
 import * as haptics from '../../../haptics/haptics';
 import { useRestSecsFor } from './useRestSecsFor';
+import type { QuickRating } from '../quickRpe';
 
 export interface SetEditingDeps {
   exercises: Exercise[];
@@ -65,7 +66,8 @@ export function useSetEditing(deps: SetEditingDeps) {
   };
 
   const updateSetField = (exIdx: number, setIdx: number, field: keyof LocalSet, value: string | boolean) => {
-    setSetState(exIdx, setIdx, { [field]: value });
+    // A number typed into the RPE box is a precise rating: it replaces any coarse one.
+    setSetState(exIdx, setIdx, field === 'rpe' ? { rpe: value as string, effortFeel: undefined } : { [field]: value });
   };
 
   // Merge a partial update into one set. Use this (not updateSetField) when
@@ -135,9 +137,9 @@ export function useSetEditing(deps: SetEditingDeps) {
    * would not have landed by the time this reads the set — the tick would save the
    * set without the rating the athlete just gave it.
    */
-  const completeSet = async (exIdx: number, setIdx: number, rpe?: string) => {
+  const completeSet = async (exIdx: number, setIdx: number, rating?: QuickRating) => {
     const ex = exercises[exIdx];
-    const set = rpe ? { ...ex.sets[setIdx], rpe } : ex.sets[setIdx];
+    const set = rating ? { ...ex.sets[setIdx], rpe: rating.rpe, effortFeel: rating.effortFeel } : ex.sets[setIdx];
     // Ignore taps while a save is already in flight — otherwise a double-tap can
     // start a second save (or an un-complete) before the first has returned an id,
     // leaving the server and the UI out of sync.
