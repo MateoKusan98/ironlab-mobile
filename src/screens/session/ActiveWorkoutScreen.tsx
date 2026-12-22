@@ -64,14 +64,14 @@ export const ActiveWorkoutScreen: React.FC = () => {
   const { exName } = useExerciseName();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<ActiveWorkoutRouteProp>();
-  const { sessionId, plannedExercises, barLoading } = route.params;
+  const { sessionId, plannedExercises, planGeneratedAt, barLoading } = route.params;
   const unit = useLiftingUnit();
 
   const { elapsedSeconds, isPaused, resume: resumeTimer, markActivity, syncStart } = useWorkoutTimer();
   const { restSecs, restEndsAt, startRest, stopRest, adjustRest } = useRestTimer(sessionId);
   const {
     exercises, setExercises, resumeLoading, removedSetIdsRef, sentReviewsRef, resetToPlan,
-  } = useWorkoutSession(sessionId, plannedExercises, syncStart, unit);
+  } = useWorkoutSession(sessionId, { exercises: plannedExercises, generatedAt: planGeneratedAt }, syncStart, unit);
 
   // The exercise the athlete is about to do — the first with an incomplete set.
   // Drives which saved cue gets reminded.

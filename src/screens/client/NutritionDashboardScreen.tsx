@@ -20,6 +20,7 @@ import { useFoodLogs, useNutritionSummary, useNutritionCalendar } from '../../ho
 import { aiCoachService } from '../../services/ai-coach.service';
 import { NutritionSetupWizard } from '../setup/NutritionSetupWizard';
 import { Leaf, Coins, Robot, Fire, Trophy, Lightning, Flame, ForkKnife } from 'phosphor-react-native';
+import { localDateStr } from '../../time/localDate';
 
 
 const timeFilters = ['1d', '1w', '1m', '1y', 'All Time'];
@@ -41,7 +42,7 @@ export const NutritionDashboardScreen: React.FC = () => {
       .catch(() => {});
   }, []);
   
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateStr();
   const [selectedDate, setSelectedDate] = useState(today);
   const [calendarMonth, setCalendarMonth] = useState(() => {
     const now = new Date();

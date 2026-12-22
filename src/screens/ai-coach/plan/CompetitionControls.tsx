@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { theme, palette } from '../../../theme';
 import { Trophy, ChartBar, Barbell } from 'phosphor-react-native';
+import { localDateStr } from '../../../time/localDate';
 
 /**
  * The competition date: the sheet that sets it, the countdown banner, and the offseason banner shown instead.
@@ -54,7 +55,7 @@ export const CompDateModal: React.FC<{
 
   const handleConfirm = () => {
     if (!selectedDate) return;
-    onSave(selectedDate.toISOString().split('T')[0], type);
+    onSave(localDateStr(selectedDate), type);
   };
 
   const weeksLeft = selectedDate

@@ -31,6 +31,7 @@ import {
 
 import { appendFile } from '../../utils/upload';
 import { IngredientSearchResult } from '@shared';
+import { localDateStr } from '../../time/localDate';
 interface SelectedIngredient {
   id: string;
   name: string;
@@ -221,7 +222,7 @@ export const ManualFoodLogScreen: React.FC = () => {
     formData.append('fat', fat);
     formData.append('mealType', category);
     formData.append('notes', description);
-    formData.append('date', new Date().toISOString().split('T')[0]);
+    formData.append('date', localDateStr());
     formData.append('saveAsRecipe', String(saveAsRecipe));
 
     if (mealImage) {

@@ -15,6 +15,7 @@ import {
   saveDraft,
   unresolvedDeletions,
 } from '../workoutState';
+import { planFitsSession } from '../resumeRules';
 
 // Long enough that typing a set doesn't write on every keystroke, short enough
 // that backgrounding the app right after an edit still captures it.
@@ -30,12 +31,19 @@ const REVIEW_SAVE_DEBOUNCE_MS = 1200;
  *
  * Split out of ActiveWorkoutScreen (2026-10-06, a move with no behaviour change).
  */
+export interface LaunchPlan {
+  exercises: PlannedExercise[] | undefined;
+  /** When that plan was generated; a plan newer than the workout is not its plan (resumeRules). */
+  generatedAt?: string | null;
+}
+
 export function useWorkoutSession(
   sessionId: string,
-  plannedExercises: PlannedExercise[] | undefined,
+  plan: LaunchPlan,
   syncStart: (startedAtMs: number) => void,
   unit: LiftingUnit,
 ) {
+  const plannedExercises = plan.exercises;
   const { t } = useTranslation();
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [resumeLoading, setResumeLoading] = useState(true);
@@ -80,7 +88,8 @@ export function useWorkoutSession(
           }
           setExercises(reconcileDraft(draft, serverSets, unit));
         } else {
-          setExercises(buildFromPlan(plannedExercises, serverSets, unit));
+          const fits = planFitsSession(plan.generatedAt, session.startedAt);
+          setExercises(buildFromPlan(fits ? plannedExercises : undefined, serverSets, unit));
         }
       } catch {
         // Offline or the fetch failed: fall back to whatever we have locally so the
@@ -175,7 +184,8 @@ export function useWorkoutSession(
             sentReviewsRef.current = new Map();
             try {
               const session = await sessionService.getSession(sessionId);
-              setExercises(buildFromPlan(plannedExercises, session.sets ?? [], unit));
+              const fits = planFitsSession(plan.generatedAt, session.startedAt);
+              setExercises(buildFromPlan(fits ? plannedExercises : undefined, session.sets ?? [], unit));
             } catch {
               setExercises(buildFromPlan(plannedExercises, [], unit));
             }

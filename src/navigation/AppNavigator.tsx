@@ -139,7 +139,7 @@ export type RootStackParamList = {
   ExerciseHistory: { name: string };
   RpeCalculator: undefined;
   StartSession: { plan?: string; nextSessionJson?: import('../services/ai-coach.service').NextSession | null; freeSession?: boolean; makeUp?: boolean; skipNext?: boolean; trainAhead?: boolean };
-  ActiveWorkout: { sessionId: string; plannedExercises?: { name: string; sets: number; reps: number; weight: number; rpe?: number; weightPerc?: number; cue?: string; barLoaded?: boolean; loadBasis?: LoadBasisView }[]; barLoading?: import('../services/ai-coach.service').BarLoading | null };
+  ActiveWorkout: { sessionId: string; plannedExercises?: { name: string; sets: number; reps: number; weight: number; rpe?: number; weightPerc?: number; cue?: string; barLoaded?: boolean; loadBasis?: LoadBasisView }[]; planGeneratedAt?: string | null; barLoading?: import('../services/ai-coach.service').BarLoading | null };
   SessionSummary: { sessionId: string; durationMinutes: number; prs?: { type: string; label: string; value: number; previous: number | null; exerciseName: string; tier: 'pr' | 'mini'; e1rm?: number; prevE1rm?: number | null }[] };
   CardioLog: undefined;
   SupportChat: undefined;

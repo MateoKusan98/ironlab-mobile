@@ -6,6 +6,7 @@ import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-nativ
 import { palette, alpha } from '../../../theme';
 import { FormValue, FormValues, asNumber, asOptionalText, asStringList, asText, asTriState } from '@shared';
 import { DONT_KNOW, Option, Question, TFunction } from './questions';
+import { localDateStr } from '../../../time/localDate';
 
 const SingleChoice = ({ options, value, onChange }: { options: Option[]; value: string; onChange: (v: string) => void }) => (
   <View style={q.optionList}>
@@ -146,7 +147,7 @@ const FocusSlider = ({ value, onChange, t }: { value: string; onChange: (v: stri
 const CD_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const CD_QUICK_WEEKS = [4, 8, 12, 16, 20, 24];
 const cdAddWeeks = (n: number): Date => new Date(Date.now() + n * 7 * 86_400_000);
-const cdToISO = (d: Date): string => d.toISOString().split('T')[0];
+const cdToISO = (d: Date): string => localDateStr(d);
 
 const CompDateField = ({
   date,
