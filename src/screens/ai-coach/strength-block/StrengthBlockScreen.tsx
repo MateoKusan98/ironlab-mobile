@@ -7,6 +7,7 @@ import { RootStackParamList } from '../../../navigation/AppNavigator';
 import { theme, palette, alpha } from '../../../theme';
 import { aiCoachService, StrengthBlock, StrengthLift } from '../../../services/ai-coach.service';
 import { BlockSessionCard } from './BlockSessionCard';
+import { LightWeekOfferCard } from './LightWeekOfferCard';
 
 type Props = { navigation: NativeStackNavigationProp<RootStackParamList, 'StrengthBlock'> };
 
@@ -21,6 +22,8 @@ export const StrengthBlockScreen: React.FC<Props> = ({ navigation }) => {
   const [block, setBlock] = useState<StrengthBlock | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  // Bumped when the athlete takes the light week, so the block re-reads its new length.
+  const [revision, setRevision] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -29,7 +32,7 @@ export const StrengthBlockScreen: React.FC<Props> = ({ navigation }) => {
       .catch(() => { if (alive) setError(true); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
-  }, []);
+  }, [revision]);
 
   return (
     <SafeAreaView style={s.container} edges={['top']}>
@@ -49,13 +52,13 @@ export const StrengthBlockScreen: React.FC<Props> = ({ navigation }) => {
       ) : error || !block ? (
         <View style={s.center}><Text style={s.errText}>{t(error ? 'strengthBlock.error' : 'strengthBlock.notOnV2')}</Text></View>
       ) : (
-        <BlockBody block={block} />
+        <BlockBody block={block} onLightWeekTaken={() => setRevision((r) => r + 1)} />
       )}
     </SafeAreaView>
   );
 };
 
-const BlockBody: React.FC<{ block: StrengthBlock }> = ({ block }) => {
+const BlockBody: React.FC<{ block: StrengthBlock; onLightWeekTaken: () => void }> = ({ block, onLightWeekTaken }) => {
   const { t } = useTranslation();
   const weeks = Array.from({ length: block.weeks }, (_, i) => i + 1);
   const currentWeek = block.sessions.find((x) => x.date === block.nextSessionDate)?.week;
@@ -71,6 +74,7 @@ const BlockBody: React.FC<{ block: StrengthBlock }> = ({ block }) => {
             .map((l) => `${t(`strengthBlock.lift.${l}`)} ${block.trainingMax[l]}`).join(' · ')} kg
         </Text>
       </View>
+      {block.lightWeekOffer && <LightWeekOfferCard heldLifts={block.lightWeekOffer.heldLifts} onTaken={onLightWeekTaken} />}
       {!block.rosterChosen && <Text style={s.note}>{t('strengthBlock.rosterPending')}</Text>}
       {weeks.map((w) => {
         const sessions = block.sessions.filter((x) => x.week === w);

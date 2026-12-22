@@ -437,7 +437,12 @@
       "taperWarningTitle": "Taper set — one thing though",
       "cardTitle": "Need a break?",
       "cardSub": "Recovery, vacation or taper — adjust without losing progress",
-      "error": "Could not activate. Try again."
+      "error": "Could not activate. Try again.",
+      "introV2": "When you're sick, wrecked or leaving town, take your light week now instead of grinding through the hard ones. A planned light week still comes at the end of every block — this only brings it forward.",
+      "recoveryDescV2": "This week becomes your block's light week: lighter bar, fewer sets. A fresh block starts Monday, its training max set from the weeks you've trained.",
+      "vacationDescV2": "This week becomes your light week and nothing is expected while you're away. A fresh block starts when you're back — after two weeks or more off, it opens with an easy week.",
+      "recoveryOnMsgV2": "This is your light week now. A fresh block starts {{date}} — your next session is being rebuilt to match.",
+      "vacationOnMsgV2": "Enjoy the break. This week is your light week, and a fresh block is waiting when you're back on {{date}}."
     },
     "regenUsed": "Used today",
     "regenLimitTitle": "Limit reached",
@@ -1565,7 +1570,10 @@
     "held_other": "{{lifts}} repeat last week's loads — the ceiling was passed twice.",
     "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     "lift": { "squat": "Squat", "bench": "Bench", "deadlift": "Deadlift" },
-    "class": { "L": "light", "M": "medium", "H": "heavy", "T": "singles" }
+    "class": { "L": "light", "M": "medium", "H": "heavy", "T": "singles" },
+    "offerTitle": "Take your light week now?",
+    "offerMsg": "{{lifts}} ran over their ceiling twice last week. When more than one lift does, it's usually the whole body, not the bar — a light week now beats grinding out the hard weeks.",
+    "offerAction": "Take it now"
   },
   "pathTree": {
     "title": "Your Path",

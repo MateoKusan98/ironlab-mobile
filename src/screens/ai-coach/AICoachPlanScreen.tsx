@@ -66,7 +66,7 @@ export const AICoachPlanScreen: React.FC = () => {
   } = useFatigueStatus();
   const {
     recoveryWeek, setRecoveryWeek, recoveryModalVisible, setRecoveryModalVisible, recoveryBusy,
-    handleTriggerRecovery, handleEndRecovery,
+    handleTriggerRecovery, handleEndRecovery, onV2,
   } = useRecoveryWeek(gen, setFatigue);
   const {
     notes, setNotes, notesModalVisible, setNotesModalVisible, notesBusy, handleAddNote, handleDeleteNote,
@@ -128,6 +128,7 @@ export const AICoachPlanScreen: React.FC = () => {
         busy={recoveryBusy}
         onConfirm={handleTriggerRecovery}
         onClose={() => setRecoveryModalVisible(false)}
+        onV2={onV2}
       />
       <FatigueModal
         visible={fatigueModalVisible}

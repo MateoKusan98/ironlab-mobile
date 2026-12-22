@@ -18,6 +18,7 @@ import { aiCoachService, RecoveryWeekStatus } from '../../services/ai-coach.serv
 
 import { Card } from '../../components/ui';
 import { apiErrorMessage } from '../../utils/apiError';
+import { useOnStrengthV2 } from '../../screens/ai-coach/strength-block/useOnStrengthV2';
 
 type WindowMode = 'recovery' | 'vacation' | 'taper';
 
@@ -28,8 +29,14 @@ export const RecoveryModal: React.FC<{
   busy: boolean;
   onConfirm: (mode: WindowMode) => void;
   onClose: () => void;
-}> = ({ visible, busy, onConfirm, onClose }) => {
+  /**
+   * On the block program both buttons bring the light week forward and a fresh block
+   * follows; there is no week to replay and no taper to ask for — the meet week is one.
+   */
+  onV2?: boolean;
+}> = ({ visible, busy, onConfirm, onClose, onV2 = false }) => {
   const { t } = useTranslation();
+  const v2 = (key: string) => (onV2 ? `${key}V2` : key);
   const [choice, setChoice] = useState<WindowMode | null>(null);
 
   useEffect(() => {
@@ -53,7 +60,7 @@ export const RecoveryModal: React.FC<{
         </View>
 
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-          <Text style={m.intro}>{t('aiCoach.recovery.intro')}</Text>
+          <Text style={m.intro}>{t(v2('aiCoach.recovery.intro'))}</Text>
 
           <TouchableOpacity
             accessibilityRole="button"
@@ -67,7 +74,7 @@ export const RecoveryModal: React.FC<{
               </Text>
               {choice === 'recovery' && <Text style={m.optionCheck}>✓</Text>}
             </View>
-            <Text style={m.optionDesc}>{t('aiCoach.recovery.recoveryDesc')}</Text>
+            <Text style={m.optionDesc}>{t(v2('aiCoach.recovery.recoveryDesc'))}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -82,10 +89,10 @@ export const RecoveryModal: React.FC<{
               </Text>
               {choice === 'vacation' && <Text style={m.optionCheck}>✓</Text>}
             </View>
-            <Text style={m.optionDesc}>{t('aiCoach.recovery.vacationDesc')}</Text>
+            <Text style={m.optionDesc}>{t(v2('aiCoach.recovery.vacationDesc'))}</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
+          {!onV2 && <TouchableOpacity
             accessibilityRole="button"
             style={[m.optionCard, choice === 'taper' && m.optionCardActive]}
             onPress={() => setChoice('taper')}
@@ -98,7 +105,7 @@ export const RecoveryModal: React.FC<{
               {choice === 'taper' && <Text style={m.optionCheck}>✓</Text>}
             </View>
             <Text style={m.optionDesc}>{t('aiCoach.recovery.taperDesc')}</Text>
-          </TouchableOpacity>
+          </TouchableOpacity>}
         </ScrollView>
 
         <View style={m.footer}>
@@ -172,6 +179,7 @@ export const RecoveryBanner: React.FC<{
 
 export const RecoveryWeekCard: React.FC = () => {
   const { t } = useTranslation();
+  const onV2 = useOnStrengthV2();
   const [status, setStatus] = useState<RecoveryWeekStatus | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -195,7 +203,9 @@ export const RecoveryWeekCard: React.FC = () => {
       setModalVisible(false);
       const dateStr = new Date(`${res.until}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
       if (mode === 'vacation') {
-        Alert.alert(t('aiCoach.recovery.vacationOnTitle'), t('aiCoach.recovery.vacationOnMsg', { date: dateStr }));
+        Alert.alert(t('aiCoach.recovery.vacationOnTitle'), t(onV2 ? 'aiCoach.recovery.vacationOnMsgV2' : 'aiCoach.recovery.vacationOnMsg', { date: dateStr }));
+        // On v2 this week turned light — the card already published must follow it.
+        if (onV2) aiCoachService.generatePlan().catch(() => {});
       } else if (mode === 'taper') {
         // The server warns when the fatigue signal is too deep for a taper to fix —
         // surface that verbatim instead of the cheerful confirmation.
@@ -205,7 +215,7 @@ export const RecoveryWeekCard: React.FC = () => {
         );
         aiCoachService.generatePlan().catch(() => {});
       } else {
-        Alert.alert(t('aiCoach.recovery.recoveryOnTitle'), t('aiCoach.recovery.recoveryOnMsg', { date: dateStr }));
+        Alert.alert(t('aiCoach.recovery.recoveryOnTitle'), t(onV2 ? 'aiCoach.recovery.recoveryOnMsgV2' : 'aiCoach.recovery.recoveryOnMsg', { date: dateStr }));
         aiCoachService.generatePlan().catch(() => {});
       }
     } catch (err: unknown) {
@@ -224,6 +234,8 @@ export const RecoveryWeekCard: React.FC = () => {
           try {
             await aiCoachService.cancelRecoveryWeek();
             setStatus(null);
+            // v2 undo puts the hard week back — replace the light card already published.
+            if (onV2) aiCoachService.generatePlan().catch(() => {});
           } catch {
             Alert.alert('Error', t('aiCoach.recovery.error'));
           }
@@ -241,6 +253,7 @@ export const RecoveryWeekCard: React.FC = () => {
         busy={busy}
         onConfirm={handleTrigger}
         onClose={() => setModalVisible(false)}
+        onV2={onV2}
       />
       {status ? (
         <RecoveryBanner status={status} onEnd={handleEnd} rounded />
