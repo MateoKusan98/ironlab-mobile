@@ -21,6 +21,7 @@ import {
 } from './questionnaire/questions';
 import { QuestionField } from './questionnaire/QuestionField';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
+import { confirmEngineExit } from './strength-block/engineExit';
 const { width } = Dimensions.get('window');
 
 type Props = {
@@ -193,6 +194,9 @@ export const AICoachExtendedSetupScreen: React.FC<Props> = ({ navigation, route 
         setDefault('currentPhase', 'maintain');
       }
 
+      // Re-running the questionnaire from settings can drop an athlete off the block
+      // program just like the settings screen can — same question, before the write.
+      if (editMode && !(await confirmEngineExit(profileData, t))) return;
       await aiCoachService.saveProfile(profileData);
 
       const compDate = answers.competitionDate as string | undefined;

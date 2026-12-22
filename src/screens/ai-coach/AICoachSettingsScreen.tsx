@@ -20,6 +20,7 @@ import {
 import { QuestionField } from './questionnaire/QuestionField';
 import { useLiftingUnit } from '../../units/useLiftingUnit';
 import { useOnStrengthV2, V2_IGNORED_PROFILE_FIELDS } from './strength-block/useOnStrengthV2';
+import { confirmEngineExit } from './strength-block/engineExit';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'AICoachSettings'>;
@@ -193,15 +194,17 @@ export const AICoachSettingsScreen: React.FC<Props> = ({ navigation, route }) =>
       return;
     }
 
+    // The questionnaire is config-driven, so its answers are keyed by string and no
+    // static type can line them up with the DTO's fixed shape. QUESTION_KEYS is the
+    // real gate inside buildProfilePatch (it drops every non-DTO key), so narrow once here.
+    const payload = buildProfilePatch(dirtyKeys, answers, QUESTION_KEYS, unit) as unknown as AICoachProfileData;
+    const hasProfileEdits = Object.keys(payload).length > 0;
+    if (hasProfileEdits && !(await confirmEngineExit(payload, t))) return;
+
     setSaving(true);
     try {
-      const payload = buildProfilePatch(dirtyKeys, answers, QUESTION_KEYS, unit);
-
-      // The questionnaire is config-driven, so its answers are keyed by string and no
-      // static type can line them up with the DTO's fixed shape. QUESTION_KEYS is the
-      // real gate inside buildProfilePatch (it drops every non-DTO key), so narrow once here.
-      if (Object.keys(payload).length > 0) {
-        await aiCoachService.saveProfile(payload as unknown as AICoachProfileData);
+      if (hasProfileEdits) {
+        await aiCoachService.saveProfile(payload);
       }
 
       // Only reconcile the competition date if it was actually touched — an untouched

@@ -319,6 +319,8 @@ export interface StrengthBlock {
   today: string;
   nextSessionDate: string;
   sessions: StrengthBlockSession[];
+  /** The engine offering to bring the light week forward; null when it is not. */
+  lightWeekOffer?: { heldLifts: StrengthLift[] } | null;
 }
 
 export interface PathTree {
@@ -468,6 +470,11 @@ export interface CheckInView {
   totals: { calories: number; protein: number; carbs: number; fat: number } | null;
 }
 
+/** Mirrors the backend's strength-v2/engine-exit.ts. */
+export type StrengthV2Exit =
+  | { leavesStrengthV2: false }
+  | { leavesStrengthV2: true; reason: 'engine' | 'training_days' | 'focus'; minTrainingDays: number };
+
 export const aiCoachService = {
   chat: async (
     message: string,
@@ -484,6 +491,12 @@ export const aiCoachService = {
 
   saveProfile: async (profileData: AICoachProfileData): Promise<void> => {
     await api.post('/ai-coach/profile', profileData);
+  },
+
+  /** Dry run of a save: would it take the athlete off strength engine v2? Writes nothing. */
+  checkStrengthV2Exit: async (profileData: AICoachProfileData): Promise<StrengthV2Exit> => {
+    const { data } = await api.post<{ data: StrengthV2Exit }>('/ai-coach/profile/engine-check', profileData);
+    return data.data;
   },
 
   getProfile: async (): Promise<AICoachProfileData | null> => {
@@ -859,6 +872,8 @@ export interface AdminUserState {
   deadliftFreq: number | null;
   nextSessionJson: NextSession | null;
   planGeneratedAt: string | null;
+  /** The strength-v2 block as the coach chat sees it; null off v2. */
+  v2Program: string | null;
 }
 
 export const adminAiService = {

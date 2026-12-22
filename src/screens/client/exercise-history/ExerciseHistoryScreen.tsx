@@ -11,6 +11,7 @@ import { sessionService, ExerciseHistory } from '../../../services/session.servi
 import { formatWeight, formatNumber, unitLabel } from '../../../units/weight';
 import { useLiftingUnit } from '../../../units/useLiftingUnit';
 import { formatLastSets } from '../../session/lastTime';
+import { BODYWEIGHT_MOVEMENT } from '../../session/bodyweight';
 import { e1rmTrend, headlineBests } from './historyView';
 import { TrendBars } from './TrendBars';
 import { styles } from './ExerciseHistoryScreen.styles';
@@ -50,6 +51,8 @@ export const ExerciseHistoryScreen: React.FC = () => {
   const sessions = history?.sessions ?? [];
   const trend = history ? e1rmTrend(sessions, unit) : null;
   const bests = history ? headlineBests(history.repBests) : [];
+  // A kilo figure on a pull-up is the belt, not the load: "+20kg", never a bare "20kg".
+  const loadText = (kg: number) => `${BODYWEIGHT_MOVEMENT.test(name) ? '+' : ''}${formatWeight(kg, unit)}`;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -77,7 +80,7 @@ export const ExerciseHistoryScreen: React.FC = () => {
               {bests.map((b) => (
                 <View key={b.reps} style={styles.chip}>
                   <Text style={styles.chipReps}>×{b.reps}</Text>
-                  <Text style={styles.chipWeight}>{formatWeight(b.weight, unit)}</Text>
+                  <Text style={styles.chipWeight}>{loadText(b.weight)}</Text>
                 </View>
               ))}
             </View>
@@ -110,7 +113,7 @@ export const ExerciseHistoryScreen: React.FC = () => {
               {s.note ? <Text style={styles.sessionNote}>“{s.note}”</Text> : null}
             </View>
             {s.topSet?.weight != null && (
-              <Text style={styles.topSet}>{formatWeight(s.topSet.weight, unit)}×{s.topSet.reps}</Text>
+              <Text style={styles.topSet}>{loadText(s.topSet.weight)}×{s.topSet.reps}</Text>
             )}
           </TouchableOpacity>
         ))}

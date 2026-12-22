@@ -668,6 +668,13 @@ export const AdminAILabScreen: React.FC = () => {
       ) : (
         <ScrollView contentContainerStyle={styles.scroll}>
 
+          {/* On v2 the block drives sessions; the legacy phase / slot below drive nothing. */}
+          {state.v2Program ? (
+            <Section title="Strength v2 block (drives sessions)">
+              <Text style={debug.code}>{state.v2Program}</Text>
+            </Section>
+          ) : null}
+
           {/* ── Current State ──────────────────────────────────────────── */}
           <Section title="Current State">
             <View style={styles.statGrid}>
@@ -675,7 +682,7 @@ export const AdminAILabScreen: React.FC = () => {
                 <Text style={[styles.statBig, { color: PHASE_COLORS[state.phase ?? ''] ?? palette.brand[400] }]}>
                   {(state.phase ?? 'none').toUpperCase()}
                 </Text>
-                <Text style={styles.statSub}>Phase</Text>
+                <Text style={styles.statSub}>{state.v2Program ? 'Legacy phase (unused)' : 'Phase'}</Text>
                 <PhaseBar week={state.weekInPhase} total={state.totalWeeks} phase={state.phase ?? 'accumulation'} />
               </View>
               <View style={styles.statCell}>
